@@ -4052,6 +4052,272 @@ function clearDemoNote(slot) {
     old.remove();
 }
 
+// ../../packages/kit-studio/dist/controls.js
+function decode(key, raw, type) {
+  const v = raw.trim();
+  if (type === "string")
+    return raw;
+  if (type === "integer" || type === "number")
+    return Number(v);
+  if (type === "array" && !v.startsWith("[")) {
+    const lines = v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+    if (key === "materials")
+      return lines.map((line) => {
+        const parts = line.split(/[|｜]/).map((x) => x.trim());
+        if (parts.length < 2 || parts.length > 3 || !parts[0] || !parts[1])
+          throw Error();
+        return {
+          id: parts[0],
+          suffixes: parts[1].split(/[ ,，、]+/).filter(Boolean).map((x) => x.replace(/^\./, "").toLowerCase()),
+          tokens: (parts[2] || "").split(/[ ,，、]+/).filter(Boolean)
+        };
+      });
+    if (key !== "findings")
+      return lines;
+  }
+  if (key === "fields" && !v.startsWith("{")) {
+    const result = /* @__PURE__ */ Object.create(null);
+    for (const line of v.split(/\r?\n/).filter((x) => x.trim())) {
+      const parts = line.split("=").map((x) => x.trim());
+      if (parts.length !== 2 || !parts[0] || !parts[1] || Object.hasOwn(result, parts[0]))
+        throw Error();
+      result[parts[0]] = parts[1];
+    }
+    return result;
+  }
+  const parsed = JSON.parse(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) !== (type === "array"))
+    throw Error();
+  return parsed;
+}
+function encode(key, value) {
+  if (Array.isArray(value)) {
+    if (key === "materials")
+      return value.map((m) => [m.id, m.suffixes.join(", "), m.tokens.join(", ")].filter(Boolean).join(" | ")).join("\n");
+    if (key !== "findings")
+      return value.join("\n");
+  }
+  if (key === "fields" && value && typeof value === "object")
+    return Object.entries(value).map(([k, v]) => k + " = " + v).join("\n");
+  return typeof value === "object" ? JSON.stringify(value) : String(value);
+}
+var hints = {
+  materials: [
+    "\u6BCF\u884C\u4E00\u79CD\u6750\u6599\uFF0C\u4F8B\u5982\u300C\u4F5C\u4E1A | docx, pdf\u300D\uFF0C\u53EF\u5728\u672B\u5C3E\u52A0\u300C | \u5173\u952E\u8BCD\u300D\u3002",
+    "One per line, e.g. Essay | docx, pdf | keyword (last part optional)."
+  ],
+  rootRefs: ["\u6BCF\u884C\u4E00\u4E2A\u76EE\u5F55\uFF0C\u4F8B\u5982 \u6536\u4EF6/\u4E00\u73ED", "One folder per line, e.g. submissions/class1"],
+  fields: [
+    "\u6BCF\u884C\u4E00\u7EC4\uFF0C\u4F8B\u5982\u300C\u59D3\u540D = \u5B66\u751F\u59D3\u540D\u300D\u3002\u540C\u540D\u53EF\u7559\u7A7A\u3002",
+    "One per line, e.g. Student = Full name. Skip identical names."
+  ],
+  configRefs: ["\u6BCF\u884C\u4E00\u4E2A\u6587\u4EF6\uFF0C\u76F8\u5BF9\u4E8E\u9879\u76EE\u76EE\u5F55\u3002", "One path per line, relative to the project."],
+  pointIds: ["\u6BCF\u884C\u4E00\u4E2A\u610F\u89C1\u7F16\u53F7\uFF0C\u6700\u591A 5 \u6761\u3002", "One point per line, up to five."],
+  findings: [
+    "\u5728\u8BC1\u636E\u5361\u9009\u62E9\u5F15\u53E5\uFF0C\u6216\u7C98\u8D34\u5DF2\u6709\u7684\u6838\u5BF9\u7ED3\u679C\u3002",
+    "Select quotes in a candidate card or paste an existing findings array."
+  ],
+  filePattern: ["\u4F8B\u5982 {{id}}.docx\uFF0C\u6587\u4EF6\u540D\u9700\u552F\u4E00\u3002", "Use a unique pattern, e.g. {{id}}.docx."],
+  output: ["\u586B\u5199\u5DF2\u5B58\u5728\u7684\u76EE\u5F55\uFF0C\u4F7F\u7528 . \u8868\u793A\u5DE5\u4F5C\u533A\u3002", "Use an existing folder, or . for this workspace."],
+  ruleRef: ["\u4F8B\u5982 rule.json", "Example \xB7 rule.json"],
+  sampleRef: ["\u4F8B\u5982 receipt.json", "Example \xB7 receipt.json"]
+};
+var zhText = {
+  trend: "\u53EF\u7528\u7A7A\u95F4\u8D70\u52BF",
+  EMPTY: "\u7A7A\u6587\u4EF6",
+  MULTIPLE: "\u591A\u4EFD\u5185\u5BB9\u4E0D\u540C",
+  AMBIGUOUS: "\u5339\u914D\u5230\u591A\u4E2A\u5019\u9009",
+  PHOTO_MISSING: "\u7F3A\u5C11\u7167\u7247",
+  PHOTO_AMBIGUOUS: "\u7167\u7247\u91CD\u540D",
+  UNKNOWN_FIELD: "\u7F3A\u5C11\u5BF9\u5E94\u5217",
+  MISSING_FIELD: "\u540D\u5355\u5B57\u6BB5\u7F3A\u5931",
+  INVALID_NAME: "\u6587\u4EF6\u540D\u4E0D\u5408\u6CD5",
+  DUPLICATE_NAME: "\u8F93\u51FA\u6587\u4EF6\u540D\u91CD\u590D",
+  OUTPUT_EXISTS: "\u76EE\u6807\u6587\u4EF6\u5DF2\u5B58\u5728",
+  WRITE_FAILED: "\u5199\u5165\u5931\u8D25",
+  USER_CHANGED: "\u5DF2\u4EA4\u4ED8\u6587\u4EF6\u88AB\u4FEE\u6539",
+  session: "\u4F1A\u8BDD",
+  new: "\u65B0\u6587\u4EF6",
+  field: "\u5B57\u6BB5",
+  success: "\u6210\u529F",
+  unknownCause: "\u539F\u56E0\u5F85\u6838",
+  reasonCode: "\u539F\u56E0",
+  location: "\u4F4D\u7F6E",
+  locate: "\u67E5\u770B\u65B9\u5F0F",
+  CURRENT_SESSION: "\u5F53\u524D\u4F1A\u8BDD",
+  OFFLINE: "\u79BB\u7EBF",
+  same: "\u76F8\u540C",
+  time: "\u65F6\u95F4",
+  sourceState: "\u6765\u6E90\u72B6\u6001",
+  alert: "\u544A\u8B66",
+  selectedFile: "\u5DF2\u9009\u6587\u4EF6",
+  path: "\u8DEF\u5F84",
+  qualityHint: "\u7F6E\u4FE1\u4F9D\u636E",
+  short: "\u6570\u636E\u4E0D\u8DB3",
+  file: "\u6587\u4EF6",
+  fields: "\u6A21\u677F\u5B57\u6BB5",
+  indexRef: "\u6587\u4EF6\u7D22\u5F15",
+  previousRoundRef: "\u4E0A\u6B21\u6838\u5BF9\u8BB0\u5F55",
+  beforeRef: "\u5BF9\u6BD4\u8D77\u70B9",
+  afterRef: "\u5BF9\u6BD4\u7EC8\u70B9",
+  updatedPlanRef: "\u5DF2\u786E\u8BA4\u7684\u8865\u505A\u65B9\u6848",
+  occurrenceRef: "\u6267\u884C\u8BB0\u5F55",
+  quotaMiB: "\u76EE\u5F55\u914D\u989D (MiB)",
+  volumeRef: "\u78C1\u76D8\u8BB0\u5F55",
+  windowSec: "\u89C2\u5BDF\u65F6\u957F\uFF08\u79D2\uFF09",
+  incidentRef: "\u544A\u8B66\u8BB0\u5F55",
+  pointId: "\u610F\u89C1\u7F16\u53F7",
+  offset: "\u62C6\u5206\u4F4D\u7F6E",
+  decision: "\u590D\u6838\u7ED3\u8BBA",
+  findings: "\u6838\u5BF9\u7ED3\u679C",
+  baselineRef: "\u5BF9\u7167\u57FA\u7EBF",
+  active: "\u5F53\u524D\u5F85\u529E",
+  all: "\u5168\u90E8",
+  original: "\u539F\u59CB\u89C6\u56FE",
+  final: "\u6700\u7EC8\u89C6\u56FE",
+  located: "\u5DF2\u5B9A\u4F4D",
+  declined: "\u672A\u91C7\u7EB3",
+  conflict: "\u5B58\u5728\u51B2\u7A81",
+  manual: "\u4EBA\u5DE5\u6838\u5BF9",
+  static: "\u914D\u7F6E\u6587\u4EF6",
+  registry: "\u914D\u7F6E\u4E0E\u5BBF\u4E3B\u6E05\u5355",
+  current: "\u5F53\u524D\u4F1A\u8BDD",
+  SHARED_TURN: "\u540C\u4E00\u56DE\u5408\u6709\u591A\u6761\u8BF7\u6C42\uFF0C\u65E0\u6CD5\u5355\u72EC\u786E\u8BA4\u4EFB\u52A1\u6216\u6587\u4EF6\u5F52\u5C5E",
+  INCOMPLETE_WRITE: "\u7F3A\u5C11\u5B8C\u6574\u7684\u76EE\u6807\u6587\u4EF6\u5199\u5165\u8BC1\u636E",
+  OPAQUE_WRITE: "\u5199\u5165\u540E\u6216\u5199\u5165\u671F\u95F4\u53E6\u6709\u5DE5\u5177\u53EF\u80FD\u6539\u52A8\u6587\u4EF6",
+  attribution: "\u5F52\u5C5E\u8BF4\u660E",
+  turnExecution: "\u56DE\u5408\u72B6\u6001",
+  ERROR: "\u6267\u884C\u5931\u8D25",
+  CANCELLED: "\u5DF2\u53D6\u6D88",
+  GAP: "\u8BB0\u5F55\u4E0D\u5B8C\u6574",
+  MISSING: "\u6F0F\u6295",
+  WAITING: "\u7B49\u5F85\u4E2D",
+  NOT_FOUND: "\u6587\u4EF6\u4E0D\u5B58\u5728",
+  HEADER: "\u5217\u540D\u4E0D\u5339\u914D",
+  ROWS: "\u6709\u6548\u884C\u4E0D\u8DB3",
+  UNVERIFIED: "\u6570\u636E\u5F85\u6838",
+  stopped: "\u5DF2\u505C\u6B62",
+  paused: "\u5DF2\u6682\u505C",
+  "receipt-only": "\u4EC5\u6709\u56DE\u6267",
+  "turn-linked": "\u5DF2\u5173\u8054\u56DE\u5408",
+  "write-checked": "\u5DF2\u68C0\u67E5\u5199\u5165",
+  "current-session snapshot": "\u5F53\u524D\u4F1A\u8BDD\u5FEB\u7167",
+  "text-only; images and references unchecked": "\u4EC5\u6838\u5BF9\u6587\u672C\uFF0C\u56FE\u8868\u548C\u53C2\u8003\u6587\u732E\u4ECD\u9700\u590D\u6838",
+  VERSION_MISMATCH: "\u7248\u672C\u4E0D\u6EE1\u8DB3\u8981\u6C42",
+  MISMATCH: "\u4E0D\u5339\u914D",
+  CHECK_ACTIVE_PRESET: "\u6838\u5BF9\u5F53\u524D\u542F\u7528\u7684\u9884\u8BBE",
+  DUPLICATE_DECLARATION: "\u91CD\u590D\u58F0\u660E",
+  DELAYED: "\u5EF6\u8FDF\u52A0\u8F7D",
+  DECLARED_ONLY: "\u4EC5\u53D1\u73B0\u914D\u7F6E\u58F0\u660E",
+  LISTED: "\u5BBF\u4E3B\u5DF2\u5217\u51FA",
+  code: "\u8BCA\u65AD",
+  nextCheck: "\u4E0B\u4E00\u6B65",
+  visibility: "\u53EF\u89C1\u6027",
+  invocation: "\u53EF\u8C03\u7528\u6027",
+  evidenceRefs: "\u8BC1\u636E\u8BB0\u5F55",
+  sourceChanged: "\u6765\u6E90\u53D8\u5316",
+  versionChanged: "\u7248\u672C\u53D8\u5316",
+  beforeRange: "\u539F\u7248\u672C\u8981\u6C42",
+  afterRange: "\u65B0\u7248\u672C\u8981\u6C42",
+  comparison: "\u6BD4\u8F83\u8303\u56F4",
+  "shared-fields": "\u4EC5\u6BD4\u8F83\u533F\u540D\u57FA\u7EBF\u4FDD\u7559\u7684\u7C7B\u578B\u3001\u8303\u56F4\u3001\u522B\u540D\u548C\u7248\u672C\u8981\u6C42",
+  full: "\u5B8C\u6574\u5FEB\u7167",
+  unresolved: "\u672A\u5339\u914D",
+  added: "\u65B0\u589E",
+  selected: "\u6240\u9009\u76EE\u5F55",
+  deltaBytes: "\u589E\u957F\u91CF",
+  logicalBytes: "\u76EE\u5F55\u7528\u91CF",
+  quotaExceeded: "\u8D85\u51FA\u914D\u989D",
+  quality: "\u4F9D\u636E",
+  sameFile: "\u540C\u4E00\u6587\u4EF6",
+  elapsedMs: "\u8017\u65F6\uFF08\u6BEB\u79D2\uFF09",
+  created: "\u65B0\u589E",
+  muted: "\u5DF2\u9759\u9ED8",
+  watching: "\u6B63\u5728\u76D1\u6D4B",
+  sessionRef: "\u4F1A\u8BDD\u8BB0\u5F55",
+  pathRef: "\u8DEF\u5F84\u8BB0\u5F55",
+  ruleHash: "\u89C4\u5219\u6458\u8981",
+  history: "\u5386\u53F2",
+  ack: "\u5DF2\u590D\u6838",
+  observedThrough: "\u6838\u5BF9\u81F3",
+  id: "\u7F16\u53F7",
+  approved: "\u5DF2\u786E\u8BA4",
+  accepted: "\u901A\u8FC7",
+  rejected: "\u62D2\u7EDD",
+  reasonCodes: "\u6838\u67E5\u4F9D\u636E",
+  INVALID_QUOTE: "\u5F15\u53E5\u6216\u6765\u6E90\u4E0D\u7B26",
+  MISSING_REPLY: "\u7F3A\u5C11\u56DE\u590D",
+  MISSING_PAIR: "\u7F3A\u5C11\u524D\u540E\u5BF9\u7167",
+  UNCHANGED: "\u672A\u4FEE\u6539",
+  LOCATED: "\u5DF2\u5B9A\u4F4D",
+  blockId: "\u6BB5\u843D\u7F16\u53F7",
+  drafts: "\u8349\u7A3F",
+  total: "\u603B\u6570",
+  digest: "\u6458\u8981",
+  nextCursor: "\u4E0B\u9875\u8D77\u70B9",
+  issues: "\u95EE\u9898",
+  DUPLICATE_ID: "\u7F16\u53F7\u91CD\u590D",
+  INVALID_ID: "\u7F16\u53F7\u65E0\u6548",
+  memberRef: "\u6210\u5458\u8BB0\u5F55",
+  seq: "\u987A\u5E8F",
+  withdrawn: "\u5DF2\u64A4\u56DE",
+  scope: "\u8303\u56F4",
+  project: "\u9879\u76EE",
+  global: "\u5168\u5C40",
+  skill: "\u6280\u80FD",
+  plugin: "\u63D2\u4EF6",
+  note: "\u5907\u6CE8",
+  samplesCount: "\u91C7\u6837\u6570",
+  unchanged: "\u672A\u4FEE\u6539",
+  changed: "\u5DF2\u53D8\u5316",
+  bytes: "\u5927\u5C0F",
+  free: "\u53EF\u7528\u5BB9\u91CF",
+  ms: "\u91C7\u6837\u65F6\u95F4",
+  title: "\u6807\u9898",
+  summary: "\u6C47\u603B",
+  text: "\u5185\u5BB9",
+  message: "\u6D88\u606F",
+  draft: "\u8349\u7A3F",
+  chosen: "\u5DF2\u9009\u6587\u4EF6",
+  MANUAL: "\u624B\u52A8\u9009\u62E9",
+  range: "\u7248\u672C\u8981\u6C42",
+  provider: "\u6765\u6E90",
+  delayed: "\u5EF6\u8FDF\u52A0\u8F7D"
+};
+var help = {
+  ROSTER_INVALID: ["\u8BF7\u6838\u5BF9\u7F16\u53F7\u5217\u540D\u79F0\u3001\u8868\u5934\u884C\u53F7\u548C\u540D\u5355\u884C\u6570\u3002", "Check the ID column, header row and roster size."],
+  RULE_CHANGED: ["\u8BA1\u5212\u89C4\u5219\u5DF2\u4FEE\u6539\uFF0C\u8BF7\u6838\u5BF9\u7248\u672C\u5E76\u91CD\u65B0\u8BA2\u9605\u3002", "Review the changed rule and subscribe again."],
+  CANCELLED: ["\u672C\u6B21\u64CD\u4F5C\u5DF2\u53D6\u6D88\u3002", "Operation cancelled."],
+  NOT_FOUND: [
+    "\u6587\u4EF6\u6216\u76EE\u5F55\u4E0D\u5B58\u5728\u3002\u8BF7\u6838\u5BF9\u540D\u79F0\u3001\u540E\u7F00\u548C\u5DE5\u4F5C\u533A\u76F8\u5BF9\u8DEF\u5F84\u3002",
+    "File or folder not found. Check its name and workspace-relative path."
+  ],
+  OUT_OF_SCOPE: [
+    "\u8BF7\u4F7F\u7528\u5F53\u524D\u5DE5\u4F5C\u533A\u5185\u7684\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u907F\u5F00\u9690\u85CF\u76EE\u5F55\u548C\u94FE\u63A5\u3002",
+    "Use a path inside this workspace, without hidden folders or links."
+  ],
+  REF_EXPIRED: [
+    "\u8BB0\u5F55\u5DF2\u8FC7\u671F\u6216\u4E0D\u5B58\u5728\u3002\u8BF7\u8FD4\u56DE\u4E0A\u4E00\u6B65\u91CD\u65B0\u751F\u6210\u5E76\u9009\u62E9\u8BB0\u5F55\u3002",
+    "This record expired or was not found. Repeat the previous step and select it again."
+  ],
+  CONFIRM_REQUIRED: ["\u8BF7\u6838\u5BF9\u6240\u9009\u8303\u56F4\u548C\u5185\u5BB9\uFF0C\u52FE\u9009\u786E\u8BA4\u540E\u91CD\u8BD5\u3002", "Review the scope and confirm before retrying."],
+  REV_CONFLICT: ["\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u6700\u65B0\u7ED3\u679C\u3002", "Reopen the latest result before making changes."],
+  INPUT_CHANGED: ["\u8F93\u5165\u6587\u4EF6\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u5E76\u786E\u8BA4\u3002", "Inputs changed. Inspect and confirm again."],
+  OUTPUT_EXISTS: [
+    "\u76EE\u6807\u6587\u4EF6\u5DF2\u5B58\u5728\u3002\u8BF7\u53E6\u9009\u76EE\u5F55\u6216\u66F4\u6362\u6587\u4EF6\u540D\u3002",
+    "The output already exists. Choose another folder or filename."
+  ],
+  INPUT_LIMIT: ["\u8BF7\u68C0\u67E5\u6240\u9009\u6587\u4EF6\u7C7B\u578B\u3001\u5927\u5C0F\u548C\u6761\u6570\u9650\u5236\u3002", "Check file type, size and record limits."],
+  ITEM_CHANGED: ["\u5F85\u529E\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u65B0\u9009\u62E9\u3002", "Refresh the inbox and select this item again."],
+  SLOT_CHANGED: ["\u6536\u4EF6\u5185\u5BB9\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u626B\u63CF\u5E76\u9009\u62E9\u6587\u4EF6\u3002", "Rescan submissions before selecting a file."],
+  UNAVAILABLE: [
+    "\u8BF7\u5728\u5DF2\u6253\u5F00\u4EFB\u52A1\u7684 Harness \u5DE5\u4F5C\u533A\u4E2D\u91CD\u8BD5\uFF0C\u5E76\u6838\u5BF9\u8BA1\u5212\u548C\u4F1A\u8BDD\u8303\u56F4\u3002",
+    "Open the relevant Harness workspace and verify the task and session scope."
+  ],
+  INVALID_CONFIG: ["\u8BF7\u68C0\u67E5\u914D\u7F6E\u6587\u4EF6\u7684\u8BED\u6CD5\u3001\u7F29\u8FDB\u4E0E\u91CD\u590D\u5B57\u6BB5\u3002", "Check configuration syntax, indentation and duplicate keys."],
+  LOCAL_ONLY: ["\u6B64\u64CD\u4F5C\u4EC5\u5728\u72EC\u7ACB\u672C\u673A\u9875\u9762\u53EF\u7528\u3002", "This action requires the standalone local page."]
+};
+
 // ../../packages/kit-studio/dist/page.js
 var zhFields = {
   includeTaskSessions: "\u6838\u67E5\u6B64\u8BA1\u5212\u7684\u5176\u4ED6\u4F1A\u8BDD",
@@ -4102,6 +4368,7 @@ function panel(session, steps, locale, slug, signal, done) {
   const memory = /* @__PURE__ */ Object.create(null);
   const labels = {
     ...zhFields,
+    ...zhText,
     columns: "\u540D\u5355\u8868\u5934",
     hint: "\u89E3\u51B3\u65B9\u6CD5",
     USE_TEXT_ID: "\u5C06\u7F16\u53F7\u5217\u8BBE\u4E3A\u6587\u672C\u540E\uFF0C\u91CD\u65B0\u8F93\u5165\u5B8C\u6574\u7F16\u53F7",
@@ -4228,24 +4495,87 @@ function panel(session, steps, locale, slug, signal, done) {
     done: "\u5B8C\u6210",
     cancelled: "\u5DF2\u53D6\u6D88"
   };
-  const display = (v) => zh && Object.hasOwn(labels, v) ? labels[v] : v;
+  const lang = zh ? 0 : 1;
+  const display = (v) => zh && Object.hasOwn(labels, v) ? labels[v] : !zh && v === "SHARED_TURN" ? "Several requests shared this turn. Task and file ownership remain unconfirmed." : !zh && v === "OPAQUE_WRITE" ? "Another tool might have changed the file during or after the write." : !zh && v === "INCOMPLETE_WRITE" ? "Missing complete evidence of the file write." : !zh && v === "shared-fields" ? "Only exported fields can be compared." : v;
+  const caption = (k) => zh ? display(k) : k.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
+  const titleOf = (t) => t.label.split("|")[lang] ?? t.name;
+  const menu = el2("details"), heading = el2("summary"), currentTitle = el2("b");
+  menu.className = "task-menu";
+  heading.append(currentTitle, el2("span", zh ? "\u5207\u6362\u64CD\u4F5C" : "Actions"));
+  nav.before(menu);
+  menu.append(heading, nav);
+  const intro = $3("#content [data-text=intro]");
+  const info = el2("details");
+  info.className = "about";
+  intro.before(info);
+  info.append(el2("summary", zh ? "\u4F7F\u7528\u8BF4\u660E" : "About"), intro);
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  const guide = el2("div");
+  guide.className = "guide";
+  form.before(guide);
+  const suggestions = {
+    batchdoc: { inspect: "preview", preview: "confirm", confirm: "generate", generate: "retry" },
+    runwatch: { preview: "replay", replay: "list-exceptions", subscribe: "list-exceptions", explain: "annotate" },
+    collectcheck: {
+      scan: "draft",
+      draft: "confirm-export",
+      compare: "confirm-export",
+      resolve: "draft",
+      "confirm-export": "export"
+    },
+    revisioncheck: {
+      index: "candidates",
+      candidates: "review",
+      review: "confirm-export",
+      "edit-points": "candidates",
+      "link-reply": "candidates",
+      "confirm-export": "export"
+    },
+    toolscope: {
+      snapshot: "explain",
+      explain: "export-baseline",
+      "export-baseline": "import-baseline",
+      "import-baseline": "compare"
+    },
+    actioninbox: { counts: "refresh", refresh: "counts" },
+    diskradar: { status: "configure", configure: "status", growth: "status" }
+  };
+  const autoKeys = new Set("expectedRev requestId occurrenceRef batchRef planRef packetRef roundRef previousRoundRef snapshotRef itemRef slotRef incidentRef volumeRef baselineRef beforeRef afterRef jobId updatedPlanRef revision".split(" "));
+  let reviewChoices = [];
+  function jump(name, seed = {}, label) {
+    const target = steps.find((x) => x.name === name);
+    const button = el2("button", label ?? (target ? titleOf(target) : name));
+    button.type = "button";
+    button.className = "jump";
+    button.onclick = () => {
+      if (!target || busy)
+        return;
+      Object.assign(memory, seed);
+      choose(target);
+      heading.focus();
+      menu.scrollIntoView({ block: "start" });
+    };
+    return button;
+  }
   function problem(code, action, detail) {
+    if (Object.hasOwn(help, code))
+      return help[code][lang];
     if (code === "INVALID_INPUT") {
       if (slug === "diskradar" && action === "growth")
         return zh ? "\u8BF7\u4F7F\u7528\u4F59\u91CF\u9875\u8FD4\u56DE\u7684\u5377\u5F15\u7528\uFF0C\u65F6\u95F4\u7A97\u53E3\u4E3A 5\u201360 \u79D2\uFF0C\u6761\u6570\u4E3A 1\u201320\u3002" : "Use the volume reference from Status, a 5\u201360 second window and a limit of 1\u201320.";
       if (slug === "diskradar" && action === "explain")
-        return zh ? "\u8BF7\u4ECE\u4F59\u91CF\u9875\u590D\u5236\u5B8C\u6574\u7684 incidentRef\uFF0C\u683C\u5F0F\u4E3A incident_ \u52A0 24 \u4F4D\u5C0F\u5199\u5341\u516D\u8FDB\u5236\u6570\u3002" : "Copy incidentRef from Status (incident_ and 24 lowercase hex digits).";
+        return zh ? "\u8BF7\u5148\u67E5\u770B\u4F59\u91CF\uFF0C\u9009\u62E9\u672C\u6B21\u544A\u8B66\u518D\u67E5\u770B\u8BC1\u636E\u3002" : "Copy incidentRef from Status (incident_ and 24 lowercase hex digits).";
       if (slug === "actioninbox" && action === "replay" && detail) {
         if (!detail.field && detail.reason === "too_big")
           return zh ? "\u65E0\u6CD5\u5BFC\u5165\uFF0C\u6BCF\u4E2A\u6587\u4EF6\u6700\u591A 20,000 \u6761\u4E8B\u4EF6\u3002" : "Cannot import more than 20,000 events per file.";
         if (detail.row && detail.field) {
-          const help = {
+          const help2 = {
             seq: zh ? "\u987B\u4E3A\u975E\u8D1F\u6574\u6570" : "must be a nonnegative integer",
             source: "pending, resolved, withdrawn, unknown",
             kind: "approval, question, error, result",
             createdAt: zh ? "\u987B\u4E3A\u975E\u8D1F\u6BEB\u79D2\u65F6\u95F4\u6233" : "expected a nonnegative millisecond timestamp"
           };
-          return (zh ? "\u65E0\u6CD5\u5BFC\u5165\uFF0C\u7B2C " + detail.row + " \u6761\u4E8B\u4EF6" : "Cannot import event " + detail.row) + " \xB7 " + detail.field + " \xB7 " + (help[detail.field] ?? (zh ? "\u987B\u4E3A\u975E\u7A7A\u5B57\u7B26\u4E32" : "expected a nonempty string"));
+          return (zh ? "\u65E0\u6CD5\u5BFC\u5165\uFF0C\u7B2C " + detail.row + " \u6761\u4E8B\u4EF6" : "Cannot import event " + detail.row) + " \xB7 " + detail.field + " \xB7 " + (help2[detail.field] ?? (zh ? "\u987B\u4E3A\u975E\u7A7A\u5B57\u7B26\u4E32" : "expected a nonempty string"));
         }
       }
       if (slug === "actioninbox" && action === "replay")
@@ -4253,7 +4583,7 @@ function panel(session, steps, locale, slug, signal, done) {
       if (slug === "toolscope" && action === "snapshot")
         return zh ? "\u914D\u7F6E\u65E0\u6548\u3002\u9010\u4E2A\u68C0\u67E5\u914D\u7F6E\u6587\u4EF6\u7684 JSON \u6216 YAML \u8BED\u6CD5\u3001\u91CD\u590D\u952E\u548C\u5B57\u6BB5\u7C7B\u578B\u3002" : "Invalid configuration. Check each JSON or YAML file for syntax, duplicate keys and field types.";
     }
-    return zh ? "\u68C0\u67E5\u5DE5\u4F5C\u533A\u8DEF\u5F84\u3001\u5F15\u7528\u4E0E\u786E\u8BA4\u72B6\u6001\u3002" : "Check workspace paths, references and confirmation.";
+    return zh ? "\u64CD\u4F5C\u672A\u5B8C\u6210\uFF0C\u8BF7\u6838\u5BF9\u672C\u6B21\u8F93\u5165\u5E76\u91CD\u65B0\u63D0\u4EA4\u3002\u82E5\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u3002" : "Check this input and try again. Re-select any updated records.";
   }
   function copyControl(content) {
     const button = el2("button", zh ? "\u590D\u5236\u7ED3\u679C" : "Copy result");
@@ -4276,17 +4606,26 @@ function panel(session, steps, locale, slug, signal, done) {
     };
     return button;
   }
+  let mapping;
   const drafts = /* @__PURE__ */ new Map();
   const versions = /* @__PURE__ */ new Map();
   let current, job = "", busy = false;
   function choose(step) {
     current = step;
+    menu.open = false;
+    currentTitle.textContent = titleOf(step);
+    guide.replaceChildren();
+    const more = el2("details");
+    more.className = "options";
+    more.append(el2("summary", zh ? "\u53EF\u9009\u8BBE\u7F6E\u4E0E\u5173\u8054\u8BB0\u5F55" : "Options and linked records"));
+    const options = el2("div");
+    more.append(options);
     for (const n of nav.querySelectorAll("button"))
       n.setAttribute("aria-pressed", String(n.dataset.id === step.name));
     form.replaceChildren();
     for (const [key, f] of Object.entries(step.form.properties)) {
-      const required = step.form.required?.includes(key);
-      const label = el2("label", display(key) + (required ? " *" : ""));
+      const required = f.default === void 0 && step.form.required?.includes(key);
+      const label = el2("label", caption(key) + (required ? " *" : ""));
       const complex = ["object", "array"].includes(f.type);
       const input = f.enum ? el2("select") : complex ? el2("textarea") : el2("input");
       input.name = key;
@@ -4298,7 +4637,7 @@ function panel(session, steps, locale, slug, signal, done) {
         });
       if (f.enum)
         for (const value of f.enum) {
-          const option = el2("option", value);
+          const option = el2("option", display(value));
           option.value = value;
           input.append(option);
         }
@@ -4310,18 +4649,28 @@ function panel(session, steps, locale, slug, signal, done) {
       else {
         const v = key === "requestId" ? crypto.randomUUID() : memory[key] ?? drafts.get(step.name)?.[key] ?? f.default;
         if (v !== void 0)
-          input.value = typeof v === "object" ? JSON.stringify(v) : String(v);
+          input.value = encode(key, v);
+        if (key === "filePattern" && !input.value)
+          input.value = "{{id}}.docx";
+        if (key === "idColumn" && !input.value)
+          input.value = "id";
+        if (input instanceof HTMLTextAreaElement)
+          input.rows = 2;
+        if (key === "findings" && reviewChoices.length) {
+          input.value = JSON.stringify(reviewChoices);
+          guide.append(el2("p", zh ? "\u5DF2\u9009\u7528\u8BC1\u636E\u5361\u4E2D\u7684\u5F15\u53E5\u3002\u8BF7\u5728\u63D0\u4EA4\u524D\u590D\u6838\u3002" : "Check the quotes from the selected evidence card before submitting."));
+        }
       }
       if (complex || key === "newRef" || key === "oldRef") {
         input.addEventListener("input", () => {
           let message = "";
           if (input.value && complex) {
             try {
-              const value = JSON.parse(input.value);
+              const value = decode(key, input.value, f.type);
               if (!value || typeof value !== "object" || Array.isArray(value) !== (f.type === "array"))
                 throw new Error();
             } catch {
-              message = zh ? "JSON \u683C\u5F0F\u4E0D\u6B63\u786E" : "Invalid JSON format";
+              message = hints[key]?.[lang] ?? (zh ? "\u8BF7\u68C0\u67E5\u8F93\u5165\u683C\u5F0F" : "Check the input format");
             }
           } else if (input.value && !/\.docx$/i.test(input.value)) {
             message = zh ? "\u8BF7\u9009\u62E9 DOCX \u6587\u6863" : "A DOCX document is required";
@@ -4334,14 +4683,199 @@ function panel(session, steps, locale, slug, signal, done) {
       const feedback = el2("small");
       feedback.setAttribute("aria-live", "polite");
       label.append(feedback);
-      if (f.description || complex)
-        label.append(el2("small", f.description ?? (f.type === "array" ? 'JSON \xB7 ["\u2026"]' : 'JSON \xB7 {"\u2026":"\u2026"}')));
-      form.append(label);
+      let hint = hints[key]?.[lang] ?? f.description;
+      if (key === "confirm" && step.name === "approve-packet")
+        hint = zh ? "\u4EC5\u5728\u590D\u6838\u8131\u654F\u7247\u6BB5\u540E\u6388\u6743\u6A21\u578B\u8BFB\u53D6\uFF0C\u6709\u6548\u671F 15 \u5206\u949F\u3002" : "Review masked excerpts before allowing model access for 15 minutes.";
+      if (key === "confirm" && slug === "diskradar")
+        hint = zh ? "\u8DF3\u8FC7\u9690\u85CF\u9879\u3001\u94FE\u63A5\u4E0E\u8DE8\u5377\u76EE\u5F55\u3002\u7D27\u6025\u544A\u8B66\u4E0D\u53D7\u9759\u9ED8\u5F71\u54CD\u3002" : "Skip hidden items, links and other volumes. Critical alerts bypass mute.";
+      if (key === "includeTaskSessions")
+        hint = zh ? "\u4EC5\u9650\u6B64\u5DE5\u4F5C\u533A\u4E2D\u7531\u540C\u4E00\u4EFB\u52A1\u65B0\u5EFA\u7684\u4F1A\u8BDD\u3002" : "Only sessions created by this task in the same workspace.";
+      if (hint)
+        label.append(el2("small", hint));
+      const compact = slug === "collectcheck" && key === "idColumn" || autoKeys.has(key) && !!input.value || !required && !["configRefs", "nameColumn", "idColumn", "mode", "includeTaskSessions", "filter"].includes(key) || key === "findings" && reviewChoices.length > 0 || key === "minutes" && !["mute", "quiet", "snooze"].includes(step.name);
+      if (key === "requestId" && input instanceof HTMLInputElement)
+        input.readOnly = true;
+      if (key === "fields" && mapping?.fields.length) {
+        const group = el2("details");
+        group.className = "maker";
+        group.append(el2("summary", zh ? "\u4ECE\u540D\u5355\u8868\u5934\u9009\u62E9\u5BF9\u5E94\u5217" : "Match template fields to columns"));
+        const selects = /* @__PURE__ */ new Map();
+        const initial = decode("fields", input.value, "object");
+        for (const field of mapping.fields) {
+          const line = el2("label", field), pick = el2("select");
+          const empty = el2("option", zh ? "\u4F7F\u7528\u540C\u540D\u5217" : "Match by name");
+          empty.value = "";
+          pick.append(empty);
+          for (const col of mapping.columns) {
+            const option = el2("option", col);
+            option.value = col;
+            pick.append(option);
+          }
+          pick.value = initial[field] ?? "";
+          selects.set(field, pick);
+          pick.onchange = () => {
+            input.value = encode("fields", Object.fromEntries([...selects].filter(([, v]) => v.value).map(([k, v]) => [k, v.value])));
+            input.dispatchEvent(new Event("input"));
+          };
+          line.append(pick);
+          group.append(line);
+        }
+        form.append(group);
+      }
+      if (key === "materials") {
+        const add = el2("button", zh ? "\u6DFB\u52A0\u6750\u6599" : "Add material");
+        add.type = "button";
+        add.onclick = () => {
+          const name = form.elements.namedItem("materialName").value.trim();
+          const ext = form.elements.namedItem("suffixes").value.trim();
+          if (!name || !ext) {
+            feedback.textContent = zh ? "\u8BF7\u586B\u5199\u6750\u6599\u540D\u548C\u6269\u5C55\u540D" : "Enter name and extensions";
+            return;
+          }
+          input.value = [input.value, name + " | " + ext].filter(Boolean).join("\n");
+          input.dispatchEvent(new Event("input"));
+          input.focus();
+        };
+        const maker = el2("details");
+        maker.className = "maker";
+        maker.append(el2("summary", zh ? "\u6309\u540D\u79F0\u6DFB\u52A0\u6750\u6599" : "Material builder"));
+        for (const [n, text2] of [
+          ["materialName", zh ? "\u6750\u6599\u540D" : "Name"],
+          ["suffixes", zh ? "\u6269\u5C55\u540D" : "Extensions"]
+        ]) {
+          const l = el2("label", text2), e = el2("input");
+          e.name = n;
+          l.append(e);
+          maker.append(l);
+        }
+        maker.append(add);
+        form.append(maker);
+      }
+      (compact ? options : form).append(label);
+      input.addEventListener("invalid", () => {
+        if (more.contains(input))
+          more.open = true;
+      });
     }
-    const title = step.label.split("|")[zh ? 0 : 1] ?? step.name;
-    run.textContent = (zh ? "\u6267\u884C \xB7 " : "Run \xB7 ") + title;
+    if (options.childElementCount)
+      form.append(more);
+    run.textContent = titleOf(step);
   }
-  function render(v, depth = 0) {
+  function cards(key, items, demo) {
+    const container = el2("div");
+    container.className = "cards";
+    let cursor = 0;
+    const load = el2("button", zh ? "\u67E5\u770B\u66F4\u591A" : "Show more");
+    load.type = "button";
+    function more() {
+      load.remove();
+      for (const row of items.slice(cursor, cursor + 25)) {
+        const c = el2("article");
+        const actions = el2("div");
+        actions.className = "quick";
+        const focus = { itemRef: row.itemRef, expectedRev: row.rev };
+        if (slug === "collectcheck") {
+          c.append(el2("strong", [row.id, row.name, row.material].join(" \xB7 ")), el2("span", display(row.status)));
+          if (row.reason)
+            c.append(el2("small", display(row.reason)));
+          for (const file of row.candidates ?? []) {
+            const sep = file.lastIndexOf(" \xB7 ");
+            if (!demo && row.status === "review" && sep > 0)
+              actions.append(jump("resolve", { slotRef: row.slotRef, itemRef: file.slice(sep + 3) }, (zh ? "\u9009\u62E9 " : "Select ") + file.slice(0, sep)));
+            else
+              c.append(el2("small", file.slice(0, sep > 0 ? sep : void 0)));
+          }
+        } else if (slug === "revisioncheck") {
+          c.append(el2("strong", row.pointId), el2("span", display(row.result)));
+          const pair = el2("div");
+          pair.className = "evidence";
+          const quotes = [];
+          for (const v of row.candidates ?? [
+            { role: "comment", quote: row.comment },
+            { role: "reply", quote: row.reply }
+          ]) {
+            if (!v.quote)
+              continue;
+            const line = el2("div");
+            line.append(el2("small", caption(v.role)), el2("p", v.quote));
+            pair.append(line);
+            if (v.blockId)
+              quotes.push({ role: v.role, blockId: v.blockId, version: v.version, quote: v.quote });
+          }
+          c.append(pair);
+          if (!demo) {
+            const point = { pointId: row.pointId };
+            actions.append(jump("review", point), jump("link-reply", point), jump("edit-points", point));
+            if (quotes.length) {
+              const btn = jump("verify");
+              const open = btn.onclick;
+              btn.onclick = (e) => {
+                if (busy)
+                  return;
+                reviewChoices = [{ pointId: row.pointId, response: "changed", evidence: quotes.slice(0, 10) }];
+                open.call(btn, e);
+              };
+              actions.prepend(btn);
+            } else
+              actions.prepend(jump("candidates", { pointIds: [row.pointId] }));
+          }
+        } else if (slug === "actioninbox") {
+          c.append(el2("strong", display(row.kind)), el2("span", display(row.source)), el2("small", new Date(row.createdAt).toLocaleString(zh ? "zh-CN" : "en-US")));
+          if (!demo && row.itemRef) {
+            actions.append(jump("explain", focus));
+            if (!row.read)
+              actions.append(jump("mark-read", focus));
+            if (row.source === "pending")
+              actions.append(jump("snooze", focus));
+            actions.append(jump(row.dismissed ? "restore" : "dismiss", focus));
+            if (!row.saved)
+              actions.append(jump("save", focus));
+          }
+        } else if (slug === "toolscope") {
+          c.append(el2("strong", row.kind === "mcp" ? "MCP" : display(row.kind)), el2("span", display(row.version)), el2("small", display(row.source) + " \xB7 " + row.alias));
+          if (!demo)
+            actions.append(jump("explain", { itemRef: row.itemRef }));
+        } else if (slug === "runwatch") {
+          c.append(el2("strong", row.businessDate), el2("span", display(row.artifact)), render({
+            delivery: row.delivery,
+            turnExecution: row.turnExecution,
+            execution: row.execution,
+            verified: row.verified,
+            model: row.model
+          }));
+          if (row.attribution)
+            c.append(el2("p", display(row.attribution)));
+          if (!demo && row.occurrenceRef)
+            actions.append(jump("explain", { occurrenceRef: row.occurrenceRef }));
+        } else if (slug === "diskradar") {
+          c.append(el2("strong", row.name), el2("span", size(row.deltaBytes)), el2("small", display(row.quality)));
+          const meter = el2("meter");
+          meter.min = 0;
+          meter.max = Math.max(...items.map((i) => Math.abs(Number(i.deltaBytes))), 1);
+          meter.value = Math.abs(Number(row.deltaBytes));
+          meter.setAttribute("aria-label", row.name);
+          c.append(meter);
+        }
+        if (actions.childElementCount)
+          c.append(actions);
+        container.append(c);
+      }
+      cursor += 25;
+      if (cursor < items.length)
+        container.append(load);
+    }
+    load.onclick = more;
+    more();
+    return container;
+  }
+  function size(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n))
+      return "\u2014";
+    const i = Math.max(0, Math.min(4, Math.floor(Math.log2(Math.abs(n) || 1) / 10)));
+    return Number((n / 1024 ** i).toFixed(2)) + " " + ["B", "KiB", "MiB", "GiB", "TiB"][i];
+  }
+  function render(v, depth = 0, demo = false) {
     if (typeof v === "string" && slug === "batchdoc" && v.startsWith("data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,")) {
       const a = el2("a", zh ? "\u4E0B\u8F7D\u6837\u5F20" : "Download sample");
       a.href = v;
@@ -4373,10 +4907,52 @@ function panel(session, steps, locale, slug, signal, done) {
     if (Array.isArray(v))
       return el2("span", v.join(" \xB7 ") || "\u2014");
     const dl = el2("dl");
+    const detail = el2("details"), extra = el2("dl");
+    detail.append(el2("summary", zh ? "\u67E5\u770B\u8BB0\u5F55\u8BE6\u60C5" : "Record details"), extra);
     for (const [k, value] of Object.entries(v)) {
+      if (value === void 0)
+        continue;
       const dd = el2("dd");
-      dd.append(render(value, depth + 1));
-      dl.append(el2("dt", display(k)), dd);
+      const rows = Array.isArray(value) && value.length && typeof value[0] === "object";
+      const card = depth === 0 && rows && (slug === "collectcheck" && k === "detail" || slug === "revisioncheck" && ["points", "items"].includes(k) || k === "items" && ["actioninbox", "runwatch", "toolscope", "diskradar"].includes(slug));
+      if (k === "counts" && value && typeof value === "object") {
+        const stats = el2("div");
+        stats.className = "stats";
+        for (const [key, v2] of Object.entries(value)) {
+          const cell = el2("div");
+          cell.append(el2("small", caption(key)), el2("strong", String(v2 ?? "\u2014")));
+          stats.append(cell);
+        }
+        dd.append(stats);
+      } else if (k === "trend" && Array.isArray(value)) {
+        const graph = el2("div");
+        graph.className = "trend";
+        const bytes = value.map((x) => Number(x.free));
+        const min = Math.min(...bytes), max = Math.max(...bytes);
+        value.forEach((sample, i) => {
+          const bar = el2("span");
+          bar.title = new Date(sample.ms).toLocaleTimeString() + " \xB7 " + size(sample.free);
+          bar.style.height = (max === min ? 50 : 12 + 88 * (bytes[i] - min) / (max - min)) + "%";
+          graph.append(bar);
+        });
+        dd.append(graph, el2("small", size(bytes[0]) + " \u2192 " + size(bytes.at(-1))));
+      } else if (card)
+        dd.append(cards(k, value, demo));
+      else if (["freeBytes", "logicalBytes", "deltaBytes", "decreaseBytes"].includes(k) && value !== null)
+        dd.textContent = size(value);
+      else if (["createdAt", "asOf", "observedAt", "observedThrough", "snoozeUntil", "capturedAt", "ms"].includes(k) && value)
+        dd.textContent = new Date(value).toLocaleString(zh ? "zh-CN" : "en-US");
+      else if (["name", "file", "comment", "reply", "quote", "id", "material"].includes(k) && typeof value === "string" && !value.startsWith("data:"))
+        dd.textContent = value;
+      else
+        dd.append(render(value, depth + 1, demo));
+      const meta = autoKeys.has(k) || /Refs?$/.test(k) || ["digest", "ruleHash", "history", "seq", "nextCursor", "rev", "epoch"].includes(k);
+      (meta ? extra : dl).append(el2("dt", caption(k)), dd);
+    }
+    if (extra.childElementCount) {
+      const x = el2("dd");
+      x.append(detail);
+      dl.append(el2("dt", zh ? "\u8BE6\u60C5" : "Details"), x);
     }
     return dl;
   }
@@ -4396,10 +4972,10 @@ function panel(session, steps, locale, slug, signal, done) {
         if (!input.value)
           continue;
         try {
-          body[k] = f.type === "string" ? input.value : JSON.parse(input.value);
+          body[k] = decode(k, input.value, f.type);
         } catch {
           input.focus();
-          output.textContent = k + " \xB7 " + (zh ? "\u8BF7\u68C0\u67E5 JSON \u683C\u5F0F" : "Invalid JSON");
+          output.textContent = caption(k) + " \xB7 " + (hints[k]?.[lang] ?? (zh ? "\u8BF7\u68C0\u67E5\u683C\u5F0F" : "Check format"));
           return;
         }
       }
@@ -4428,7 +5004,21 @@ function panel(session, steps, locale, slug, signal, done) {
       if (!r.ok) {
         const code = r.error?.code ?? "INVALID_INPUT";
         done(demo, code);
-        output.textContent = code + " \xB7 " + problem(code, action, r.error?.detail);
+        const key = r.error?.detail?.field?.split(".")[0] ?? (code === "REF_EXPIRED" ? Object.keys(current.form.properties).find((k) => autoKeys.has(k) && k.endsWith("Ref")) : void 0) ?? "";
+        const target = form.elements.namedItem(key);
+        const msg = problem(code, action, r.error?.detail);
+        output.replaceChildren(el2("strong", titleOf(current) + " \xB7 " + (target ? caption(key) : zh ? "\u672A\u5B8C\u6210" : "Not completed")), el2("p", msg));
+        if (target) {
+          const more = target.closest("details");
+          if (more)
+            more.open = true;
+          target.setAttribute("aria-invalid", "true");
+          target.addEventListener("input", () => target.removeAttribute("aria-invalid"), { once: true });
+          target.focus();
+          const note = target.closest("label")?.querySelector("small");
+          if (note)
+            note.textContent = msg;
+        }
         return;
       }
       if (!demo && r.data) {
@@ -4444,6 +5034,12 @@ function panel(session, steps, locale, slug, signal, done) {
             memory[k] = v;
         if (r.data.rev)
           memory.expectedRev = r.data.rev;
+        if (slug === "actioninbox" && body.itemRef)
+          memory.itemRef = body.itemRef;
+        if (slug === "toolscope" && r.data.snapshotRef)
+          memory.itemRef = void 0;
+        if (slug === "diskradar" && ["status", "configure"].includes(action))
+          memory.incidentRef = r.data.incidentRef;
         if (r.data.roundRef) {
           if (memory.previousRoundRef) {
             memory.beforeRef = memory.previousRoundRef;
@@ -4460,7 +5056,26 @@ function panel(session, steps, locale, slug, signal, done) {
         if (r.data.items?.[0]?.occurrenceRef)
           memory.occurrenceRef = r.data.items[0].occurrenceRef;
       }
-      const result = render(r.data);
+      if (!demo) {
+        if (action === "inspect" && slug === "batchdoc") {
+          mapping = { fields: r.data.fields, columns: r.data.columns };
+          drafts.delete("preview");
+          for (const key of ["planRef", "jobId", "updatedPlanRef"])
+            delete memory[key];
+        }
+        reviewChoices = [];
+        if (r.data.points?.[0]?.pointId)
+          memory.pointId = r.data.points[0].pointId;
+        if (slug === "revisioncheck" && action === "index") {
+          delete memory.pointIds;
+          delete memory.packetRef;
+          drafts.delete("verify");
+          drafts.delete("candidates");
+        }
+        if (slug === "runwatch" && body.ruleRef)
+          memory.ruleRef = body.ruleRef;
+      }
+      const result = render(r.data, 0, demo);
       output.replaceChildren(el2("strong", demo ? zh ? "\u5185\u7F6E\u793A\u4F8B" : "Built-in example" : zh ? "\u672C\u673A\u7ED3\u679C" : "Local result"));
       if (!demo && (["runwatch", "diskradar", "actioninbox"].includes(slug) || slug === "collectcheck" && action === "draft"))
         output.append(copyControl(result));
@@ -4474,6 +5089,28 @@ function panel(session, steps, locale, slug, signal, done) {
         }
       }
       output.append(result);
+      if (!demo) {
+        let next = suggestions[slug]?.[action];
+        if (slug === "batchdoc" && action === "generate" && r.data.state === "done")
+          next = "";
+        if (slug === "diskradar" && action === "status" && r.data.mode === "online")
+          next = "growth";
+        const follow = el2("div");
+        follow.className = "quick";
+        if (next)
+          follow.append(jump(next));
+        if (slug === "diskradar" && r.data.incidentRef)
+          follow.append(jump("explain", { incidentRef: r.data.incidentRef }));
+        if (slug === "revisioncheck" && action === "candidates")
+          follow.append(jump("approve-packet"));
+        if (slug === "collectcheck" && action === "scan" && memory.beforeRef)
+          follow.append(jump("compare"));
+        if (slug === "actioninbox" && !r.data.items)
+          follow.append(jump("counts"));
+        output.append(follow);
+      }
+      if (!demo)
+        output.scrollIntoView({ block: "nearest" });
       done(demo);
       if (!demo)
         choose(current);
@@ -4490,8 +5127,13 @@ function panel(session, steps, locale, slug, signal, done) {
     const b = el2("button", String(steps.indexOf(step) + 1).padStart(2, "0") + " \xB7 " + (step.label.split("|")[zh ? 0 : 1] ?? step.name));
     b.dataset.id = step.name;
     b.onclick = () => {
-      if (current !== step && !busy)
-        choose(step);
+      if (!busy) {
+        if (current !== step)
+          choose(step);
+        else
+          menu.open = false;
+        heading.focus();
+      }
     };
     nav.append(b);
   }
@@ -4509,7 +5151,7 @@ function panel(session, steps, locale, slug, signal, done) {
     const target = e.target;
     const first = form.querySelector(":invalid");
     if (target === first)
-      output.textContent = display(target.name) + " \xB7 " + target.validationMessage;
+      output.textContent = caption(target.name) + " \xB7 " + (target.validity.valueMissing ? zh ? "\u8BF7\u586B\u5199\u6216\u786E\u8BA4\u6B64\u9879" : "Complete this required field" : target.validationMessage);
   }, true);
   form.onsubmit = (e) => {
     e.preventDefault();

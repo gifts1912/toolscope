@@ -40396,7 +40396,21 @@ function createWork(w, o) {
   const store = new Store(o.home, JSON.stringify([root, o.scope ?? "standalone"]));
   const runtime = o.host;
   async function call(name, body, local = false, signal = new AbortController().signal) {
+    let pathField;
     try {
+      let workspacePath2 = function(value, directory = false) {
+        try {
+          return confined(root, value, directory);
+        } catch (err) {
+          if (local && x.success)
+            pathField = Object.keys(a.schema.shape).find((k) => {
+              const input2 = x.data[k];
+              return input2 === value || Array.isArray(input2) && input2.includes(value) || k === "configRefs" && Array.isArray(input2) && input2.some((v) => x.data.projectRef + "/" + v === value);
+            });
+          throw err;
+        }
+      };
+      var workspacePath = workspacePath2;
       check2(Object.hasOwn(w.actions, name), "UNKNOWN_ACTION");
       const a = w.actions[name];
       check2(!a.local || local, "LOCAL_ONLY");
@@ -40406,15 +40420,16 @@ function createWork(w, o) {
       if (runtime?.validate)
         check2(await runtime.validate().catch(() => false), "OUT_OF_SCOPE");
       const x = a.schema.safeParse(body);
-      check2(x.success);
+      if (!x.success)
+        throw x.error;
       const ctx = {
         root,
         store,
         local,
         signal,
         host: o.host,
-        read: (p) => (0, import_node_fs2.readFileSync)(confined(root, p)),
-        dir: (p) => confined(root, p, true),
+        read: (p) => (0, import_node_fs2.readFileSync)(workspacePath2(p)),
+        dir: (p) => workspacePath2(p, true),
         allow: async (key) => {
           if (o.account)
             check2(await o.account.allowed(key === void 0 ? void 0 : useKey(hash2(key))), "PRO_REQUIRED");
@@ -40431,7 +40446,7 @@ function createWork(w, o) {
     } catch (e) {
       const code = e instanceof Failure ? e.message : e instanceof SyntaxError || e instanceof external_exports.ZodError ? "INVALID_INPUT" : e?.code === "ENOENT" ? "NOT_FOUND" : "PROCESS_FAILED";
       const issue3 = local && e instanceof external_exports.ZodError ? e.issues[0] : void 0;
-      const detail = issue3 && {
+      const detail = pathField ? { field: pathField, reason: code } : issue3 && {
         field: issue3.path.filter((x) => typeof x === "string").join("."),
         row: typeof issue3.path[0] === "number" ? issue3.path[0] + 1 : void 0,
         reason: issue3.code
@@ -40599,28 +40614,52 @@ var workflow = {
     compare: action("\u5BF9\u6BD4\u57FA\u7EBF|Compare", { snapshotRef: ref, baselineRef: ref }, (c, x) => {
       const a = get(c, x.baselineRef), b = get(c, x.snapshotRef);
       const id = (i) => [i.kind, i.scope, i.alias].join("/");
-      const match = (i, rows) => rows.find((t) => id(t) === id(i));
-      const added = b.items.filter((i) => !match(i, a.items)).map((i) => i.itemRef);
-      const unresolved = a.items.filter((i) => !match(i, b.items)).map((i) => i.itemRef);
-      const changes = b.items.flatMap((i) => {
-        const old = match(i, a.items);
-        if (!old || old.version === i.version && old.range === i.range && old.source === i.source && old.provider === i.provider && old.delayed === i.delayed)
+      const shared = !!(a.anonymous || b.anonymous);
+      const comparable = (i) => JSON.stringify(shared ? [i.range] : [i.range, i.provider, i.delayed, i.source, i.version]);
+      const groups = /* @__PURE__ */ new Map();
+      for (const old of a.items) {
+        const group = groups.get(id(old)) ?? [];
+        group.push(old);
+        groups.set(id(old), group);
+      }
+      const added = [];
+      const pending = b.items.filter((i) => {
+        const group = groups.get(id(i));
+        const index = group?.findIndex((old) => comparable(old) === comparable(i)) ?? -1;
+        if (group && index >= 0) {
+          group.splice(index, 1);
+          return false;
+        }
+        return true;
+      });
+      const changes = pending.flatMap((i) => {
+        const old = groups.get(id(i))?.shift();
+        if (!old) {
+          added.push(i.itemRef);
           return [];
-        const version3 = rangeCheck({ range: old.range ?? i.range, version: i.version });
+        }
+        const sourceChanged = shared ? null : i.source !== old.source || i.provider !== old.provider;
+        const versionChanged = shared ? null : old.version !== i.version;
+        const delayedChanged = shared ? null : old.delayed !== i.delayed;
+        const rangeChanged = old.range !== i.range;
+        if (!sourceChanged && !versionChanged && !delayedChanged && !rangeChanged) return [];
         return [
           {
             itemRef: i.itemRef,
-            version: version3,
-            sourceChanged: i.source !== old.source || i.provider !== old.provider,
-            versionChanged: old.version !== i.version,
+            version: rangeCheck({ range: old.range ?? i.range, version: i.version }),
+            sourceChanged,
+            versionChanged,
+            delayedChanged,
+            rangeChanged,
             beforeVersion: old.version ?? null,
             afterVersion: i.version ?? null,
-            rangeChanged: old.range !== i.range,
-            delayedChanged: old.delayed !== i.delayed
+            beforeRange: old.range ?? null,
+            afterRange: i.range ?? null
           }
         ];
       });
-      return { added, unresolved, changes, coverage: b.coverage };
+      const unresolved = [...groups.values()].flat().map((i) => i.itemRef);
+      return { added, unresolved, changes, comparison: shared ? "shared-fields" : "full", coverage: b.coverage };
     }),
     "export-baseline": action(
       "\u5BFC\u51FA\u533F\u540D\u57FA\u7EBF|Export baseline",
@@ -40640,7 +40679,12 @@ var workflow = {
       (c, x) => {
         const data = base.parse(JSON.parse(c.read(x.file).toString()));
         const items = data.items.map((i) => ({ ...fact(i.kind, i.alias, i), ...i }));
-        const baselineRef = c.store.put("snapshot", { items, coverage: "static", capturedAt: (/* @__PURE__ */ new Date()).toISOString() });
+        const baselineRef = c.store.put("snapshot", {
+          anonymous: true,
+          items,
+          coverage: "static",
+          capturedAt: (/* @__PURE__ */ new Date()).toISOString()
+        });
         return { baselineRef, count: items.length };
       },
       true
@@ -40658,7 +40702,7 @@ var import_node_path5 = require("node:path");
 // package.json
 var package_default = {
   name: "toolscope",
-  version: "0.1.1",
+  version: "0.1.2",
   private: true,
   type: "module",
   description: "MCP \u5DE5\u5177\u914D\u7F6E\u8BCA\u65AD\uFF1A\u5BF9\u6BD4\u4E0D\u540C\u914D\u7F6E\u4E2D\u7684\u5DE5\u5177\u58F0\u660E\uFF0C\u89E3\u91CA\u53EF\u89C1\u6027\u8BC1\u636E\u4E0E\u7248\u672C\u5DEE\u5F02\u3002\u53EA\u8BFB\u914D\u7F6E\uFF0C\u4E0D\u542F\u52A8\u5916\u90E8\u5DE5\u5177\uFF0C\u672C\u673A\u5904\u7406\u3002",

@@ -13,19 +13,19 @@ dsh plugin --profile web add dsh-toolscope
 Use DeepSeek Harness 0.4.0-rc.1. Choose the profile you run, close it before installation, then restart it. Each profile has its own plugin list.
 
 ```bash
-dsh plugin --profile web add dsh-toolscope@0.1.1
+dsh plugin --profile web add dsh-toolscope@0.1.2
 ```
 
 For Desktop, start it once, quit it fully, then install into its desktop profile.
 
 ```bash
-dsh plugin --profile desktop add dsh-toolscope@0.1.1
+dsh plugin --profile desktop add dsh-toolscope@0.1.2
 ```
 
-If your registry has not picked up the release or your package manager delays new versions, download the [release archive](https://github.com/gifts1912/toolscope/releases/download/v0.1.1/dsh-toolscope-0.1.1.tgz). From the folder containing that file, run the following command for the web profile. Replace web with desktop for the desktop application.
+If your registry has not picked up the release or your package manager delays new versions, download the [release archive](https://github.com/gifts1912/toolscope/releases/download/v0.1.2/dsh-toolscope-0.1.2.tgz). From the folder containing that file, run the following command for the web profile. Replace web with desktop for the desktop application.
 
 ```bash
-dsh plugin --profile web add ./dsh-toolscope-0.1.1.tgz
+dsh plugin --profile web add ./dsh-toolscope-0.1.2.tgz
 ```
 
 ![ToolScope demo](assets/demo-toolscope-en.gif)
@@ -36,8 +36,8 @@ dsh plugin --profile web add ./dsh-toolscope-0.1.1.tgz
 Node.js 24 or newer is required. Inspect the command list before using real files. Run this in a directory you control.
 
 ```bash
-npx -y toolscope-mcp@0.1.1 describe
-npx -y toolscope-mcp@0.1.1 serve --open
+npx -y toolscope-mcp@0.1.2 describe
+npx -y toolscope-mcp@0.1.2 serve --open
 ```
 
-Use `npx -y toolscope-mcp@0.1.1 mcp` for stdio. To register with one of Cursor, Claude Code or Codex, use `npx -y toolscope-mcp@0.1.1 install --hosts cursor`, substituting `claude-code` or `codex` as needed. Use `uninstall` with the same host to remove registration. The local panel uses paths relative to the current workspace. Confirm any writes in the panel. The standalone CLI cannot observe live Harness sessions. Skill-only installations have no direct access to your computer.
+Use `npx -y toolscope-mcp@0.1.2 mcp` for stdio. To register with one of Cursor, Claude Code or Codex, use `npx -y toolscope-mcp@0.1.2 install --hosts cursor`, substituting `claude-code` or `codex` as needed. Use `uninstall` with the same host to remove registration. The local panel uses paths relative to the current workspace. Confirm any writes in the panel. The standalone CLI cannot observe live Harness sessions. Skill-only installations have no direct access to your computer.

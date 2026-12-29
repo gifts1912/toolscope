@@ -1,6 +1,6 @@
 {
   "name": "dsh-toolscope",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP Configuration Audit — Compare tool declarations across local configurations. Explain missing evidence and version mismatches without running commands. Local processing on your computer.",
   "homepage": "https://zhiyuanv.com/toolscope.html",
   "repository": {

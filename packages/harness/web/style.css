@@ -196,6 +196,345 @@ body {
   border-radius: 6px;
 }
 
+/* Shared work area. Leave the host account, purchase and promotion controls alone. */
+#content {
+  --accent: #0a665e;
+  --soft: #e4f4ef;
+  max-width: 880px;
+  gap: 12px;
+  margin: 18px auto;
+}
+.dark #content {
+  --accent: #7de3cd;
+  --soft: #163935;
+}
+#content > section {
+  padding: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#content > section:first-child {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+}
+#content h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+#content :is(summary, button) {
+  cursor: pointer;
+  min-height: 30px;
+}
+#content :is(summary, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#content summary {
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 30px;
+}
+#content .about summary {
+  width: fit-content;
+}
+#content .about p {
+  padding: 8px 0;
+}
+#content .task-menu {
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  min-width: 0;
+  background: var(--ui-solid);
+}
+#content .task-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  line-height: 1.4;
+}
+.task-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.task-menu > summary b {
+  font-size: 15px;
+  color: var(--ui-text);
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 10px;
+}
+.task-menu > summary span {
+  white-space: nowrap;
+}
+.task-menu > summary span::after {
+  content: "⌄";
+  margin-inline-start: 6px;
+}
+.task-menu[open] > summary span::after {
+  content: "⌃";
+}
+#actions {
+  padding: 8px 12px 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+}
+#actions button {
+  text-align: left;
+  font-size: 13px;
+}
+#fields,
+#fields .options > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+#fields label {
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#fields label small {
+  font-weight: 400;
+  font-size: 12px;
+}
+#fields small:empty,
+#content .quick:empty {
+  display: none;
+}
+#fields :is(input, textarea, select) {
+  min-width: 0;
+  width: 100%;
+  font-weight: 400;
+  min-height: 38px;
+  max-width: 100%;
+  font-size: 14px;
+  padding: 7px 9px;
+}
+#fields textarea {
+  min-height: 54px;
+  resize: vertical;
+}
+#fields input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  margin: 0;
+  order: -1;
+}
+#fields label:has(input[type="checkbox"]) {
+  flex-flow: row wrap;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+}
+#fields label:has(input[type="checkbox"]) small {
+  flex-basis: 100%;
+}
+#fields .options,
+#fields .maker {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--ui-border);
+  min-width: 0;
+}
+#fields .options[open] summary,
+#fields .maker[open] label {
+  margin-bottom: 10px;
+}
+#fields [aria-invalid="true"],
+#fields :user-invalid {
+  border-color: #b9482f;
+}
+#content #run {
+  min-height: 40px;
+  padding: 8px 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+#content #run:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+#content #result {
+  font-variant-numeric: tabular-nums;
+}
+#result > strong {
+  margin-right: 12px;
+}
+#result > p {
+  margin-top: 8px;
+}
+#result :is(dd, dt) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#result dt {
+  font-size: 13px;
+}
+#result dd:has(> .cards) {
+  grid-column: 1/-1;
+}
+#result dl {
+  row-gap: 9px;
+  align-items: baseline;
+}
+#result .cards {
+  display: grid;
+  gap: 10px;
+  max-height: 580px;
+  overflow: auto;
+  padding: 3px;
+}
+#result .cards article {
+  border: 1px solid var(--ui-border);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#result article > * {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#result article > span {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+#result article > :is(.quick, dl, small, .evidence, meter, p) {
+  width: 100%;
+}
+#result .evidence {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+}
+#result .evidence div {
+  background: var(--ui-subtle);
+  padding: 10px;
+  border-radius: 8px;
+}
+#result .evidence p {
+  color: var(--ui-text);
+  margin-top: 4px;
+}
+#result meter {
+  accent-color: var(--accent);
+}
+#result .quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+#result .jump {
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid transparent;
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 7px 10px;
+}
+#result .jump:hover {
+  border-color: var(--accent);
+}
+#result table {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#result :is(td, th) {
+  min-width: 58px;
+  text-align: start;
+}
+#result a {
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  #bar {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  #content {
+    margin: 10px auto;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  #content > section {
+    padding: 12px;
+  }
+  #content h1 {
+    font-size: 18px;
+  }
+  #fields {
+    gap: 8px;
+    margin: 8px auto;
+  }
+  #fields label {
+    gap: 3px;
+  }
+  #content #try-example {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  #content #run {
+    width: 100%;
+  }
+  #result dd:has(> details) {
+    grid-column: 1/-1;
+  }
+}
+#result dd:has(> .stats),
+#result dd:has(> .trend) {
+  grid-column: 1/-1;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+  gap: 6px;
+}
+.stats > div {
+  padding: 8px;
+  background: var(--ui-subtle);
+  border-radius: 8px;
+}
+.stats strong {
+  font-size: 18px;
+  display: block;
+}
+.trend {
+  display: flex;
+  align-items: end;
+  height: 64px;
+  background: var(--ui-subtle);
+  gap: 3px;
+  padding: 6px;
+}
+.trend span {
+  flex: 1;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+}
+@media (max-width: 360px) {
+  #fields textarea {
+    min-height: 48px;
+  }
+  #fields {
+    gap: 6px;
+  }
+  #content .task-menu > summary {
+    padding: 6px 10px;
+  }
+}
+
 /*
  * Account button, account panel, upgrade dialog, email sign-in form and payment view.
  * Copied from Inkmap's style.css. The page must define these variables (light and, under :root.dark, dark):
