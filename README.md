@@ -4,6 +4,16 @@ MCP Configuration Audit — Compare tool declarations across local configuration
 
 [中文使用指南](packages/harness/README.zh.md) · [English guide](packages/harness/README.md) · [Zhiyuan Vision tools](https://www.zhiyuanv.com/software.html?lang=en)
 
+## Try it in DeepSeek Harness
+
+Compare the working and failing configurations. Check the preset and version, then verify visibility in the original host.
+
+[See the walkthrough](https://www.zhiyuanv.com/en/deepseek-harness-toolscope-plugin.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope)
+
+对比正常和异常环境的两份配置，检查当前预设及版本差异。处理后回到原宿主确认工具是否出现。
+
+[操作教程](https://www.zhiyuanv.com/deepseek-harness-toolscope-plugin.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope)
+
 ## Install
 
 ```bash
