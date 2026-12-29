@@ -1,0 +1,20 @@
+{
+  "name": "toolscope",
+  "version": "0.1.1",
+  "description": "MCP Configuration Audit — Compare tool declarations across local configurations. Explain missing evidence and version mismatches without running commands. Local processing on your computer.",
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/toolscope.html",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": "https://github.com/gifts1912/toolscope",
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MCP Configuration Audit · ToolScope",
+    "shortDescription": "MCP Configuration Audit — Compare tool declarations across local configurations. Explain missing evidence and version mismatches without running commands. Local processing on your computer.",
+    "category": "Productivity",
+    "developerName": "Zhiyuan Vision"
+  }
+}

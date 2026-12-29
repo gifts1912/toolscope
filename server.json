@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.zhiyuanv/toolscope",
+  "title": "MCP Configuration Audit · ToolScope",
+  "description": "MCP Configuration Audit — Compare tool declarations across local configurations",
+  "version": "0.1.1",
+  "websiteUrl": "https://zhiyuanv.com/toolscope.html",
+  "repository": {
+    "url": "https://github.com/gifts1912/toolscope",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/gifts1912/toolscope/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "toolscope-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}

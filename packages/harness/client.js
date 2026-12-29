@@ -346,8 +346,6 @@ function applyClient(ctx, slug, title, topic) {
       el.remove();
   }
   function openDemoInSidebar(anchorEl) {
-    writeFlag(STORAGE_WELCOME_DISMISSED);
-    clearWelcomePills();
     const sessionId = ctx.sidebarRight.mounted.getSnapshot() || "welcome";
     const target = anchorEl ? ctx.sidebarRight.focusedTarget?.(anchorEl) : void 0;
     const paneId = target?.host === "dock" ? target.paneId : void 0;
@@ -356,6 +354,8 @@ function applyClient(ctx, slug, title, topic) {
       ...paneId !== void 0 && { paneId },
       preferNewPane: true
     });
+    writeFlag(STORAGE_WELCOME_DISMISSED);
+    clearWelcomePills();
   }
   function openSession(tab) {
     const existing = sessions.get(tab.signal);
@@ -523,10 +523,27 @@ function applyClient(ctx, slug, title, topic) {
     demoBtn.type = "button";
     demoBtn.className = `${welcomeClass}-demo`;
     demoBtn.textContent = welcomeDemoText();
+    let pending;
+    const openWhenReady = (tries) => {
+      if (!pill.isConnected)
+        return;
+      try {
+        openDemoInSidebar(pill);
+      } catch (error) {
+        if (tries > 0 && /no session surface is mounted/i.test(String(error))) {
+          demoBtn.textContent = zh2() ? "\u6B63\u5728\u6253\u5F00\u2026" : "Opening\u2026";
+          pending = setTimeout(() => openWhenReady(tries - 1), 250);
+          return;
+        }
+        demoBtn.disabled = false;
+        demoBtn.textContent = zh2() ? "\u91CD\u8BD5\u793A\u4F8B" : "Retry demo";
+      }
+    };
     demoBtn.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      openDemoInSidebar(pill);
+      demoBtn.disabled = true;
+      openWhenReady(32);
     });
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -542,6 +559,7 @@ function applyClient(ctx, slug, title, topic) {
     pill.append(textEl, demoBtn, closeBtn);
     dockHarnessHint(pill, { close: closeBtn });
     return () => {
+      clearTimeout(pending);
       clearWelcomePills();
     };
   }, "" + title + " welcome pill");

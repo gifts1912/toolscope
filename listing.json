@@ -1,0 +1,80 @@
+{
+  "name": "toolscope",
+  "displayName": "MCP Configuration Audit · ToolScope",
+  "displayNameShort": "MCP Audit · ToolScope",
+  "displayNameZh": "MCP 工具配置诊断 · ToolScope",
+  "displayNameMiniZh": "工具诊断·ToolScope",
+  "description": "MCP Configuration Audit — Compare tool declarations across local configurations. Explain missing evidence and version mismatches without running commands. Local processing on your computer.",
+  "descriptionZh": "MCP 工具配置诊断：对比不同配置中的工具声明，解释可见性证据与版本差异。只读配置，不启动外部工具，本机处理。",
+  "capabilities": [
+    "Compare tool declarations across local configurations",
+    "Explain missing evidence and version mismatches without running commands",
+    "Process files locally without uploading source data"
+  ],
+  "capabilitiesZh": [
+    "对比不同配置中的工具声明",
+    "解释可见性证据与版本差异",
+    "只读配置，不启动外部工具，在本机处理"
+  ],
+  "keywords": [
+    "toolscope",
+    "MCP 工具配置诊断",
+    "工具诊断",
+    "MCP Configuration Audit",
+    "configuration",
+    "diagnostics",
+    "yaml",
+    "tool",
+    "snapshot",
+    "audit",
+    "baseline",
+    "compatibility",
+    "inventory",
+    "semver",
+    "deepseek-harness",
+    "dsh-plugin",
+    "mcp-server",
+    "mcp",
+    "local-first",
+    "typescript",
+    "codex",
+    "claude-code",
+    "cursor"
+  ],
+  "coreTerms": [
+    "工具诊断",
+    "MCP Configuration Audit",
+    "MCP Audit",
+    "configuration"
+  ],
+  "githubTopics": [
+    "configuration",
+    "diagnostics",
+    "yaml",
+    "tool",
+    "snapshot",
+    "audit",
+    "baseline",
+    "compatibility",
+    "inventory",
+    "semver",
+    "deepseek-harness",
+    "dsh-plugin",
+    "mcp-server",
+    "mcp",
+    "local-first",
+    "typescript",
+    "codex",
+    "claude-code",
+    "cursor",
+    "toolscope"
+  ],
+  "author": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com",
+    "url": "https://zhiyuanv.com"
+  },
+  "homepage": "https://zhiyuanv.com/toolscope.html",
+  "repository": "https://github.com/gifts1912/toolscope",
+  "category": "development"
+}
