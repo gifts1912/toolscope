@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToolScope</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 顶栏的 id 必须是 bar：开通页（可以关掉）打开时，共享包的账号界面只让它保持可用。账号按钮挂在 #account-slot 里。 -->
+  <header id="bar">
+    <strong id="app-name">ToolScope</strong>
+    <span id="app-version"></span>
+    <div id="account-slot"></div>
+  </header>
+  <main id="content">
+<section><button id="try-example" data-text="tryExample"></button><h1 data-text="title"></h1><p data-text="intro"></p></section>
+ <nav id="actions"></nav>
+ <section><small data-text="paths"></small><form id="fields"></form>
+ <button id="run" form="fields"></button> <button id="stop" hidden data-text="stop"></button></section>
+ <section id="result" role="status"></section>
+     <div id="demo-note"></div>
+    <!-- 云帆其他产品的推荐卡片出现在这里；没有推荐时是空的 -->
+    <div id="promo-slot" class="yf-promo-dock"></div>
+  </main>
+  <div id="toast" role="status" hidden></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

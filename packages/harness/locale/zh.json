@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MCP 工具配置诊断 · ToolScope",
+    "description": "MCP 工具配置诊断：对比不同配置中的工具声明，解释可见性证据与版本差异。只读配置，不启动外部工具，本机处理。",
+    "detail": "README.zh.md"
+  }
+}
