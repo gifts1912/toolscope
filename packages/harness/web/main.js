@@ -168,6 +168,10 @@ function sanitizePromoItems(raw) {
   return items;
 }
 var PROMO_VIEW_PLACEMENT = "view_opened";
+var PROMO_WELCOME_PLACEMENT = "first_open";
+function promoIcon(item) {
+  return item.imageRatio === "1:1" && item.image && DATA_IMAGE.test(item.image) ? item.image : void 0;
+}
 function attributedUrl(item) {
   try {
     const url = new URL(item.url);
@@ -186,35 +190,59 @@ function attributedUrl(item) {
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
+  { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
   { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
+  { id: "copyreg", name: "CopyReg", homeDir: ".copyreg" },
+  { id: "crosspost", name: "CrossPost", homeDir: ".crosspost" },
   { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
+  { id: "dataproof", name: "DataProof", homeDir: ".dataproof" },
+  { id: "defensedeck", name: "DefenseDeck", homeDir: ".defensedeck" },
+  { id: "demoredo", name: "DemoRedo", homeDir: ".demoredo" },
   { id: "diskradar", name: "DiskRadar", homeDir: ".diskradar" },
+  { id: "docpeek", name: "DocPeek", homeDir: ".docpeek" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "dossierkit", name: "DossierKit", homeDir: ".dossierkit" },
+  { id: "dubquill", name: "DubQuill", homeDir: ".dubquill" },
   { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
   { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
+  { id: "grantbudget", name: "GrantBudget", homeDir: ".grantbudget" },
+  { id: "grantproof", name: "GrantProof", homeDir: ".grantproof" },
+  { id: "granttrack", name: "GrantTrack", homeDir: ".granttrack" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
   { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
+  { id: "lecturetrace", name: "LectureTrace", homeDir: ".lecturetrace" },
+  { id: "livegloss", name: "LiveGloss", homeDir: ".livegloss" },
+  { id: "mockmend", name: "MockMend", homeDir: ".mockmend" },
   { id: "noterecall", name: "NoteHandoff", homeDir: ".noterecall" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "paperlucid", name: "PaperLucid", homeDir: ".paperlucid" },
+  { id: "paperplot", name: "PaperPlot", homeDir: ".paperplot" },
   { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "penprint", name: "PenPrint", homeDir: ".penprint" },
+  { id: "pixpeek", name: "PixPeek", homeDir: ".pixpeek" },
   { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
-  { id: "promptwake", name: "PromptWake", homeDir: ".promptwake" },
+  { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
+  { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
   { id: "redmast", name: "RedMast", homeDir: ".redmast" },
+  { id: "researchmap", name: "ResearchMap", homeDir: ".researchmap" },
   { id: "revisioncheck", name: "RevisionCheck", homeDir: ".revisioncheck" },
   { id: "runwatch", name: "RunWatch", homeDir: ".runwatch" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
   { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "statproof", name: "StatProof", homeDir: ".statproof" },
+  { id: "subquill", name: "SubQuill", homeDir: ".subquill" },
   { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
   { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
   { id: "toolscope", name: "ToolScope", homeDir: ".toolscope" },
@@ -227,6 +255,62 @@ var GENERATED_PRODUCTS = [
 // ../../packages/kit-core/dist/products.js
 var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
 
+// ../../packages/kit-core/dist/pii.js
+var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
+var label = (words, value) => new RegExp(`(?<=(?:${words})${GAP})${value}`, "gi");
+var SEP = "[-\\s./\xB7_]{0,2}";
+var PLACE = "(?:(?!\u8D1F\u8D23|\u4F4D\u4E8E|\u53C2\u4E0E|\u7BA1\u7406|\u7B79\u5907|\u8FD0\u8425|\u5B8C\u6210)[\\u4E00-\\u9FFF]){2,20}";
+var ROOM = "(?:\\s?[\\u4E00-\\u9FFF]{2,8}(?=\\s?[\\dA-Za-z]{1,4}\\s?(?:\u5EA7|\u680B|\u5E62|\u53F7\u697C)))?(?:\\s?[\\dA-Za-z\u4E00\u4E8C\u4E09\u56DB\u4E94\u516D\u4E03\u516B\u4E5D\u5341-]{1,6}\\s?(?:\u53F7\u697C|\u697C|\u5C42|\u5355\u5143|\u5E62|\u680B|\u5EA7|\u5BA4|\u53F7)?){0,4}";
+var RULES = [
+  ["\u8EAB\u4EFD\u8BC1", /(?<![0-9A-Za-z])[1-9]\d{5}[ -]?(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])[ -]?\d{3}[\dXx](?![0-9A-Za-z])/g],
+  ["\u8EAB\u4EFD\u8BC1", label("\u8EAB\u4EFD\u8BC1\u4EF6?|\u516C\u6C11\u8EAB\u4EFD|\u8BC1\u4EF6|ID ?Card", "[1-9]\\d{14}(?:\\d{2}[\\dXx])?(?![0-9A-Za-z])")],
+  ["\u62A4\u7167", label("\u62A4\u7167|\u901A\u884C\u8BC1|Passport", "[A-Z]{1,2}\\d{7,8}(?![0-9A-Za-z])")],
+  ["\u8EAB\u4EFD\u8BC1", label("\u519B\u5B98\u8BC1|\u58EB\u5175\u8BC1|\u8B66\u5B98\u8BC1", "[\\u4E00-\\u9FFF]{0,3}\u5B57?\u7B2C?\\d{6,10}\u53F7?(?!\\d)")],
+  ["\u8D26\u53F7", label("\u8D26\u53F7|\u5E10\u53F7|\u8D26\u6237|\u5E10\u6237|\u5361\u53F7|\u94F6\u884C\u5361|Account", "\\d(?:[ -]?\\d){9,24}(?!\\d)")],
+  ["\u8D26\u53F7", /(?<![\d.])(?:62|4\d|5[1-5])\d{2}([ -])\d{4}\1\d{4}\1\d{4}(?:\1\d{1,3})?(?!\d)/g],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+\s?(?:@|\(at\)|\[at\]) ?(?:\n ?)?[A-Za-z0-9-]+(?: ?(?:[.\u3002]|\(dot\)|\[dot\]) ?[A-Za-z0-9-]+)*(?:[.\u3002]| ?(?:\(dot\)|\[dot\]) ?)[A-Za-z]{2,}/gi],
+  ["\u90AE\u7BB1", /[A-Za-z0-9._%+-]+ at [A-Za-z0-9-]+(?: dot [A-Za-z0-9-]+)* dot (?:com|net|org|edu|gov|cn|io|me|co|info|hk|tw|uk|de|jp|sg)(?![A-Za-z])/gi],
+  ["\u90AE\u7BB1", label("\u90AE\u7BB1|\u90AE\u4EF6|E-?mail", "[A-Za-z0-9._%+-]+(?: [A-Za-z0-9._%+-]+)* ?@ ?[A-Za-z0-9-]+(?: ?\\. ?[A-Za-z0-9-]+)+")],
+  ["\u624B\u673A", new RegExp(`(?<![\\d.])(?:\\(?\\+?(?:00)?86\\)?${SEP})?1[3-9]\\d(?:${SEP}\\d{4}${SEP}\\d{4}|${SEP}\\d{3}${SEP}\\d{5}|(?:[-\\s./_]\\d{2}){4})(?!\\d|\\.\\d)`, "g")],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z]|[0-9A-Za-z][-_/]|\d,)\(?0\d{2,3}\)?[-\s]?\d{3,4}[-\s]?\d{4}(?:\s*(?:转|分机|ext\.?|-)\s*\d{1,6})?(?!\d)/gi],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z])\([2-9]\d{2}\)[ -]?\d{3}[ -.]\d{4}(?!\d)/g],
+  ["\u7535\u8BDD", /(?<![0-9A-Za-z+:.])\+\(?[1-9][\d\s().-]{6,16}\d(?!\d)/g],
+  ["\u5FAE\u4FE1", label("\u5FAE\u4FE1|WeChat|VX", "(?=[A-Za-z0-9_-]*[0-9_])[A-Za-z][A-Za-z0-9_-]{5,19}(?![A-Za-z0-9_-])")],
+  ["\u5FAE\u4FE1", /(?<=(?:微\s?信\s?号?|WeChat|VX|(?<![A-Za-z])wx)\s*[:(]\s*)[A-Za-z0-9_-]{5,20}(?![A-Za-z0-9_-])/gi],
+  ["QQ", label("(?<![A-Za-z])QQ", "[1-9]\\d{4,11}(?!\\d)")],
+  ["\u4F4F\u5740", /(?<=(?:家庭住址|现住址|现居住地|居住地址|通讯地址|联系地址|收件地址|住址|(?<![\u4E00-\u9FFF])地址|(?<![A-Za-z] ?)Address)\s*:\s*)(?!https?:|www\.|[^|;\n]*@)[^|;\n]{4,60}?(?=\s*(?:[|;\n]|\s{2,}|$|(?:电话|手机|邮箱|邮编|E-?mail|Phone|Tel)))/gi],
+  ["\u4F4F\u5740", new RegExp(`${PLACE}(?:\u8DEF|\u8857|\u9053|\u5DF7|\u5F04|\u80E1\u540C|\u5C0F\u533A|\u82D1|\u82B1\u56ED|\u6751|\u5BB6\u56ED|\u516C\u5BD3|\u65B0\u6751)\\s?\\d{1,5}\\s?(?:\u53F7\u697C|\u53F7|\u5F04|\u5E62|\u680B)(?!\u95E8?\u5E97|\u4ED3|\u7EBF|\u673A|\u697C\u5C42|\u9879\u76EE)${ROOM}`, "g")],
+  ["\u4F4F\u5740", /(?<![0-9A-Za-z])\d{1,5} (?:[NSEW]\.? )?[A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+){0,2} (?:Street|St|Avenue|Ave|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr|Court|Ct)\b\.?(?:,? (?:Apt|Suite|Unit|#)\.? ?\w{1,6})?(?:, [A-Z][A-Za-z ]{1,25}, [A-Z]{2} \d{5})?/g],
+  ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
+];
+
+// ../../packages/kit-core/dist/ai-label.js
+var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
+var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
+var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
+var SELF = `(?:[\u672C\u8BE5\u6B64]${THING}|(?:\u4EE5\u4E0A|\u4EE5\u4E0B|\u4E0A\u8FF0|\u4E0B\u8FF0|\u6587\u4E2D|\u90E8\u5206|\u5168\u90E8)${THING}|(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u914D\u56FE|\u63D2\u56FE|\u5C01\u9762|\u6587\u6848))`;
+var NOT_NOUN = "(?!\u7684)";
+var LABELS = [
+  // 本文由 AI 辅助生成、部分内容由 DeepSeek 润色、该图片由人工智能合成
+  `${SELF}(?:\u4E2D|\u91CC)?(?:\u5747|\u90FD|\u5168\u90E8|\u90E8\u5206|\u4E3B\u8981|\u7CFB|\u662F|\u4E3A)*(?:\u7531|\u7ECF)[^\u3002\uFF01\uFF1F\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,10}?${MAKE}${NOT_NOUN}`,
+  // 本论文使用 ChatGPT 进行了语言润色、本文借助豆包翻译
+  `\u672C(?:\u6587|\u8BBA\u6587|\u62A5\u544A|\u7A3F)(?:\u5728[^\u3002\uFF01\uFF1F\\n]{0,12})?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528|\u901A\u8FC7)\u4E86?[^\u3002\uFF01\uFF1F\\n]{0,8}?${TOOL}[^\u3002\uFF01\uFF1F\\n]{0,14}?(?:\u8F85\u52A9|\u534F\u52A9|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9|\u64B0\u5199|\u5199\u4F5C)${NOT_NOUN}`,
+  // 作者在写作过程中使用了 DeepSeek；声明：撰写时借助了生成式人工智能
+  `(?:\u4F5C\u8005|\u672C\u4EBA|\u7B14\u8005|\u6211\u4EEC|\u6211|\u672C\u6587|\u672C\u8BBA\u6587|\u58F0\u660E[\uFF1A:\uFF0C,]?)[^\u3002\uFF01\uFF1F\\n]{0,16}?(?:\u5199\u4F5C|\u64B0\u5199|\u884C\u6587|\u6210\u6587|\u5199\u7A3F|\u8BBA\u6587\u51C6\u5907)[^\u3002\uFF01\uFF1F\\n]{0,10}?(?:\u4F7F\u7528|\u501F\u52A9|\u5229\u7528|\u91C7\u7528)[^\u3002\uFF01\uFF1F\\n]{0,16}?${TOOL}`,
+  // 句首或整句：由豆包 AI 生成
+  `(?<=^|[\u3002\uFF01\uFF1F\uFF1B;\\n\uFF08(\u3010\\[])\\s*[\u7531\u7ECF][^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,6}?${TOOL}[^\u3002\uFF01\uFF1F\uFF0C,\\n]{0,8}?${MAKE}(?=\\s*(?:$|[\u3002\uFF01\uFF1F\uFF1B;\uFF0C,\\n\uFF09)\u3011\\]]))`,
+  // 括号里：（AI生成）【内容由 AI 生成】
+  `[\uFF08(\u3010\\[]\\s*(?:[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,8}[\u7531\u7ECF])?\\s*${TOOL}\\s*(?:\u5DE5\u5177|\u6A21\u578B)?(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u5199\u4F5C|\u6DA6\u8272|\u7FFB\u8BD1)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u4F5C\u54C1)?[^\uFF08()\uFF09\u3010\u3011\\[\\]\\n]{0,10}[\uFF09)\u3011\\]]`,
+  // 整段只有标识：AI生成；人工智能生成合成内容，仅供参考
+  `^[\\s*_>#]*${TOOL}\\s*(?:\u8F85\u52A9|\u534F\u52A9)?(?:\u751F\u6210|\u5408\u6210|\u521B\u4F5C|\u5236\u4F5C)(?:\u5408\u6210)?(?:\u5185\u5BB9|\u56FE\u7247|\u56FE\u50CF|\u89C6\u9891|\u97F3\u9891|\u4F5C\u54C1)?(?:[\uFF0C,\u3001\\s]*(?:\u4EC5\u4F9B\u53C2\u8003|\u8BF7\u6CE8\u610F\u7504\u522B|\u8BF7\u4ED4\u7EC6\u7504\u522B|\u6CE8\u610F\u7504\u522B|\u8BF7\u8C28\u614E\u53C2\u8003))?[\\s*_\u3002.\uFF01!]*$`,
+  // 一段写完的声明：人工智能使用声明：……
+  `^[\\s*_>#\u3010\\[]*[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,12}?${TOOL}[^\u3002\uFF01\uFF1F\uFF1A:\\n]{0,10}?(?:\u4F7F\u7528\u58F0\u660E|\u4F7F\u7528\u8BF4\u660E|\u4F7F\u7528\u60C5\u51B5\u8BF4\u660E|\u4F7F\u7528\u62AB\u9732|\u8F85\u52A9\u58F0\u660E|\u7684\u58F0\u660E|\u6807\u8BC6)[\u3011\\]*_\\s]*[\uFF1A:]`
+].map((source) => new RegExp(source, "giu"));
+var NAMES_AI = new RegExp(TOOL, "iu");
+
+// ../../packages/kit-core/dist/paper.js
+var CITATIONS = new RegExp(`${/\[\d[\d\s,，、–—~-]*\]|［\d[\d\s,，、–—~-]*］|〔\d[\d\s,，、–—~-]*〕/.source}`, "gu");
+
 // ../../packages/kit-core/dist/index.js
 var DAY_MS = 24 * 60 * 60 * 1e3;
 function hasAccess(state, now = Date.now()) {
@@ -237,13 +321,74 @@ function trialDaysLeft(state, now = Date.now()) {
   return remaining > 0 ? Math.ceil(remaining / DAY_MS) : 0;
 }
 
+// ../../packages/kit-web/dist/editor-frame.js
+var EDITOR_OPEN_MESSAGE = "yunfan-open";
+function editorOpener() {
+  if (typeof window === "undefined" || window.parent === window)
+    return void 0;
+  const outer = window.location?.ancestorOrigins?.[0];
+  if (!outer?.startsWith("vscode-webview://"))
+    return void 0;
+  return (url) => window.parent.postMessage({ type: EDITOR_OPEN_MESSAGE, url }, outer);
+}
+var EDITOR_COPY_MESSAGE = "yunfan-copy";
+var EDITOR_COPIED_MESSAGE = "yunfan-copied";
+async function copyText(text2) {
+  const outer = typeof window === "undefined" || window.parent === window ? void 0 : window.location?.ancestorOrigins?.[0];
+  if (!outer?.startsWith("vscode-webview://"))
+    return navigator.clipboard.writeText(text2);
+  return new Promise((resolve, reject) => {
+    const id = crypto.randomUUID();
+    const finish = (ok) => {
+      window.clearTimeout(timer);
+      window.removeEventListener("message", receive);
+      if (ok)
+        resolve();
+      else
+        reject(new Error("The editor did not copy the text"));
+    };
+    const receive = (event) => {
+      if (event.source === window.parent && event.data?.type === EDITOR_COPIED_MESSAGE && event.data.id === id)
+        finish(event.data.ok === true);
+    };
+    const timer = window.setTimeout(() => finish(false), 3e3);
+    window.addEventListener("message", receive);
+    window.parent.postMessage({ type: EDITOR_COPY_MESSAGE, id, text: text2 }, outer);
+  });
+}
+var EDITOR_THEME_MESSAGE = "yunfan-theme";
+function followColorScheme(signal) {
+  const scheme = typeof window === "undefined" ? void 0 : window.matchMedia?.("(prefers-color-scheme: dark)");
+  if (!scheme)
+    return;
+  let told;
+  const apply = () => {
+    const dark = told ?? scheme.matches;
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("light", !dark);
+  };
+  const outer = window.parent === window ? void 0 : window.location?.ancestorOrigins?.[0];
+  if (outer?.startsWith("vscode-webview://")) {
+    window.addEventListener("message", (event) => {
+      if (event.source !== window.parent || event.data?.type !== EDITOR_THEME_MESSAGE)
+        return;
+      told = event.data.dark === true;
+      apply();
+    }, signal ? { signal } : void 0);
+    window.parent.postMessage({ type: EDITOR_THEME_MESSAGE }, outer);
+  }
+  apply();
+  scheme.addEventListener?.("change", apply);
+  signal?.addEventListener("abort", () => scheme.removeEventListener?.("change", apply), { once: true });
+}
+
 // ../../packages/kit-web/dist/new-version.js
 var SEEN = "yunfan.newVersion.seen";
 function createNewVersionView(options) {
   const { t, panel: panel2, openDownload } = options;
   let drawn = "";
   let card;
-  let line;
+  let line2;
   const seen = () => {
     try {
       return localStorage.getItem(SEEN);
@@ -264,7 +409,7 @@ function createNewVersionView(options) {
       copy.type = "button";
       copy.textContent = t("newVersionCopy");
       copy.addEventListener("click", () => {
-        void navigator.clipboard?.writeText(next.command).then(() => {
+        void copyText(next.command).then(() => {
           copy.textContent = t("newVersionCopied");
         }, () => {
         });
@@ -281,8 +426,8 @@ function createNewVersionView(options) {
   }
   function remove() {
     card?.remove();
-    line?.remove();
-    card = line = void 0;
+    line2?.remove();
+    card = line2 = void 0;
     drawn = "";
   }
   return {
@@ -295,14 +440,14 @@ function createNewVersionView(options) {
       drawn = key;
       if (!next)
         return;
-      line = document.createElement("div");
-      line.className = "account-new-version";
-      line.append(...content(next));
+      line2 = document.createElement("div");
+      line2.className = "account-new-version";
+      line2.append(...content(next));
       const feedback = panel2.querySelector("#account-feedback-bar");
       if (feedback)
-        feedback.before(line);
+        feedback.before(line2);
       else
-        panel2.append(line);
+        panel2.append(line2);
       if (seen() === next.version)
         return;
       card = document.createElement("div");
@@ -985,7 +1130,7 @@ function createFeedbackController(api, ui, options = {}) {
 }
 
 // ../../packages/kit-web/dist/phone-sign-in.js
-function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkMode = false, appleMode = false) {
+function createPhoneSignIn({ t, applyI18n, locale, hasDomesticWechat }, api, onSignedIn, magicLinkMode = false, appleMode = false, onWebPayment) {
   const template = document.querySelector("#phone-sign-in-template");
   const form = template.content.firstElementChild.cloneNode(true);
   const title = form.querySelector("#phone-sign-in-title");
@@ -995,6 +1140,7 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
   const wechatTxField = form.querySelector("#wechat-tx-field");
   const wechatTxInput = form.querySelector("#sign-in-wechat-tx");
   const toggleWechatTx = form.querySelector("#toggle-wechat-tx");
+  const webPayment = form.querySelector("#sign-in-web-payment");
   const send = form.querySelector("#send-phone-code");
   const submit = form.querySelector("button[type=submit]");
   const cancel = form.querySelector("#cancel-phone-sign-in");
@@ -1021,11 +1167,15 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
     title.textContent = t(forBindEmail ? "bindEmailTitle" : forPurchase ? "phoneSignInForPay" : "phoneSignIn");
     subtitle.textContent = t(forBindEmail ? "bindEmailSub" : forPurchase ? "phoneSignInForPaySub" : magicLinkMode ? "phoneSignInSubMagic" : "phoneSignInSub");
     submit.textContent = t(forBindEmail ? "bindEmailSubmit" : forPurchase ? "phoneVerifyAndPay" : "phoneVerifySubmit");
-    const allowTxRecovery = !forPurchase && !forBindEmail && !appleMode && locale() === "zh" && Boolean(wechatTxField && toggleWechatTx);
+    const allowTxRecovery = !forPurchase && !forBindEmail && !appleMode && locale() === "zh" && hasDomesticWechat?.() !== false && Boolean(wechatTxField && toggleWechatTx);
     if (toggleWechatTx) {
       toggleWechatTx.hidden = !allowTxRecovery;
       toggleWechatTx.disabled = busy;
       toggleWechatTx.textContent = t(showWechatTx ? "wechatTxToggleHide" : "wechatTxToggle");
+    }
+    if (webPayment) {
+      webPayment.hidden = !onWebPayment || forPurchase || forBindEmail || appleMode;
+      webPayment.disabled = busy;
     }
     if (wechatTxField)
       wechatTxField.hidden = !(allowTxRecovery && showWechatTx);
@@ -1083,15 +1233,32 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
     if (reason === "rateLimited")
       retryAt = Date.now() + 6e4;
     message = {
-      key: reason === "rateLimited" ? "phoneRateLimited" : reason === "unavailable" ? "phoneSignInUnavailable" : reason === "orderNotFound" ? "wechatTxNotFound" : reason === "orderAlreadyLinked" ? "wechatTxAlreadyLinked" : reason === "notPro" ? appleMode ? "applePhoneNotPro" : "phoneNotPro" : isVerify ? "phoneCodeInvalid" : "phoneInvalid",
+      key: reason === "rateLimited" ? "phoneRateLimited" : reason === "unavailable" ? isVerify ? "phoneSignInUnfinished" : "phoneSignInUnavailable" : reason === "orderNotFound" ? "wechatTxNotFound" : reason === "orderAlreadyLinked" ? "wechatTxAlreadyLinked" : reason === "notPro" ? appleMode ? "applePhoneNotPro" : "phoneNotPro" : isVerify ? "phoneCodeInvalid" : "phoneInvalid",
       state: reason === "notPro" ? "info" : "error"
     };
+  }
+  function isValidEmailAddress(email) {
+    const at = email.indexOf("@");
+    if (email.length > 254 || at < 1 || at > 64 || email.indexOf("@", at + 1) !== -1 || /[\s"]/.test(email)) {
+      return false;
+    }
+    const local = email.slice(0, at);
+    if (local.startsWith(".") || local.endsWith(".") || local.includes(".."))
+      return false;
+    const domain = email.slice(at + 1);
+    if (domain.length < 4 || domain.length > 253)
+      return false;
+    const labels = domain.split(".");
+    if (labels.length < 2 || !labels.every((l) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(l)))
+      return false;
+    const tld = labels[labels.length - 1];
+    return /^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/.test(tld);
   }
   function normalizedPhone(silent = false) {
     const raw = phone.value.normalize("NFKC").trim();
     if (raw.includes("@")) {
       const email = raw.toLowerCase();
-      if (email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      if (isValidEmailAddress(email))
         return email;
       if (!silent) {
         failure("invalid", false);
@@ -1100,9 +1267,11 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       }
       return;
     }
-    const number = raw.replace(/[\s\-–‑]/g, "").replace(/^(?:\+86|0086|86(?=1\d{10}$))/, "");
-    if (/^1[3-9]\d{9}$/.test(number))
-      return number;
+    if (hasDomesticWechat?.() !== false) {
+      const number = raw.replace(/[\s\-–‑]/g, "").replace(/^(?:\+86|0086|86(?=1\d{10}$))/, "");
+      if (/^1[3-9]\d{9}$/.test(number))
+        return number;
+    }
     if (!silent) {
       failure("invalid", false);
       render();
@@ -1219,6 +1388,10 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
       void verifyCode(true);
     }
   });
+  webPayment?.addEventListener("click", () => {
+    if (!busy)
+      onWebPayment?.();
+  });
   toggleWechatTx?.addEventListener("click", () => {
     if (busy)
       return;
@@ -1260,7 +1433,16 @@ function createPhoneSignIn({ t, applyI18n, locale }, api, onSignedIn, magicLinkM
 var SESSION = /^https:\/\/(?:test\.)?checkout\.dodopayments\.com\/session\/cks_[A-Za-z0-9_-]+$/;
 var RESIZE = "[dodo-iframe-resize]";
 var SILENT_MS = 15e3;
-var canEmbedCardForm = (url) => SESSION.test(url);
+var SLOW_MS = 6e4;
+function pageCanHoldForm() {
+  const above = Array.from(window.location.ancestorOrigins ?? []);
+  const own = window.location.protocol;
+  if (!/^https?:$/.test(own) && !(/^(?:about|blob|data):$/.test(own) && above.length > 0))
+    return false;
+  return above.every((origin) => /^https?:\/\//.test(origin));
+}
+var canHoldCardForm = pageCanHoldForm;
+var canEmbedCardForm = (url) => SESSION.test(url) && pageCanHoldForm();
 function mountCardForm(slot, url, title, onEvent) {
   const address = new URL(url);
   const origin = address.origin;
@@ -1271,12 +1453,14 @@ function mountCardForm(slot, url, title, onEvent) {
   frame.title = title;
   frame.referrerPolicy = "no-referrer";
   frame.allow = "payment *";
-  frame.setAttribute("sandbox", "allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox");
+  frame.setAttribute("sandbox", "allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
   let heard = false;
-  const silent = window.setTimeout(() => {
+  let alive = false;
+  const giveUp = () => {
     if (!heard)
       onEvent({ type: "unavailable" });
-  }, SILENT_MS);
+  };
+  let silent = window.setTimeout(giveUp, SILENT_MS);
   const ping = () => frame.contentWindow?.postMessage({ kind: RESIZE, type: "parent-ping" }, origin);
   const onMessage = (event) => {
     if (event.origin !== origin || event.source !== frame.contentWindow)
@@ -1285,10 +1469,23 @@ function mountCardForm(slot, url, title, onEvent) {
     if (!data || typeof data !== "object")
       return;
     if (data.kind === RESIZE) {
+      if (!alive) {
+        alive = true;
+        window.clearTimeout(silent);
+        silent = window.setTimeout(giveUp, SLOW_MS);
+        onEvent({ type: "loading" });
+      }
       if (data.type === "child-ready")
         frame.contentWindow?.postMessage({ kind: RESIZE, type: "parent-ack" }, origin);
-      if (data.type === "size" && Number.isFinite(data.height))
-        frame.style.height = `${Math.min(2400, Math.max(240, Math.ceil(data.height)))}px`;
+      if (data.type === "size" && Number.isFinite(data.height)) {
+        const h = Math.ceil(data.height);
+        frame.style.height = `${Math.min(2400, Math.max(240, h))}px`;
+        if (!heard && h >= 260) {
+          heard = true;
+          window.clearTimeout(silent);
+          onEvent({ type: "ready" });
+        }
+      }
       return;
     }
     const message = data.data?.message ?? {};
@@ -1341,7 +1538,7 @@ function formatUsd(cents, tag) {
     return new Intl.NumberFormat(tag, { style: "currency", currency: "USD" }).format(cents / 100);
   return formatMoney("$", cents);
 }
-function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCardUrl, startBuy, onSwitchToSignIn) {
+function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCardUrl, startBuy, onSwitchToSignIn, track) {
   const { t, applyI18n, locale } = ui;
   const dateTag = ui.dateTag ?? (() => locale() === "zh" ? "zh-CN" : "en-US");
   const template = document.querySelector("#wechat-pay-template");
@@ -1359,9 +1556,14 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
   const cardForm = view.querySelector("#card-pay-form");
   const cardLoading = view.querySelector("#card-pay-loading");
   const expiresEl = view.querySelector("#wechat-pay-expires");
+  const productLabelEl = view.querySelector('[data-i18n="wechatPayProduct"]');
+  const noteEl = view.querySelector(".wechat-pay-note");
+  const expiredLabelEl = view.querySelector('[data-i18n="wechatPayExpired"]');
+  const switchBtn = view.querySelector("#wechat-pay-switch");
   const signInLinkBtn = view.querySelector("#wechat-pay-sign-in");
   const closeBtn = view.querySelector("#close-wechat-pay");
   let current;
+  let payLocale;
   let trigger;
   let pollTimer = 0;
   let expiryTimer = 0;
@@ -1369,8 +1571,32 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
   let refreshing = false;
   let cardStep = "browser";
   let bankUrl = "";
+  let onParkedExpired;
+  let pressedAt = 0;
+  function countCardOutcome() {
+    if (!pressedAt || parked)
+      return;
+    if (cardStep === "ready") {
+      track?.(Date.now() - pressedAt <= 3e3 ? "card_form_ready_fast" : "card_form_ready_slow");
+      track?.("checkout_shown");
+    } else if (cardStep === "browser")
+      track?.("card_form_fallback");
+    else
+      return;
+    pressedAt = 0;
+  }
   let removeForm;
+  let parked = false;
+  const PARKED_STYLE = "height:1px;min-height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none";
+  function unpark() {
+    parked = false;
+    view.classList.replace("wechat-pay-parked", "wechat-pay");
+    view.removeAttribute("style");
+    view.inert = false;
+    view.removeAttribute("aria-hidden");
+  }
   function dropForm() {
+    delete view.dataset.alive;
     removeForm?.();
     removeForm = void 0;
   }
@@ -1386,48 +1612,166 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     removeForm = mountCardForm(cardForm, url, t("cardPayTitle"), (event) => {
       if (id !== session)
         return;
-      if (event.type === "expired") {
-        close();
-        startBuy?.();
+      if (event.type === "loading") {
+        view.dataset.alive = "true";
+        if (cardStep === "browser" && !parked) {
+          cardStep = "loading";
+          render();
+          scheduleTimers();
+        }
         return;
       }
+      if (event.type === "expired") {
+        const wasParked = parked;
+        close();
+        if (wasParked)
+          onParkedExpired?.();
+        else
+          startBuy?.();
+        return;
+      }
+      if (event.type === "bank" && parked)
+        return;
       if (event.type === "bank") {
         bankUrl = event.url;
         openCardUrl(bankUrl);
       }
       cardStep = event.type === "paid" ? "paid" : event.type === "bank" ? "bank" : event.type === "ready" ? "ready" : "browser";
+      if (parked) {
+        if (cardStep === "browser")
+          cardStep = "loading";
+        return;
+      }
+      countCardOutcome();
       render();
       scheduleTimers();
     });
+  }
+  let raisedPanel;
+  let qrCounted = false;
+  let exposure;
+  let layout;
+  function stopQr() {
+    exposure?.disconnect();
+    exposure = void 0;
+    layout?.disconnect();
+    layout = void 0;
+    document.removeEventListener("visibilitychange", observeQr);
+    raisedPanel?.removeAttribute("popover");
+    raisedPanel = void 0;
+  }
+  function qrReady() {
+    return current && current.mode !== "card" && !qrCounted && !document.hidden && qrImg.isConnected && qrImg.complete && qrImg.naturalWidth > 0 && expiredBox.hidden && !isExpired(current);
+  }
+  function observeQr() {
+    exposure?.disconnect();
+    exposure = void 0;
+    if (!qrReady() || !window.IntersectionObserver)
+      return;
+    const observer = new window.IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (observer !== exposure || !qrReady() || !entry.isIntersecting || entry.intersectionRatio < 0.999 || qrImg.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) === false)
+        return;
+      const { left, top, width, height } = entry.boundingClientRect;
+      if (!width || !height || document.elementFromPoint(left + width / 2, top + height / 2) !== qrImg)
+        return;
+      qrCounted = true;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", observeQr);
+      track?.("checkout_shown");
+    }, { threshold: 0.999 });
+    exposure = observer;
+    observer.observe(qrImg);
+  }
+  qrImg.addEventListener("load", observeQr);
+  function presentQr() {
+    const panel2 = view.closest("#account-panel, .upgrade-card");
+    if (!panel2)
+      return;
+    if (panel2.id === "account-panel" && panel2.showPopover) {
+      panel2.popover = "manual";
+      panel2.showPopover();
+      raisedPanel = panel2;
+    }
+    panel2.scrollTop = 0;
+    if (window.ResizeObserver) {
+      layout = new window.ResizeObserver(() => {
+        if (!view.isConnected || current?.mode === "card")
+          return;
+        const box = panel2.getBoundingClientRect();
+        const code = qrStage.getBoundingClientRect();
+        if (code.top < box.top || code.bottom > box.bottom) {
+          panel2.scrollTop += (code.top + code.bottom - box.top - box.bottom) / 2;
+        }
+      });
+      layout.observe(panel2);
+      layout.observe(view);
+    }
+    document.addEventListener("visibilitychange", observeQr);
   }
   function render() {
     if (!current)
       return;
     const isCard = current.mode === "card";
+    const activeLoc = isCard ? "en" : "zh";
+    const tPay = (key, vars) => ui.tLocale && locale() !== activeLoc ? ui.tLocale(activeLoc, key, vars) : t(key, vars);
+    const enteringQr = !isCard && view.dataset.mode !== "qr";
+    if (isCard && view.dataset.mode === "qr")
+      stopQr();
     view.dataset.mode = isCard ? "card" : "qr";
-    titleEl.textContent = t(isCard ? "cardPayTitle" : "wechatPayTitle");
-    subEl.textContent = t(isCard ? "cardPaySub" : "wechatPaySub");
+    titleEl.textContent = tPay(isCard ? "cardPayTitle" : "wechatPayTitle");
+    subEl.textContent = tPay(isCard ? "cardPaySub" : "wechatPaySub");
+    if (productLabelEl)
+      productLabelEl.textContent = tPay("wechatPayProduct");
+    if (noteEl) {
+      let noteText = tPay("wechatPayNote");
+      if (current.mode !== "card" && current.amountFen > 0) {
+        const livePrice = formatRmb(current.amountFen);
+        const staticTag = ui.tLocale ? ui.tLocale("zh", "proPriceTag") : tPay("proPriceTag");
+        const staticPrice = /^¥\d+(?:\.\d+)?/.exec(staticTag.trim())?.[0];
+        if (staticPrice && staticPrice !== livePrice)
+          noteText = noteText.replace(staticPrice, livePrice);
+      }
+      noteEl.textContent = noteText;
+    }
+    if (expiredLabelEl)
+      expiredLabelEl.textContent = tPay("wechatPayExpired");
+    refreshBtn.textContent = tPay("wechatPayRefresh");
     const account = getAccount();
     accountEl.hidden = !account;
     if (account)
-      accountEl.textContent = t("wechatPayAccount", { account });
+      accountEl.textContent = tPay("wechatPayAccount", { account });
     if (signInLinkBtn) {
       signInLinkBtn.hidden = isCard || Boolean(account) || !onSwitchToSignIn;
-      signInLinkBtn.textContent = t("wechatPayExistingSignIn");
+      signInLinkBtn.textContent = tPay("wechatPayExistingSignIn");
+    }
+    if (switchBtn) {
+      const canWechat = Boolean(ui.hasDomesticWechat?.());
+      const canCard = ui.cardAmountCents > 0;
+      const offerSwitch = isCard ? canWechat : canCard;
+      switchBtn.hidden = !offerSwitch;
+      switchBtn.disabled = refreshing;
+      if (offerSwitch) {
+        const targetPrice = isCard ? ui.tLocale ? ui.tLocale("zh", "proPriceTag") : "" : ui.tLocale ? ui.tLocale("en", "proPriceTag") : formatUsd(ui.cardAmountCents, "en-US");
+        const zh = locale() === "zh";
+        const price = String(targetPrice).replace(/\s*·\s*One year$/i, zh ? " / \u5E74" : " \xB7 One year").replace(/\/ (?:year|年)$/, zh ? "/ \u5E74" : "/ year").replace(/\/ (?:month|月)$/, zh ? "/ \u6708" : "/ month");
+        switchBtn.textContent = t(isCard ? "wechatPaySwitchToQr" : "wechatPaySwitchToCard", { price });
+      }
     }
     if (current.mode === "card") {
-      amountEl.textContent = formatUsd(current.amountCents ?? ui.cardAmountCents, dateTag());
+      const cardTag = locale() === "zh" ? "en-US" : dateTag();
+      amountEl.textContent = formatUsd(current.amountCents ?? ui.cardAmountCents, cardTag);
       qrStage.hidden = true;
       cardStage.hidden = false;
       view.dataset.step = cardStep;
       cardLoading.hidden = cardStep !== "loading";
-      cardLoading.textContent = t("cardPayLoading");
+      cardLoading.textContent = tPay("cardPayLoading");
       const main = cardStep === "browser" || cardStep === "bank";
       cardBtn.className = main ? "buy" : "link-btn card-pay-link";
       cardBtn.hidden = cardStep === "paid";
-      cardBtn.textContent = t(cardStep === "bank" ? "cardPayBank" : main ? "cardPayBtn" : "cardPayBrowser");
+      cardBtn.textContent = tPay(cardStep === "bank" ? "cardPayBank" : main ? "cardPayBtn" : "cardPayBrowser");
       cardForm.hidden = cardStep === "bank" || cardStep === "paid";
-      expiresEl.textContent = t(cardStep === "paid" ? "cardPayConfirming" : cardStep === "bank" ? "cardPayBankWaiting" : "cardPayWaiting");
+      expiresEl.textContent = tPay(cardStep === "paid" ? "cardPayConfirming" : cardStep === "bank" ? "cardPayBankWaiting" : "cardPayWaiting");
       return;
     }
     amountEl.textContent = formatRmb(current.amountFen);
@@ -1438,17 +1782,20 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     const expiryMs = current.expiresAt ? Date.parse(current.expiresAt) : NaN;
     const isExpired2 = Number.isFinite(expiryMs) && expiryMs <= Date.now();
     expiredBox.hidden = !isExpired2;
+    if (enteringQr)
+      presentQr();
+    observeQr();
     refreshBtn.disabled = refreshing;
     if (isExpired2) {
-      expiresEl.textContent = t("wechatPayExpired");
+      expiresEl.textContent = tPay("wechatPayExpired");
     } else if (Number.isFinite(expiryMs)) {
-      const time = new Intl.DateTimeFormat(dateTag(), {
+      const time = new Intl.DateTimeFormat(locale() === "zh" ? dateTag() : "zh-CN", {
         hour: "2-digit",
         minute: "2-digit"
       }).format(expiryMs);
-      expiresEl.textContent = t("wechatPayWaiting", { time });
+      expiresEl.textContent = tPay("wechatPayWaiting", { time });
     } else {
-      expiresEl.textContent = t("wechatPayWaitingSimple");
+      expiresEl.textContent = tPay("wechatPayWaitingSimple");
     }
   }
   function isExpired(data) {
@@ -1488,7 +1835,7 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
           return;
         }
         if (current.mode !== "card" && !isExpired(current)) {
-          const res = await orderPro();
+          const res = await orderPro(payLocale);
           if (id !== session || !view.isConnected)
             return;
           if (res.status === "active") {
@@ -1496,7 +1843,7 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
             onPaid(res.state);
             return;
           }
-          if (res.status === "qr" && locale() === "zh") {
+          if (res.status === "qr" && (payLocale === "zh" || locale() === "zh")) {
             current = { mode: "qr", ...res };
             render();
           }
@@ -1513,6 +1860,9 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     render();
   }
   function close(restoreFocus = false) {
+    stopQr();
+    qrCounted = false;
+    delete view.dataset.mode;
     if (!view.isConnected)
       return;
     session++;
@@ -1520,7 +1870,12 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     window.clearTimeout(expiryTimer);
     dropForm();
     view.remove();
+    if (parked)
+      unpark();
+    onParkedExpired = void 0;
+    pressedAt = 0;
     current = void 0;
+    payLocale = void 0;
     refreshing = false;
     if (restoreFocus && trigger?.getClientRects().length)
       trigger.focus();
@@ -1533,7 +1888,7 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     refreshing = true;
     render();
     try {
-      const res = await orderPro();
+      const res = await orderPro(payLocale);
       if (id !== session || !view.isConnected)
         return;
       if (res.status === "active") {
@@ -1541,11 +1896,12 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
         onPaid(res.state);
         return;
       }
-      if (res.status === "qr" && locale() === "zh")
+      if (res.status === "qr" && (payLocale === "zh" || locale() === "zh"))
         current = { mode: "qr", ...res };
       else if (res.status === "needsPhone" || res.status === "redirect") {
+        const override = payLocale;
         close();
-        startBuy?.();
+        startBuy?.(override);
         return;
       }
     } catch {
@@ -1561,6 +1917,50 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     if (current?.mode === "card")
       openCardUrl(cardStep === "bank" ? bankUrl : current.url);
   });
+  switchBtn?.addEventListener("click", async () => {
+    if (refreshing || !current)
+      return;
+    const targetLocale = current.mode === "card" ? "zh" : "en";
+    const id = ++session;
+    refreshing = true;
+    render();
+    try {
+      const res = await orderPro(targetLocale);
+      if (id !== session || !view.isConnected)
+        return;
+      if (res.status === "active") {
+        close();
+        onPaid(res.state);
+        return;
+      }
+      if (targetLocale === "zh" && res.status === "qr") {
+        dropForm();
+        pressedAt = 0;
+        payLocale = "zh";
+        current = { mode: "qr", ...res };
+        track?.("pay_switch_wechat");
+      } else if (targetLocale === "en" && res.status === "redirect") {
+        payLocale = "en";
+        current = { mode: "card", url: res.url, amountCents: ui.cardAmountCents };
+        pressedAt = canEmbedCardForm(res.url) ? Date.now() : 0;
+        showCardForm(res.url);
+        if (cardStep === "browser")
+          openCardUrl(res.url);
+        track?.("pay_switch_card");
+      } else if (res.status === "needsPhone") {
+        close();
+        startBuy?.(targetLocale);
+        return;
+      }
+    } catch {
+    } finally {
+      if (id === session) {
+        refreshing = false;
+        render();
+        scheduleTimers();
+      }
+    }
+  });
   signInLinkBtn?.addEventListener("click", () => {
     close();
     onSwitchToSignIn?.();
@@ -1568,25 +1968,153 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
   closeBtn.addEventListener("click", () => close(true));
   return {
     open(slot, button, data) {
+      if (parked && data.mode === "card" && current?.mode === "card" && current.url === data.url && view.parentElement === slot) {
+        const silent = !view.dataset.alive;
+        unpark();
+        onParkedExpired = void 0;
+        trigger = button;
+        current = data;
+        pressedAt = Date.now();
+        if (silent)
+          showCardForm(data.url);
+        countCardOutcome();
+        refreshLanguage();
+        scheduleTimers();
+        closeBtn.focus();
+        return;
+      }
       close();
       session++;
       trigger = button;
       current = data;
       slot.append(view);
-      if (data.mode === "card")
+      if (data.mode === "card") {
+        pressedAt = canEmbedCardForm(data.url) ? Date.now() : 0;
         showCardForm(data.url);
+        if (cardStep === "browser")
+          openCardUrl(data.url);
+      }
       refreshLanguage();
       scheduleTimers();
       (data.mode === "card" && cardStep === "browser" ? cardBtn : closeBtn).focus();
     },
     close,
+    /**
+     * Puts the card form of an order made before the buy button is pressed into `slot`, out of sight, so that it
+     * loads while the person reads (payment providers advise the same for their scripts: load on view, not on
+     * click). `open` with the same address in the same slot then only uncovers it. `onExpired`: the order ended
+     * while waiting. Does nothing while a payment view is open, or for an address that cannot be shown here.
+     */
+    park(slot, data, onExpired) {
+      if (view.isConnected && !parked)
+        return;
+      if (parked && current?.mode === "card" && current.url === data.url && view.parentElement === slot)
+        return;
+      if (!canEmbedCardForm(data.url))
+        return;
+      close();
+      session++;
+      parked = true;
+      onParkedExpired = onExpired;
+      current = data;
+      view.classList.replace("wechat-pay", "wechat-pay-parked");
+      view.style.cssText = PARKED_STYLE;
+      view.inert = true;
+      view.setAttribute("aria-hidden", "true");
+      slot.append(view);
+      showCardForm(data.url);
+      render();
+    },
     refreshLanguage,
-    isOpen: () => view.isConnected
+    isOpen: () => view.isConnected && !parked
   };
+}
+
+// ../../packages/kit-web/dist/notehandoff.js
+var ZHIYUAN_SITE_APP = "zhiyuanv";
+var NOTE_HANDOFF_APP = "noterecall";
+var ZHIYUAN_SITE_PARTS = [
+  ["rect", { x: "16", y: "16", width: "480", height: "480", rx: "114", fill: "#172554" }],
+  ["path", { fill: "#1e3a8a", "fill-opacity": "0.6", d: "M130 16H382A114 114 0 0 1 496 130V232Q256 304 16 252V130A114 114 0 0 1 130 16Z" }],
+  ["path", { fill: "#fff", d: "M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L130 350C122 351 117 343 120 336C160 254 202 172 236 102C238 98 241 96 244 96Z" }],
+  ["path", { fill: "#93c5fd", "fill-opacity": "0.38", d: "M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L210 344C228 262 239 178 244 96Z" }],
+  ["path", { fill: "#22d3ee", d: "M284 156C288 154 293 155 297 158C350 198 386 260 394 328C395 336 389 342 381 342H274C267 342 262 336 264 329C278 274 284 216 280 164C280 160 281 157 284 156Z" }],
+  ["path", { fill: "#38bdf8", d: "M110 388C176 368 294 378 404 358C409 357 413 363 409 367C374 406 308 422 226 418C172 415 134 404 109 395C104 393 105 389 110 388Z" }],
+  ["path", { fill: "#fbbf24", d: "M366 94C368 112 374 118 392 120C374 122 368 128 366 146C364 128 358 122 340 120C358 118 364 112 366 94Z" }]
+];
+var NOTE_HANDOFF_PARTS = [
+  ["#111c3d", "M512 100C706 100 794 100 859 165C924 230 924 318 924 512C924 706 924 794 859 859C794 924 706 924 512 924C318 924 230 924 165 859C100 794 100 706 100 512C100 318 100 230 165 165C230 100 318 100 512 100Z"],
+  ["#fff", "M272 272C356 272 428 292 485 326Q493 331 493 340V746C493 755 483 760 476 755C420 721 350 704 272 704A44 44 0 0 1 228 660V316A44 44 0 0 1 272 272Z"],
+  ["#38bdf8", "M539 326C596 292 668 272 752 272A44 44 0 0 1 796 316V426A40 40 0 0 1 756 466C678 466 608 483 551 517C542 522 531 516 531 506V340Q531 331 539 326Z"],
+  ["#2563eb", "M539 556C596 522 668 502 752 502A44 44 0 0 1 796 546V660A44 44 0 0 1 752 704C674 704 604 721 548 755C541 760 531 755 531 746V570Q531 561 539 556Z"]
+];
+var line = (stroke, d) => ["path", { d, fill: "none", stroke, "stroke-width": "22", "stroke-linecap": "round" }];
+var pill = (fill, y) => ["rect", { x: "344", y, width: "104", height: "64", rx: "32", fill }];
+var INKMAP_PARTS = [
+  ["rect", { x: "16", y: "16", width: "480", height: "480", fill: "#1d4ed8" }],
+  line("#38bdf8", "M244 256C304 256 298 134 356 134"),
+  line("#34d399", "M244 256H352"),
+  line("#fbbf24", "M244 256C304 256 298 378 356 378"),
+  ["rect", { x: "64", y: "182", width: "194", height: "148", rx: "30", fill: "#fff" }],
+  ["path", { fill: "#1e3a8a", d: "M89 296V216H105L128.7 253L152 216H168V296H151V248L128.7 278L106 248V296ZM197 216H214V256H233L205.5 298L178 256H197Z" }],
+  pill("#38bdf8", "102"),
+  pill("#34d399", "224"),
+  pill("#fbbf24", "346")
+];
+function drawIcon(className, viewBox, parts) {
+  const make = (tag, attributes) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [name, value] of Object.entries(attributes))
+      node.setAttribute(name, value);
+    return node;
+  };
+  const svg = make("svg", { class: className, viewBox, width: "40", height: "40", "aria-hidden": "true" });
+  svg.append(...parts.map(([tag, attributes]) => make(tag, attributes)));
+  return svg;
+}
+function builtInIcon({ app, title }) {
+  if (app === ZHIYUAN_SITE_APP)
+    return drawIcon("bundle-card-icon", "16 16 480 480", ZHIYUAN_SITE_PARTS);
+  if (app === NOTE_HANDOFF_APP)
+    return drawIcon("bundle-card-icon", "100 100 824 824", NOTE_HANDOFF_PARTS.map(([fill, d]) => ["path", { fill, d }]));
+  if (app === "inkmap")
+    return drawIcon("bundle-card-icon", "16 16 480 480", INKMAP_PARTS);
+  const tile = document.createElement("span");
+  tile.className = "bundle-card-icon bundle-card-letter";
+  tile.setAttribute("aria-hidden", "true");
+  tile.textContent = [...title.trim()][0]?.toUpperCase() ?? "";
+  return tile;
+}
+function productIcon(product) {
+  const src = promoIcon(product);
+  if (!src)
+    return builtInIcon(product);
+  const img = document.createElement("img");
+  img.className = "bundle-card-icon";
+  img.alt = "";
+  img.width = img.height = 40;
+  img.addEventListener("error", () => img.replaceWith(builtInIcon(product)), { once: true });
+  img.src = src;
+  return img;
+}
+function fillProductCard(card, product, tag) {
+  const span = (className, text3) => {
+    const node = document.createElement("span");
+    node.className = className;
+    node.textContent = text3;
+    return node;
+  };
+  const text2 = span("bundle-card-text", "");
+  const title = document.createElement("strong");
+  title.textContent = product.title;
+  text2.append(span("bundle-card-tag", tag), title, span("", product.body));
+  card.classList.add("bundle-card");
+  card.replaceChildren(productIcon(product), text2);
 }
 
 // ../../packages/kit-web/dist/pro.js
 var $ = (sel) => document.querySelector(sel);
+var bundlePage = (app, locale) => app === "inkmap" ? `https://www.zhiyuanv.com/${locale === "en" ? "en/" : ""}inkmap.html` : app === "noterecall" ? `https://www.zhiyuanv.com/${locale === "en" ? "en/" : ""}notehandoff.html` : `https://www.zhiyuanv.com/software.html${locale === "en" ? "?lang=en" : ""}`;
 async function createPro(host, ui, showToast2, options = {}) {
   const { t, locale } = ui;
   const dateTag = () => ui.dateTag?.() ?? (locale() === "zh" ? "zh-CN" : "en-US");
@@ -1635,15 +2163,17 @@ async function createPro(host, ui, showToast2, options = {}) {
   const signOutBtn = $("#sign-out");
   const cancelRenewalBtn = document.querySelector("#cancel-renewal");
   const cancelRenewalText = document.querySelector("#cancel-renewal-text");
-  const refundOrderBtn = document.querySelector("#refund-order");
-  const refundOrderText = document.querySelector("#refund-order-text");
   const dialog = $("#upgrade");
   const toolbar = $("#bar");
   const card = dialog.querySelector(".upgrade-card");
+  const proPill = dialog.querySelector(".pro-pill");
   const checkoutMsg = $("#checkout-msg");
   const buy = $("#buy-pro");
-  const upgradeProductPage = document.querySelector("#upgrade-product-page");
   const buyBundle = document.querySelector("#buy-bundle");
+  if (ui.bundleApp === "inkmap" || ui.bundleApp === "noterecall") {
+    for (const card2 of [accountBuyBundle, buyBundle])
+      card2?.querySelector(".bundle-card-icon")?.replaceWith(productIcon({ app: ui.bundleApp, title: "", body: "" }));
+  }
   const restoreApple = document.querySelector("#restore-apple");
   const upgradeSignIn = $("#upgrade-sign-in");
   const upgradeActions = $("#upgrade-account-actions");
@@ -1660,6 +2190,8 @@ async function createPro(host, ui, showToast2, options = {}) {
   const isApple = host.capabilities.account === "apple";
   const canBuy = host.capabilities.account === "purchase" || isApple;
   const canSignIn = host.capabilities.account !== "none";
+  const wechatOnly = () => ui.cardAmountCents === 0 && ui.hasDomesticWechat?.() === true;
+  const isFreeProduct = () => ui.freeProduct?.() === true;
   const topFeatures = canBuy ? ui.topFeatures?.length ? ui.topFeatures : ui.features.slice(0, 4) : void 0;
   let allFeatures = false;
   let askedFeature;
@@ -1674,7 +2206,6 @@ async function createPro(host, ui, showToast2, options = {}) {
     switchAccount,
     signOutBtn,
     ...cancelRenewalBtn ? [cancelRenewalBtn] : [],
-    ...refundOrderBtn ? [refundOrderBtn] : [],
     buy,
     upgradeSignIn,
     upgradeSwitch,
@@ -1695,9 +2226,9 @@ async function createPro(host, ui, showToast2, options = {}) {
       proBtn.focus();
     else if (!dialog.hidden)
       focusAction().focus();
-  }, !canBuy, isApple);
+  }, !canBuy, isApple, canSignIn ? () => void checkout("restore", $("#account-phone-slot").childElementCount ? accountMsg : checkoutMsg) : void 0);
   let lastPayment;
-  const wechatPay = host.orderPro && createWechatPay(ui, () => host.orderPro(), () => host.license(), () => state.account, (next) => {
+  const wechatPay = host.orderPro && createWechatPay(ui, (localeOverride) => host.orderPro(localeOverride ? { locale: localeOverride } : void 0), () => host.license(), () => state.account, (next) => {
     licenseKnown = true;
     setState(next);
   }, (url) => {
@@ -1705,15 +2236,31 @@ async function createPro(host, ui, showToast2, options = {}) {
       host.openExternalUrl(url);
     else
       window.open(url, "_blank", "noopener,noreferrer");
-  }, () => {
+  }, (localeOverride) => {
     if (lastPayment)
-      void startBuy(lastPayment.button, lastPayment.slot, lastPayment.message);
+      void startBuy(lastPayment.button, lastPayment.slot, lastPayment.message, false, localeOverride);
   }, canSignIn ? () => {
     if (lastPayment) {
       const targetBtn = lastPayment.slot === "#account-phone-slot" ? signIn : upgradeSignIn;
       openSignIn(targetBtn, lastPayment.slot, lastPayment.message);
     }
-  } : void 0);
+  } : void 0, (event) => host.track?.(event));
+  const ahaBanner = document.getElementById("yunfan-aha-nudge");
+  const ahaText = document.getElementById("yf-aha-text");
+  const ahaBuy = document.getElementById("yf-aha-buy");
+  const ahaClose = document.getElementById("yf-aha-close");
+  let ahaShown = false;
+  const hideAha = () => {
+    if (ahaBanner)
+      ahaBanner.hidden = true;
+  };
+  if (ahaBuy)
+    listen(ahaBuy, "click", () => {
+      hideAha();
+      openUpgrade();
+    });
+  if (ahaClose)
+    listen(ahaClose, "click", hideAha);
   const feedbackUi = host.feedback && createFeedbackController(host.feedback, ui, {
     track: (event) => host.track?.(event),
     toast,
@@ -1754,25 +2301,28 @@ async function createPro(host, ui, showToast2, options = {}) {
     const footer = $(".upgrade-buy");
     footer.prepend(priceTag);
     buy.after(assure);
-    footer.after(...[upgradeFallbackWrap, upgradeProductPage, buyBundle].filter((el3) => el3 !== null));
+    footer.after(...[buyBundle, upgradeFallbackWrap].filter((el3) => el3 !== null));
   }
   function syncShortPaywall() {
     if (!topFeatures)
       return;
-    const shown2 = /* @__PURE__ */ new Set([...topFeatures, ...askedFeature ? [askedFeature] : []]);
+    const shown3 = /* @__PURE__ */ new Set([...topFeatures, ...askedFeature ? [askedFeature] : []]);
     for (const li of list2.querySelectorAll("li"))
-      li.hidden = !allFeatures && !shown2.has(li.dataset.feature ?? "");
-    moreFeatures.hidden = FEATURES2.every((f) => shown2.has(f));
-    moreFeatures.textContent = t(allFeatures ? "paywallLess" : "paywallMore", { count: FEATURES2.length });
+      li.hidden = !allFeatures && !shown3.has(li.dataset.feature ?? "");
+    const allShown = FEATURES2.every((f) => shown3.has(f));
+    moreFeatures.hidden = allShown;
+    moreFeatures.textContent = allShown ? "" : t(allFeatures ? "paywallLess" : "paywallMore", { count: FEATURES2.length });
     moreFeatures.setAttribute("aria-expanded", String(allFeatures));
     priceTag.hidden = assure.hidden = isApple || state.pro;
     if (isApple)
       return;
     priceTag.textContent = t("proPriceTag");
-    assure.textContent = t("paywallAssure");
+    assure.textContent = wechatOnly() && locale() === "en" ? "WeChat Pay in mainland China" : t("paywallAssure");
     buy.textContent = t("buyPro").replace(/\s*[（(][^（()）]*[）)]\s*$/, "");
   }
   function localizeMembership() {
+    if (proPill)
+      proPill.hidden = isFreeProduct();
     if (!canBuy) {
       $("#upgrade-title").textContent = t("accountTitle");
       $(".upgrade-sub").textContent = t(canSignIn ? "accountSync" : "accountUnavailable");
@@ -1819,11 +2369,12 @@ async function createPro(host, ui, showToast2, options = {}) {
       copy.className = "popup-copy-link";
       copy.textContent = t("copyLink");
       copy.addEventListener("click", () => {
-        void navigator.clipboard?.writeText(fallbackUrl).then(() => {
+        void copyText(fallbackUrl).then(() => {
           copy.textContent = t("linkCopied");
           window.setTimeout(() => {
             copy.textContent = t("copyLink");
           }, 1800);
+        }, () => {
         });
       });
       actions2.append(link, copy);
@@ -1831,6 +2382,15 @@ async function createPro(host, ui, showToast2, options = {}) {
     }
     target.dataset.state = status;
     target.hidden = false;
+    target.scrollIntoView?.({ block: "nearest" });
+  }
+  function showFailure(message, key, error, status) {
+    const fallbackUrl = ui.popupFallbackUrl(error);
+    if (fallbackUrl)
+      return showMessage(message, t("openPageYourself"), status, fallbackUrl);
+    const raw = failureReason(error);
+    const prefix = t(key, { error: "" }).replace(/[：:\s]+$/, "");
+    showMessage(message, raw.startsWith(prefix) ? raw : t(key, { error: raw }), "error");
   }
   async function checkout(mode, message) {
     if (busy || phoneSignIn?.isVerifying() || (mode === "buy" ? !canBuy : !canSignIn))
@@ -1845,11 +2405,7 @@ async function createPro(host, ui, showToast2, options = {}) {
       }
       return true;
     } catch (error) {
-      const raw = failureReason(error);
-      const key = mode === "restore" ? "signInFailed" : "checkoutFailed";
-      const prefix = t(key, { error: "" }).replace(/[：:\s]+$/, "");
-      const fallbackUrl = ui.popupFallbackUrl(error);
-      showMessage(message, raw.startsWith(prefix) ? raw : t(key, { error: raw }), "error", fallbackUrl);
+      showFailure(message, mode === "restore" ? "signInFailed" : "checkoutFailed", error, mode === "buy" ? "buy" : "signIn");
       return false;
     } finally {
       setBusy(false);
@@ -1888,48 +2444,6 @@ async function createPro(host, ui, showToast2, options = {}) {
       }
     } catch {
       showMessage(accountMsg, t("cancelRenewalFailed"), "error");
-    } finally {
-      setBusy(false);
-    }
-  }
-  let refundArmed;
-  let refundSubmitted = false;
-  function disarmRefund() {
-    clearTimeout(refundArmed);
-    refundArmed = void 0;
-    if (refundOrderText)
-      refundOrderText.textContent = t("refundOrder");
-  }
-  async function requestRefund() {
-    if (busy || !host.refundOrder || !refundOrderBtn)
-      return;
-    if (refundArmed === void 0) {
-      if (refundOrderText)
-        refundOrderText.textContent = t("refundOrderConfirm");
-      refundArmed = setTimeout(disarmRefund, 6e3);
-      return;
-    }
-    disarmRefund();
-    setBusy(true);
-    accountMsg.hidden = true;
-    try {
-      const result = await host.refundOrder();
-      if (result.ok) {
-        refundSubmitted = result.status === "processing";
-        setState(result.state);
-        toast(t(refundSubmitted ? "refundOrderProcessing" : "refundOrderDone"));
-        if (refundSubmitted && state.pro) {
-          renderState();
-          showMessage(accountMsg, t("refundOrderProcessing"), "signIn");
-        }
-      } else {
-        const msgKey = result.reason === "expired" ? "refundOrderExpired" : result.reason === "alreadyUsed" ? "refundOrderAlreadyUsed" : result.reason === "none" ? "refundOrderNone" : result.reason === "signedOut" ? "refundOrderSignedOut" : "refundOrderFailed";
-        showMessage(accountMsg, t(msgKey), "error");
-        if (result.reason !== "unavailable")
-          setState(await host.license().catch(() => state));
-      }
-    } catch {
-      showMessage(accountMsg, t("refundOrderFailed"), "error");
     } finally {
       setBusy(false);
     }
@@ -2034,7 +2548,54 @@ async function createPro(host, ui, showToast2, options = {}) {
       setBusy(false);
     }
   }
-  async function startBuy(button, slot, message, afterVerify = false) {
+  const PREPARED_MS = 30 * 6e4;
+  let prepared;
+  let preparing;
+  function prepareCardOrder(slot) {
+    if (!wechatPay || !host.orderPro || isApple || !canBuy || !licenseKnown || state.pro || state.item?.chosen === false || wechatOnly() || locale() !== "en" || !canHoldCardForm())
+      return;
+    if (preparing || wechatPay.isOpen() || phoneSignIn?.isOpen())
+      return;
+    const pay = wechatPay;
+    const park = () => {
+      const mine = prepared;
+      if (!mine || mine.result.status !== "redirect" || pay.isOpen() || phoneSignIn?.isOpen() || !$(slot).isConnected || $(slot).closest("[hidden]"))
+        return;
+      pay.park($(slot), { mode: "card", url: mine.result.url, amountCents: ui.cardAmountCents }, () => {
+        if (prepared === mine)
+          prepared = void 0;
+      });
+    };
+    if (prepared && Date.now() - prepared.at < PREPARED_MS)
+      return park();
+    prepared = void 0;
+    preparing = host.orderPro({ prepared: true }).then((result) => {
+      if (result.status !== "redirect" || !canEmbedCardForm(result.url))
+        return;
+      prepared = { result, at: Date.now() };
+      park();
+    }).catch(() => {
+    }).finally(() => {
+      preparing = void 0;
+    });
+  }
+  function prepareCardOrderInSight() {
+    if (!dialog.hidden)
+      prepareCardOrder("#upgrade-phone-slot");
+    else if (!panel2.hidden)
+      prepareCardOrder("#account-phone-slot");
+  }
+  async function orderOrPrepared() {
+    await preparing;
+    if (prepared && Date.now() - prepared.at < PREPARED_MS) {
+      void host.orderPro().catch(() => {
+      });
+      return prepared.result;
+    }
+    prepared = void 0;
+    return host.orderPro();
+  }
+  async function startBuy(button, slot, message, afterVerify = false, localeOverride) {
     if (busy || phoneSignIn?.isVerifying() || !canBuy)
       return;
     if (isApple)
@@ -2044,7 +2605,13 @@ async function createPro(host, ui, showToast2, options = {}) {
     setBusy(true);
     message.hidden = true;
     try {
-      const result = await host.orderPro();
+      if (wechatOnly())
+        localeOverride = "zh";
+      const effectiveLocale = localeOverride ?? locale();
+      let result = localeOverride ? await host.orderPro({ locale: localeOverride }) : await orderOrPrepared();
+      if (!localeOverride && (effectiveLocale === "en" && result.status === "qr" || effectiveLocale === "zh" && result.status === "redirect")) {
+        result = await host.orderPro({ locale: effectiveLocale });
+      }
       if (result.status === "active") {
         licenseKnown = true;
         const wasPro = state.pro;
@@ -2054,7 +2621,7 @@ async function createPro(host, ui, showToast2, options = {}) {
         return;
       }
       if (result.status === "qr") {
-        if (locale() === "en") {
+        if (effectiveLocale === "en") {
           showMessage(message, t("cardComingSoon"), "error");
           return;
         }
@@ -2075,13 +2642,13 @@ async function createPro(host, ui, showToast2, options = {}) {
           prefill: state.lastSignIn,
           onVerified: (verified) => {
             if (!verified.pro)
-              void startBuy(button, slot, message, true);
+              void startBuy(button, slot, message, true, localeOverride);
           }
         });
         return;
       }
       if (result.status === "redirect") {
-        if (locale() === "zh") {
+        if (effectiveLocale === "zh") {
           showMessage(message, t("checkoutFailed", { error: t("signInPageUnavailable") }), "error");
           return;
         }
@@ -2095,10 +2662,7 @@ async function createPro(host, ui, showToast2, options = {}) {
         return;
       }
     } catch (error) {
-      const raw = failureReason(error);
-      const prefix = t("checkoutFailed", { error: "" }).replace(/[：:\s]+$/, "");
-      const fallbackUrl = ui.popupFallbackUrl(error);
-      showMessage(message, raw.startsWith(prefix) ? raw : t("checkoutFailed", { error: raw }), "error", fallbackUrl);
+      showFailure(message, "checkoutFailed", error, "buy");
     } finally {
       setBusy(false);
     }
@@ -2110,7 +2674,10 @@ async function createPro(host, ui, showToast2, options = {}) {
     accountMsg.hidden = true;
     phoneSignIn.open($("#account-phone-slot"), button, { forBindEmail: true, prefill: state.lastSignIn });
   }
-  listen(accountBuy, "click", () => void startBuy(accountBuy, "#account-phone-slot", accountMsg));
+  listen(accountBuy, "click", () => {
+    host.track?.("account_buy_click");
+    void startBuy(accountBuy, "#account-phone-slot", accountMsg);
+  });
   if (accountBindEmail)
     listen(accountBindEmail, "click", () => openBindEmail(accountBindEmail));
   if (accountRestoreApple)
@@ -2120,10 +2687,11 @@ async function createPro(host, ui, showToast2, options = {}) {
   listen(signOutBtn, "click", () => void signOut(accountMsg));
   if (cancelRenewalBtn)
     listen(cancelRenewalBtn, "click", () => void cancelRenewal());
-  if (refundOrderBtn)
-    listen(refundOrderBtn, "click", () => void requestRefund());
-  listen(buy, "click", () => void startBuy(buy, "#upgrade-phone-slot", checkoutMsg));
-  for (const link of [accountProductPage, upgradeProductPage, accountBuyBundle, buyBundle]) {
+  listen(buy, "click", () => {
+    host.track?.("checkout_click");
+    void startBuy(buy, "#upgrade-phone-slot", checkoutMsg);
+  });
+  for (const link of [accountProductPage, accountBuyBundle, buyBundle]) {
     if (!link)
       continue;
     listen(link, "click", (event) => {
@@ -2152,6 +2720,7 @@ async function createPro(host, ui, showToast2, options = {}) {
       const left = panel2.getBoundingClientRect().left;
       if (left < 8)
         panel2.style.right = `${Math.round(left - 8)}px`;
+      prepareCardOrder("#account-phone-slot");
     }
     if (!open && panel2.querySelector(".phone-sign-in"))
       phoneSignIn?.close();
@@ -2159,7 +2728,6 @@ async function createPro(host, ui, showToast2, options = {}) {
       wechatPay?.close();
     if (!open) {
       disarmCancel();
-      disarmRefund();
       disarmSignOut();
     }
     proBtn.setAttribute("aria-expanded", String(open));
@@ -2177,7 +2745,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     }
   });
   function closeUpgrade() {
-    if (lockedOpen() || dialog.hidden || card.querySelector(".phone-sign-in") && phoneSignIn?.isVerifying())
+    if (lockedOpen() || dialog.hidden || !state.pro && card.querySelector(".phone-sign-in") && phoneSignIn?.isVerifying())
       return;
     if (card.querySelector(".phone-sign-in"))
       phoneSignIn?.close();
@@ -2185,7 +2753,8 @@ async function createPro(host, ui, showToast2, options = {}) {
       wechatPay?.close();
     dialog.hidden = true;
     updateModalAccessibility(true);
-    (upgradeTrigger?.getClientRects().length ? upgradeTrigger : proBtn).focus();
+    if (window.parent === window || document.hasFocus())
+      (upgradeTrigger?.getClientRects().length ? upgradeTrigger : proBtn).focus();
     upgradeTrigger = null;
   }
   listen(window, "keydown", (event) => {
@@ -2253,22 +2822,25 @@ async function createPro(host, ui, showToast2, options = {}) {
   });
   listen(closeButton, "click", closeUpgrade);
   function updateModalAccessibility(accessible) {
-    card.setAttribute("aria-modal", String(accessible));
     const feedbackDialog = document.getElementById("yunfan-feedback");
     const reviewBanner = document.getElementById("yunfan-review-banner");
     const fbOpen = Boolean(feedbackUi?.isOpen());
+    card?.setAttribute("aria-modal", String(!dialog?.hidden && !fbOpen));
     for (const child of document.body.children) {
-      if (child instanceof HTMLElement && child !== dialog && child !== feedbackDialog && child !== reviewBanner && child.tagName !== "SCRIPT") {
+      if (child instanceof HTMLElement && child !== dialog && child !== feedbackDialog && child !== reviewBanner && child !== ahaBanner && child.tagName !== "SCRIPT") {
         child.inert = fbOpen || !dialog.hidden && (accessible || child !== toolbar);
       }
     }
     dialog.inert = fbOpen;
   }
   function openUpgrade(feature) {
+    hideAha();
     const accessible = hasAccess(state);
     const verifying = phoneSignIn?.isVerifying();
+    const free = isFreeProduct();
     const usesGone = state.freeQuota?.remaining === 0;
-    if (state.pro || accessible && (verifying || !canBuy && !usesGone))
+    const freeNeedsSignIn = free && canSignIn && !signedIn();
+    if (state.pro || accessible && (verifying || !canBuy && !usesGone && !freeNeedsSignIn))
       return;
     if (dialog.hidden) {
       upgradeTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -2276,23 +2848,28 @@ async function createPro(host, ui, showToast2, options = {}) {
     }
     setPanel(false);
     const locked = $(".upgrade-locked");
-    locked.hidden = !feature || accessible;
-    if (feature)
-      locked.textContent = t("locked", { feature: t(`featureName.${feature}`) });
+    locked.hidden = free || !feature || accessible;
+    if (feature) {
+      const reason = t(`lockedReason.${feature}`);
+      locked.textContent = reason === `lockedReason.${feature}` ? t("locked", { feature: t(`featureName.${feature}`) }) : reason;
+    }
     list2.querySelectorAll("li").forEach((li) => li.classList.toggle("highlight", li.dataset.feature === feature));
     askedFeature = feature;
     allFeatures = false;
     syncShortPaywall();
     checkoutMsg.hidden = true;
     dialog.hidden = false;
+    prepareCardOrder("#upgrade-phone-slot");
     updateModalAccessibility(accessible);
     card.scrollTop = 0;
-    if (!verifying)
+    const elsewhere = window.parent !== window && !document.hasFocus();
+    if (!verifying && !elsewhere)
       focusAction().focus({ preventScroll: true });
     showPaywallForm();
     card.scrollTop = 0;
   }
-  const wantsPaywallForm = () => !hasAccess(state) && !canBuy && canSignIn && Boolean(phoneSignIn) && !signedIn();
+  const offersOthers = () => (canBuy || isFreeProduct()) && !isApple && !state.pro && Boolean(t("buyBundle"));
+  const wantsPaywallForm = () => (!hasAccess(state) || isFreeProduct()) && !canBuy && canSignIn && Boolean(phoneSignIn) && !signedIn();
   function showPaywallForm() {
     if (wantsPaywallForm() && !dialog.hidden && !phoneSignIn.isOpen()) {
       phoneSignIn.open($("#upgrade-phone-slot"), upgradeSignIn, { prefill: state.lastSignIn, closable: false });
@@ -2307,10 +2884,17 @@ async function createPro(host, ui, showToast2, options = {}) {
     document.documentElement.classList.toggle("pro", accessible);
     document.documentElement.classList.toggle("pro-member", state.pro);
     const days = trialDaysLeft(state, now);
+    const free = isFreeProduct();
+    localizeMembership();
     const trial = !state.pro && (state.trialUntil ?? 0) > now;
     const fq = !state.pro && !trial && !isApple && state.freeQuota && state.freeQuota.total > 0 ? state.freeQuota : void 0;
     const fqVars = fq ? { total: fq.total, used: fq.used, remaining: fq.remaining } : void 0;
-    const status = state.pro ? t("proBadge") : trial ? t("trialBadge", { days }) : isApple ? t("appleFreeBadge") : fq ? t(fq.activeAllowed ? fq.remaining > 0 ? "freeQuotaBadge" : "freeQuotaLastBadge" : fq.remaining > 0 ? "freeQuotaReadyBadge" : "freeQuotaEndedBadge", fqVars) : t("trialEnded", { days });
+    const fqQuiet = Boolean(ui.quietFreeUses && fq && (fq.activeAllowed || fq.remaining > 0));
+    const piece = state.item && !state.item.owned ? state.item : void 0;
+    const nothingToBuy = piece?.chosen === false;
+    const quiet = Boolean(ui.quietTrial && !state.pro && !piece);
+    const wasProExpired = !state.pro && !piece && !trial && !isApple && signedIn() && state.expired === true;
+    const status = quiet ? "" : piece ? t(state.pro ? "pieceBadge" : piece.count ? "pieceBadgeCount" : "pieceBadgeNone", { count: piece.count }) : state.pro ? t("proBadge") : wasProExpired ? t("proExpiredBadge") : trial ? t("trialBadge", { days }) : isApple ? t("appleFreeBadge") : fq && !fqQuiet ? t(fq.activeAllowed ? fq.remaining > 0 ? "freeQuotaBadge" : "freeQuotaLastBadge" : fq.remaining > 0 ? "freeQuotaReadyBadge" : "freeQuotaEndedBadge", fqVars) : t("trialEnded", { days });
     const trialDate = trial ? new Intl.DateTimeFormat(dateTag(), {
       year: "numeric",
       month: "short",
@@ -2318,20 +2902,22 @@ async function createPro(host, ui, showToast2, options = {}) {
       hour: "numeric",
       minute: "2-digit"
     }).format(state.trialUntil) : "";
-    const trialEnd = trial ? t("trialUntil", { date: trialDate, days }) : fq?.activeAllowed ? t(fq.remaining > 0 ? "freeQuotaDetail" : "freeQuotaLastDetail", fqVars) : "";
+    const trialEnd = quiet ? "" : trial ? t("trialUntil", { date: trialDate, days }) : fq?.activeAllowed ? t(fq.remaining > 0 ? "freeQuotaDetail" : "freeQuotaLastDetail", fqVars) : "";
+    badge.hidden = quiet;
     badge.textContent = status;
-    proBtn.setAttribute("aria-label", `${t(signedIn() ? "accountHeading" : "accountTitle")} \xB7 ${status}`);
+    proBtn.setAttribute("aria-label", [t(signedIn() ? "accountHeading" : "accountTitle"), status].filter(Boolean).join(" \xB7 "));
     proBtn.hidden = !canBuy && !canSignIn && state.pro;
-    account.dataset.plan = state.pro ? "pro" : trial ? days <= 2 ? "ending" : "trial" : fq ? fq.activeAllowed ? fq.remaining <= 1 ? "ending" : "trial" : fq.remaining > 0 ? "trial" : "ending" : "ending";
+    account.dataset.plan = state.pro ? "pro" : free ? "trial" : trial ? days <= 2 ? "ending" : "trial" : fqQuiet ? "trial" : fq ? fq.activeAllowed ? fq.remaining <= 1 ? "ending" : "trial" : fq.remaining > 0 ? "trial" : "ending" : "ending";
     account.dataset.signedIn = String(signedIn());
     accountText.textContent = state.account || t(signedIn() ? "accountConnected" : state.pro && isApple ? "proBadge" : "accountSignedOut");
     accountHeading.textContent = t(state.pro && state.needsEmailLink && canSignIn ? "bindEmailBadge" : signedIn() ? "accountHeading" : isApple && state.pro ? "appleBindAccountSub" : canBuy ? "accountSignedOutSub" : "accountSignedOutRestoreSub");
-    planStatus.hidden = false;
-    planTitle.textContent = state.pro ? t("proActive") : trial ? t("trialPlan") : isApple ? t("appleFreePlan") : fq ? t(fq.activeAllowed ? fq.remaining > 0 ? "freeQuotaPlan" : "freeQuotaLastPlan" : fq.remaining > 0 ? "freeQuotaPlan" : "freeQuotaEndedBadge", fqVars) : t("trialEnded");
-    const paidUntil = state.pro && state.expiresAt !== void 0 && !state.signInAgain ? t(state.trial ? state.renews ? "proTrialChargesOn" : "proTrialEndsOn" : state.renews ? "proRenewsOn" : "proEndsOn", { date: new Intl.DateTimeFormat(dateTag(), { year: "numeric", month: "short", day: "numeric" }).format(state.expiresAt) }) : state.pro && state.expiresAt === void 0 && !state.signInAgain && typeof state.refundEligibleUntil === "number" && state.refundEligibleUntil > now ? t("proRefundWindow", { date: new Intl.DateTimeFormat(dateTag(), { year: "numeric", month: "short", day: "numeric" }).format(state.refundEligibleUntil) }) : "";
-    const basePlanDetail = paidUntil ? paidUntil : state.pro ? t(state.signInAgain ? "signInAgainDetail" : "proActiveDetail") : trial ? trialEnd : isApple ? t("applePaywallNote", { price: applePrice }) : fq ? fq.activeAllowed ? trialEnd : fq.remaining > 0 ? t("freeQuotaReadyDetail", fqVars) : t("noProOnAccount") : t("noProOnAccount");
+    planStatus.hidden = quiet || free && !(state.pro && state.signInAgain);
+    planTitle.textContent = quiet ? "" : piece ? t(state.pro ? "pieceActive" : piece.chosen ? "pieceLocked" : piece.count ? "pieceCount" : "pieceNone", { count: piece.count }) : state.pro ? t("proActive") : wasProExpired ? t("proExpiredTitle") : trial ? t("trialPlan") : isApple ? t("appleFreePlan") : fq && !fqQuiet ? t(fq.activeAllowed ? fq.remaining > 0 ? "freeQuotaPlan" : "freeQuotaLastPlan" : fq.remaining > 0 ? "freeQuotaPlan" : "freeQuotaEndedBadge", fqVars) : t("trialEnded");
+    const paidUntil = state.pro && state.expiresAt !== void 0 && !state.signInAgain ? t(state.trial ? state.renews ? "proTrialChargesOn" : "proTrialEndsOn" : state.renews ? "proRenewsOn" : "proEndsOn", { date: new Intl.DateTimeFormat(dateTag(), { year: "numeric", month: "short", day: "numeric" }).format(state.expiresAt) }) : "";
+    const basePlanDetail = paidUntil ? paidUntil : state.pro ? t(state.signInAgain ? "signInAgainDetail" : "proActiveDetail") : wasProExpired ? t("proExpiredDetail") : trial ? trialEnd : isApple ? t("applePaywallNote", { price: applePrice }) : fqQuiet ? t("freeQuotaRule", fqVars) : fq ? fq.activeAllowed ? trialEnd : fq.remaining > 0 ? t("freeQuotaReadyDetail", fqVars) : t("noProOnAccount") : t("noProOnAccount");
     const bindNote = state.pro && state.needsEmailLink && canSignIn && !state.signInAgain ? t("bindEmailPlanNote") : "";
-    planDetail.textContent = basePlanDetail + bindNote;
+    const notKeptNote = signedIn() && state.signInNotKept === true && !state.signInAgain ? t("signInNotKept") : "";
+    planDetail.textContent = quiet ? "" : basePlanDetail + bindNote + (notKeptNote && ` \xB7 ${notKeptNote}`);
     if (isApple) {
       const buyLabel = t("appleBuyPro", { price: applePrice });
       accountBuy.textContent = buyLabel;
@@ -2342,31 +2928,31 @@ async function createPro(host, ui, showToast2, options = {}) {
       const updatesPerk = panel2.querySelector('[data-i18n="perk.updates"]');
       if (updatesPerk)
         updatesPerk.textContent = t("applePerkUpdates");
+    } else if (canBuy && !piece) {
+      const buyLabel = t(wasProExpired ? "proExpiredBuy" : "buyPro");
+      accountBuy.textContent = buyLabel;
+      buy.textContent = buyLabel;
     }
     const productHref = typeof ui.productUrl === "string" ? ui.productUrl : ui.productUrl?.[locale()];
     const showProductLink = Boolean(canBuy && !isApple && !state.pro && productHref && t("productPageLink"));
-    for (const link of [accountProductPage, upgradeProductPage]) {
-      if (!link)
-        continue;
+    if (accountProductPage) {
       if (productHref)
-        link.href = productHref;
-      link.hidden = !showProductLink;
+        accountProductPage.href = productHref;
+      accountProductPage.hidden = !showProductLink;
     }
-    const bundleHref = typeof ui.bundleUrl === "string" ? ui.bundleUrl : ui.bundleUrl?.[locale()];
-    if (bundleHref) {
-      if (accountBuyBundle)
-        accountBuyBundle.href = bundleHref;
-      if (buyBundle)
-        buyBundle.href = bundleHref;
-    }
+    const bundleHref = typeof ui.bundleUrl === "string" ? ui.bundleUrl : ui.bundleUrl?.[locale()] ?? bundlePage(ui.bundleApp, locale());
+    if (accountBuyBundle)
+      accountBuyBundle.href = bundleHref;
+    if (buyBundle && !buyBundle.dataset.promo)
+      buyBundle.href = bundleHref;
     if (accountBindEmail)
       accountBindEmail.hidden = !(canSignIn && Boolean(phoneSignIn) && state.pro && state.needsEmailLink === true);
-    accountBuy.hidden = !canBuy || state.pro;
+    accountBuy.hidden = !canBuy || state.pro || nothingToBuy;
     if (accountBuyBundle)
-      accountBuyBundle.hidden = !(canBuy && !isApple && !state.pro) || !t("buyBundle");
+      accountBuyBundle.hidden = !offersOthers();
     if (accountRestoreApple)
       accountRestoreApple.hidden = !isApple || state.pro;
-    accountPerks.hidden = !canBuy || state.pro;
+    accountPerks.hidden = !canBuy || state.pro || nothingToBuy;
     const signInKey = isApple ? state.pro ? "appleBindAccountBtn" : "appleSignInExisting" : canBuy ? "signInSecondary" : phoneSignIn ? "phoneSignIn" : "signIn";
     const paywallForm = wantsPaywallForm();
     for (const button of [signIn, upgradeSignIn])
@@ -2379,14 +2965,6 @@ async function createPro(host, ui, showToast2, options = {}) {
       if (cancelRenewalBtn.hidden === renewing || !renewing || cancelArmed === void 0)
         disarmCancel();
       cancelRenewalBtn.hidden = !renewing;
-    }
-    if (!state.pro)
-      refundSubmitted = false;
-    if (refundOrderBtn) {
-      const refundable = !refundSubmitted && signedIn() && state.pro && state.renews !== true && typeof state.refundEligibleUntil === "number" && state.refundEligibleUntil > now && Boolean(host.refundOrder);
-      if (refundOrderBtn.hidden === refundable || !refundable || refundArmed === void 0)
-        disarmRefund();
-      refundOrderBtn.hidden = !refundable;
     }
     feedbackUi?.syncAccount(state.account, signedIn());
     if (!canSignIn && !state.pro)
@@ -2411,12 +2989,13 @@ async function createPro(host, ui, showToast2, options = {}) {
       countOnce("free_quota_open");
     else if (fqExhausted && !state.pro)
       countOnce("free_quota_exhausted");
-    trialStatus.hidden = !(trial || Boolean(fq?.activeAllowed) || Boolean(fqReadyBanner));
+    trialStatus.hidden = quiet || free || !(trial || !fqQuiet && (Boolean(fq?.activeAllowed) || Boolean(fqReadyBanner)));
     trialStatus.textContent = trial || fq?.activeAllowed ? trialEnd : fqReadyBanner;
-    expiredMessage.hidden = accessible || Boolean(fq && !fqExhausted);
-    expiredMessage.textContent = isApple ? t("applePaywallNote", { price: applePrice }) : fqExhausted ? t(topFeatures ? "paywallQuotaGone" : canBuy ? signedIn() ? "freeQuotaExpiredSignedIn" : "freeQuotaExpired" : !canSignIn ? "freeQuotaExpiredNoAccount" : signedIn() ? "freeQuotaExpiredNoPro" : "freeQuotaExpiredSignIn", fqVars) : t(canBuy ? signedIn() ? "trialExpiredSignedIn" : "trialExpired" : !canSignIn ? "trialExpiredNoAccount" : signedIn() ? "trialExpiredNoPro" : "trialExpiredSignIn");
-    const opens = !state.pro && typeof state.usage?.opens === "number" && state.usage.opens > 0 ? state.usage.opens : 0;
-    const edits = !state.pro && typeof state.usage?.edits === "number" && state.usage.edits > 0 ? state.usage.edits : 0;
+    const freeSignInForm = free && canSignIn && !signedIn();
+    expiredMessage.hidden = !wasProExpired && quiet && canBuy || freeSignInForm || accessible || Boolean(fq && !fqExhausted) || Boolean(piece && canBuy);
+    expiredMessage.textContent = wasProExpired && canBuy ? t("trialExpiredWasPro") : quiet && canBuy ? "" : isApple ? t("applePaywallNote", { price: applePrice }) : fqExhausted ? t(topFeatures ? "paywallQuotaGone" : canBuy ? signedIn() ? "freeQuotaExpiredSignedIn" : "freeQuotaExpired" : !canSignIn ? "freeQuotaExpiredNoAccount" : signedIn() ? "freeQuotaExpiredNoPro" : "freeQuotaExpiredSignIn", fqVars) : t(canBuy ? signedIn() ? "trialExpiredSignedIn" : "trialExpired" : !canSignIn ? "trialExpiredNoAccount" : signedIn() ? "trialExpiredNoPro" : "trialExpiredSignIn");
+    const opens = !free && !state.pro && typeof state.usage?.opens === "number" && state.usage.opens > 0 ? state.usage.opens : 0;
+    const edits = !free && !state.pro && typeof state.usage?.edits === "number" && state.usage.edits > 0 ? state.usage.edits : 0;
     const usageText = opens > 0 && edits > 0 ? t("usageRecapBoth", { opens, edits }) : opens > 0 ? t("usageRecapOpens", { opens }) : edits > 0 ? t("usageRecapEdits", { edits }) : "";
     for (const el3 of [accountUsage, upgradeUsage]) {
       if (!el3)
@@ -2427,7 +3006,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     }
     buy.hidden = !canBuy || state.pro;
     if (buyBundle)
-      buyBundle.hidden = !(canBuy && !isApple && !state.pro) || !t("buyBundle");
+      buyBundle.hidden = !offersOthers();
     if (restoreApple)
       restoreApple.hidden = !isApple || state.pro;
     upgradeSignIn.hidden = !canSignIn || signedIn() || paywallForm;
@@ -2457,15 +3036,20 @@ async function createPro(host, ui, showToast2, options = {}) {
     if (stateApplied && JSON.stringify(next) === JSON.stringify(state)) {
       if (known)
         licenseKnown = true;
+      if (state.pro && !dialog.hidden)
+        closeUpgrade();
       return;
     }
     const wasKnown = licenseKnown;
+    const prevFreeUsed = state.freeQuota?.used ?? 0;
     stateApplied = true;
     if (known)
       licenseKnown = true;
     const wasSignedIn = signedIn();
     const wasPro = state.pro;
     state = next;
+    if (licenseKnown && !state.pro)
+      queueMicrotask(prepareCardOrderInSight);
     newVersionView.show(next.newVersion);
     const pricingKey = next.pricing ? JSON.stringify(next.pricing) : void 0;
     if (next.pricing && pricingKey !== lastPricingKey) {
@@ -2487,12 +3071,22 @@ async function createPro(host, ui, showToast2, options = {}) {
       wechatPay.close();
     }
     if ((wasKnown || userActivating) && !wasPro && state.pro) {
-      toast(t(isApple && !signedIn() && canSignIn ? "appleProUnlockedBindHint" : state.needsEmailLink && canSignIn ? "bindEmailUnlockedToast" : "proUnlocked"));
+      const unlocked = t(isApple && !signedIn() && canSignIn ? "appleProUnlockedBindHint" : state.needsEmailLink && canSignIn ? "bindEmailUnlockedToast" : "proUnlocked");
+      toast(state.signInNotKept === true && signedIn() ? `${unlocked} \xB7 ${t("signInNotKept")}` : unlocked);
     } else if (autoCompletedViaMagicLink) {
       toast(t("magicSignedIn"));
     }
     renderState();
-    if ((wasKnown || userActivating) && !wasPro && state.pro && state.needsEmailLink && canSignIn && phoneSignIn) {
+    if (state.pro || !dialog.hidden)
+      hideAha();
+    else if (wasKnown && !ahaShown && canBuy && !isApple && !ui.quietFreeUses && ahaBanner && ahaText && ahaBuy && next.freeQuota && next.freeQuota.total > 0 && next.freeQuota.used > prevFreeUsed) {
+      ahaShown = true;
+      ahaText.textContent = t("ahaNudgeText", { used: next.freeQuota.used, remaining: next.freeQuota.remaining, total: next.freeQuota.total });
+      ahaBuy.textContent = t("ahaNudgeAction");
+      ahaBanner.hidden = false;
+      host.track?.("aha_nudge_view");
+    }
+    if ((wasKnown || userActivating) && !wasPro && state.pro && state.needsEmailLink && canSignIn && phoneSignIn && !state.item) {
       setPanel(true);
     }
     if (state.reviewPrompt)
@@ -2516,13 +3110,13 @@ async function createPro(host, ui, showToast2, options = {}) {
     disposed = true;
     clearTimeout(expiryTimer);
     clearTimeout(cancelArmed);
-    clearTimeout(refundArmed);
     clearTimeout(signOutArmed);
     for (const undo of cleanups.splice(0))
       undo();
     phoneSignIn?.close();
     wechatPay?.close();
     feedbackUi?.dispose();
+    hideAha();
     if (!dialog.hidden) {
       dialog.hidden = true;
       updateModalAccessibility(true);
@@ -2532,6 +3126,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     listeners.length = 0;
   }
   let receivedUpdate = false;
+  let late = false;
   const unsubscribe = host.onLicenseChange((next) => {
     receivedUpdate = true;
     setState(next);
@@ -2551,10 +3146,24 @@ async function createPro(host, ui, showToast2, options = {}) {
   else if (options.signal)
     listen(options.signal, "abort", dispose);
   let initialKnown = true;
-  const initial = await host.license().catch(() => {
+  const answer = host.license().catch(() => {
     initialKnown = false;
     return state;
   });
+  const patience = options.firstStateMs;
+  let timer;
+  const initial = await (patience === void 0 ? answer : Promise.race([answer, new Promise((resolve) => {
+    timer = setTimeout(() => resolve(void 0), patience);
+  })]));
+  clearTimeout(timer);
+  if (!initial) {
+    late = true;
+    void answer.then((next) => {
+      late = false;
+      if (!disposed && !receivedUpdate)
+        setState(next, initialKnown);
+    });
+  }
   if (isApple && host.appleIap) {
     const prod = await host.appleIap.getProduct().catch(() => void 0);
     if (prod?.formattedPrice)
@@ -2562,7 +3171,7 @@ async function createPro(host, ui, showToast2, options = {}) {
   }
   if (disposed) {
   } else {
-    if (!receivedUpdate)
+    if (initial && !receivedUpdate)
       setState(initial, initialKnown);
     else if (isApple)
       renderState();
@@ -2572,7 +3181,7 @@ async function createPro(host, ui, showToast2, options = {}) {
     isPro: () => hasAccess(state),
     isPaidPro: () => Boolean(state.pro),
     allow(feature) {
-      if (hasAccess(state))
+      if (hasAccess(state) || late && !receivedUpdate)
         return true;
       if (!disposed)
         openUpgrade(feature);
@@ -2599,8 +3208,8 @@ async function createPro(host, ui, showToast2, options = {}) {
 }
 
 // ../../packages/kit-web/dist/markup.js
-var ACCOUNT_HTML = '    <div id="account">\n      <button id="pro" type="button" aria-expanded="false" aria-controls="account-panel" hidden>\n        <span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.4c.7-2.2 2.5-3.4 4.8-3.4s4.1 1.2 4.8 3.4"/></svg><span id="account-unread-dot" class="account-unread-dot" hidden></span></span>\n        <span id="account-badge"></span>\n      </button>\n      <section id="account-panel" aria-labelledby="account-heading" hidden>\n        <div class="account-identity">\n          <span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.4c.7-2.2 2.5-3.4 4.8-3.4s4.1 1.2 4.8 3.4"/></svg></span>\n          <div class="account-identity-meta">\n            <p id="account-text"></p>\n            <h2 id="account-heading" data-i18n="accountHeading"></h2>\n          </div>\n        </div>\n        <div class="account-plan">\n          <div id="account-plan-status" class="account-plan-status">\n            <div class="account-plan-head">\n              <span class="account-plan-dot" aria-hidden="true"></span>\n              <strong id="account-plan-title"></strong>\n            </div>\n            <p id="account-plan-detail"></p>\n            <p id="account-usage" class="account-usage" hidden></p>\n          </div>\n          <div id="account-perks" class="account-perks" hidden>\n            <div class="account-perks-head">\n              <span class="account-perks-label"><span class="pro-mini-badge">PRO</span><span data-i18n="proPerksTitle"></span></span>\n              <span class="account-perks-price" data-i18n="proPriceTag"></span>\n            </div>\n            <ul class="account-perks-list">%PERKS%\n            </ul>\n            <a id="account-product-page" class="product-showcase-link" href="https://www.zhiyuanv.com/software.html" target="_blank" rel="noopener noreferrer" data-i18n="productPageLink" hidden></a>\n          </div>\n        </div>\n        <div class="account-primary">\n          <button id="account-bind-email" class="buy" type="button" data-i18n="bindEmailBtn" hidden></button>\n          <button id="account-buy" class="buy" type="button" data-i18n="buyPro" hidden></button>\n          <button id="account-restore-apple" class="account-menu-item" type="button" data-i18n="restoreApple" hidden></button>\n          <button id="account-sign-in" class="buy" type="button" data-i18n="signIn" hidden></button>\n          <a id="account-buy-bundle" class="bundle-offer-link" href="https://www.zhiyuanv.com/notehandoff.html" target="_blank" rel="noopener noreferrer" data-i18n="buyBundle" hidden></a>\n        </div>\n        <div id="account-feedback-bar" class="account-feedback-bar" hidden>\n          <button id="account-feedback-btn" class="account-menu-item account-feedback-btn" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.8A1.3 1.3 0 0 1 3.8 2.5h8.4a1.3 1.3 0 0 1 1.3 1.3v5.6a1.3 1.3 0 0 1-1.3 1.3H6.4l-3.1 2.5v-2.5H3.8a1.3 1.3 0 0 1-1.3-1.3Z"/></svg><span data-i18n="feedbackMenu"></span><span id="account-feedback-unread" class="account-feedback-pill" hidden></span></button>\n        </div>\n        <div id="account-actions" class="account-actions" hidden>\n          <button id="switch-account" class="account-menu-item" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5 13.5 5 11 7.5"/><path d="M2.5 5h11"/><path d="M5 13.5 2.5 11 5 8.5"/><path d="M13.5 11h-11"/></svg><span data-i18n="switchAccount"></span></button>\n          <button id="cancel-renewal" class="account-menu-item" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8 11.8 4.2"/></svg><span id="cancel-renewal-text"></span></button>\n          <button id="refund-order" class="account-menu-item danger" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.4-3.5"/><path d="M3 2.5v3h3"/></svg><span id="refund-order-text"></span></button>\n          <button id="sign-out" class="account-menu-item danger" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v8.4c0 .72.58 1.3 1.3 1.3H6"/><path d="M10.5 11 13.5 8l-3-3"/><path d="M13.5 8H6.5"/></svg><span data-i18n="signOut"></span></button>\n        </div>\n        <div id="account-phone-slot"></div>\n        <p id="account-message" class="billing-message" role="status" hidden></p>\n      </section>\n    </div>\n';
-var DIALOGS_HTML = '  <div id="upgrade" hidden>\n    <div class="upgrade-card" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">\n      <button class="upgrade-close" data-i18n-title="close">\xD7</button>\n      <div class="upgrade-head">\n        <span class="pro-pill">PRO</span>\n        <h2 id="upgrade-title" data-i18n="proTitle"></h2>\n      </div>\n      <p class="upgrade-sub" data-i18n="proSubtitle"></p>\n      <p id="trial-status" hidden></p>\n      <p id="trial-expired-message" data-i18n="trialExpired" hidden></p>\n      <p id="upgrade-usage" class="upgrade-usage" hidden></p>\n      <p class="upgrade-locked" hidden></p>\n      <p id="upgrade-account" hidden></p>\n      <ul class="upgrade-features"></ul>\n      <a id="upgrade-product-page" class="product-showcase-link" href="https://www.zhiyuanv.com/software.html" target="_blank" rel="noopener noreferrer" data-i18n="productPageLink" hidden></a>\n      <div class="upgrade-buy">\n        <button id="buy-pro" class="buy" type="button" data-i18n="buyPro" hidden></button>\n        <button id="upgrade-sign-in" class="buy" type="button" data-i18n="signIn" hidden></button>\n        <button id="restore-apple" class="link-btn" type="button" data-i18n="restoreApple" hidden></button>\n        <a id="buy-bundle" class="bundle-offer-link" href="https://www.zhiyuanv.com/notehandoff.html" target="_blank" rel="noopener noreferrer" data-i18n="buyBundle" hidden></a>\n      </div>\n      <div id="upgrade-account-actions" class="account-actions" hidden>\n        <button id="upgrade-switch-account" class="link-btn" type="button" data-i18n="switchAccount"></button>\n        <button id="upgrade-sign-out" class="link-btn danger" type="button" data-i18n="signOut"></button>\n      </div>\n      <div id="upgrade-phone-slot"></div>\n      <p id="checkout-msg" class="billing-message" role="status" hidden></p>\n      <div id="upgrade-fallback-wrap" class="upgrade-fallback-wrap" hidden>\n        <button id="upgrade-fallback-btn" type="button" class="link-btn upgrade-fallback-link"></button>\n      </div>\n      <div id="upgrade-feedback-wrap" class="upgrade-feedback-wrap" hidden>\n        <button id="upgrade-feedback-btn" type="button" class="link-btn upgrade-feedback-link" data-i18n="paywallFeedback"></button>\n      </div>\n    </div>\n  </div>\n\n  <div id="yunfan-feedback" hidden>\n    <div class="yf-fb-card" role="dialog" aria-modal="true" aria-labelledby="yunfan-feedback-title">\n      <div class="yf-fb-head">\n        <h2 id="yunfan-feedback-title" data-i18n="feedbackTitle"></h2>\n        <div class="yf-fb-tabs" role="tablist">\n          <button id="yf-fb-tab-compose" type="button" role="tab" aria-selected="true" class="yf-fb-tab is-active" data-i18n="feedbackTabCompose"></button>\n          <button id="yf-fb-tab-mine" type="button" role="tab" aria-selected="false" class="yf-fb-tab"><span data-i18n="feedbackTabMine"></span><span id="yf-fb-mine-badge" class="account-feedback-pill" hidden></span></button>\n        </div>\n        <button id="yf-fb-close" type="button" class="upgrade-close" data-i18n-title="close" aria-label="Close">\xD7</button>\n      </div>\n      <form id="yf-fb-compose-pane" class="yf-fb-body">\n        <div class="yf-fb-cats" role="radiogroup">\n          <button type="button" class="yf-fb-cat is-active" data-fb-cat="bug" data-i18n="feedbackCatBug"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="feature" data-i18n="feedbackCatFeature"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="billing" data-i18n="feedbackCatBilling"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="ux" data-i18n="feedbackCatUx"></button>\n        </div>\n        <div id="yf-fb-dropzone" class="yf-fb-dropzone">\n          <textarea id="yf-fb-content" rows="4" maxlength="4000" data-i18n-placeholder="feedbackPlaceholder"></textarea>\n          <div class="yf-fb-media-bar">\n            <div id="yf-fb-thumbs" class="yf-fb-thumbs"></div>\n            <button id="yf-fb-add-img" type="button" class="yf-fb-add-img"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><circle cx="5.6" cy="6" r="1.1"/><path d="m2.5 11.5 3.4-3.2 2.6 2.4 2.1-1.9 2.9 2.7"/></svg><span data-i18n="feedbackAddImage"></span></button>\n            <input id="yf-fb-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>\n          </div>\n        </div>\n        <div id="yf-fb-contact-field" class="yf-fb-field">\n          <label for="yf-fb-contact" data-i18n="feedbackContactLabel"></label>\n          <input id="yf-fb-contact" type="text" maxlength="200" data-i18n-placeholder="feedbackContactPlaceholder">\n        </div>\n        <p id="yf-fb-contact-signed" class="yf-fb-note" hidden></p>\n        <p class="yf-fb-note" data-i18n="feedbackEnvNote"></p>\n        <p id="yf-fb-status" class="billing-message" role="status" hidden></p>\n        <button id="yf-fb-submit" type="submit" class="buy" data-i18n="feedbackSubmit"></button>\n      </form>\n      <div id="yf-fb-mine-pane" class="yf-fb-body" hidden>\n        <div id="yf-fb-mine-list" class="yf-fb-list"></div>\n        <div id="yf-fb-thread-view" class="yf-fb-thread-view" hidden>\n          <button id="yf-fb-back" type="button" class="link-btn yf-fb-back" data-i18n="feedbackBackToList"></button>\n          <div id="yf-fb-thread-msgs" class="yf-fb-msgs"></div>\n          <form id="yf-fb-reply-form" class="yf-fb-reply-form">\n            <textarea id="yf-fb-reply-text" rows="2" maxlength="4000" data-i18n-placeholder="feedbackReplyPlaceholder"></textarea>\n            <div class="yf-fb-media-bar">\n              <div id="yf-fb-reply-thumbs" class="yf-fb-thumbs"></div>\n              <button id="yf-fb-reply-add-img" type="button" class="yf-fb-add-img"><span data-i18n="feedbackAddImage"></span></button>\n              <input id="yf-fb-reply-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>\n              <button id="yf-fb-reply-submit" type="submit" class="buy yf-fb-reply-btn" data-i18n="feedbackReplySend"></button>\n            </div>\n            <p id="yf-fb-reply-status" class="billing-message" role="status" hidden></p>\n          </form>\n        </div>\n      </div>\n    </div>\n    <div id="yf-fb-zoom" class="yf-fb-zoom" hidden>\n      <img id="yf-fb-zoom-img" alt="">\n    </div>\n  </div>\n\n  <aside id="yunfan-review-banner" class="yf-review-banner" role="status" hidden>\n    <span class="yf-review-ask" data-i18n="reviewBannerAsk"></span>\n    <div class="yf-review-actions">\n      <button id="yf-rev-good" type="button" class="yf-rev-btn yf-rev-btn--good" data-i18n="reviewBannerGood"></button>\n      <button id="yf-rev-feedback" type="button" class="yf-rev-btn" data-i18n="reviewBannerFeedback"></button>\n      <button id="yf-rev-close" type="button" class="yf-rev-close" data-i18n-title="close" aria-label="Close">\xD7</button>\n    </div>\n  </aside>\n\n  <template id="phone-sign-in-template">\n    <form class="phone-sign-in" aria-labelledby="phone-sign-in-title">\n      <div class="phone-sign-in-head">\n        <div class="phone-sign-in-brand">\n          <span class="phone-sign-in-badge" aria-hidden="true">\n            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2"/><path d="m2.5 4.4 5.5 4 5.5-4"/></svg>\n          </span>\n          <div>\n            <h3 id="phone-sign-in-title" data-i18n="phoneSignIn"></h3>\n            <p class="phone-sign-in-sub" data-i18n="phoneSignInSub"></p>\n          </div>\n        </div>\n        <button id="cancel-phone-sign-in" type="button" class="phone-sign-in-close" data-i18n-title="close" aria-label="Close">\n          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>\n        </button>\n      </div>\n      <div class="phone-field">\n        <label for="sign-in-phone" data-i18n="phoneNumber"></label>\n        <div class="phone-code-row phone-email-row">\n          <svg class="phone-input-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8"/><path d="m2.4 4.2 5.6 4.2 5.6-4.2"/></svg>\n          <input id="sign-in-phone" type="text" inputmode="email" autocomplete="email" maxlength="254" required data-i18n-placeholder="phonePlaceholder">\n          <button id="send-phone-code" type="button"></button>\n        </div>\n      </div>\n      <div class="phone-field">\n        <label for="sign-in-code" data-i18n="phoneCode"></label>\n        <input id="sign-in-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required data-i18n-placeholder="phoneCodePlaceholder">\n      </div>\n      <div id="wechat-tx-field" class="phone-field" hidden>\n        <label for="sign-in-wechat-tx" data-i18n="wechatTxLabel"></label>\n        <input id="sign-in-wechat-tx" type="text" autocomplete="off" maxlength="64" data-i18n-placeholder="wechatTxPlaceholder">\n      </div>\n      <p id="phone-sign-in-status" class="billing-message" role="status" aria-live="polite" hidden></p>\n      <button class="buy" type="submit" data-i18n="phoneVerifySubmit"></button>\n      <button id="toggle-wechat-tx" type="button" class="link-btn phone-wechat-tx-toggle" data-i18n="wechatTxToggle" hidden></button>\n      <p class="phone-sign-in-hint" data-i18n="phoneSignInHint"></p>\n    </form>\n  </template>\n\n  <template id="wechat-pay-template">\n    <section class="wechat-pay" aria-labelledby="wechat-pay-title">\n      <div class="wechat-pay-head">\n        <div class="wechat-pay-brand">\n          <span class="wechat-pay-icon" aria-hidden="true">\n            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 1.8 3.2 4.6v4.9c0 4.4 2.9 7.8 6.8 8.7 3.9-.9 6.8-4.3 6.8-8.7V4.6L10 1.8Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.2 10.1 2 2 3.8-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>\n          </span>\n          <div>\n            <h3 id="wechat-pay-title" data-i18n="wechatPayTitle"></h3>\n            <p class="wechat-pay-sub" data-i18n="wechatPaySub"></p>\n          </div>\n        </div>\n        <button id="close-wechat-pay" type="button" class="phone-sign-in-close" data-i18n-title="close" aria-label="Close">\n          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>\n        </button>\n      </div>\n      <div class="wechat-pay-meta">\n        <div class="wechat-pay-meta-info">\n          <span class="wechat-pay-product"><span class="pro-mini-badge">PRO</span><span data-i18n="wechatPayProduct"></span></span>\n          <span id="wechat-pay-account" class="wechat-pay-account" hidden></span>\n        </div>\n        <strong id="wechat-pay-amount" class="wechat-pay-amount"></strong>\n      </div>\n      <div id="wechat-pay-stage" class="wechat-pay-stage">\n        <img id="wechat-pay-qr" width="168" height="168" alt="WeChat Pay QR code">\n        <div id="wechat-pay-expired" class="wechat-pay-expired" hidden>\n          <span data-i18n="wechatPayExpired"></span>\n          <button id="refresh-wechat-pay" type="button" class="wechat-refresh-btn" data-i18n="wechatPayRefresh"></button>\n        </div>\n      </div>\n      <div id="card-pay-stage" class="card-pay-stage" hidden>\n        <p id="card-pay-loading" class="card-pay-loading" role="status" hidden></p>\n        <div id="card-pay-form" class="card-pay-form"></div>\n        <button id="card-pay-btn" type="button" class="buy" data-i18n="cardPayBtn"></button>\n      </div>\n      <div class="wechat-pay-status">\n        <span class="wechat-pay-dot" aria-hidden="true"></span>\n        <span id="wechat-pay-expires"></span>\n      </div>\n      <p class="wechat-pay-note" data-i18n="wechatPayNote"></p>\n      <button id="wechat-pay-sign-in" type="button" class="link-btn wechat-pay-sign-in" data-i18n="wechatPayExistingSignIn" hidden></button>\n    </section>\n  </template>';
+var ACCOUNT_HTML = '    <div id="account">\n      <button id="pro" type="button" aria-expanded="false" aria-controls="account-panel" hidden>\n        <span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.4c.7-2.2 2.5-3.4 4.8-3.4s4.1 1.2 4.8 3.4"/></svg><span id="account-unread-dot" class="account-unread-dot" hidden></span></span>\n        <span id="account-badge"></span>\n      </button>\n      <section id="account-panel" aria-labelledby="account-heading" hidden>\n        <div class="account-identity">\n          <span class="account-avatar" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.4c.7-2.2 2.5-3.4 4.8-3.4s4.1 1.2 4.8 3.4"/></svg></span>\n          <div class="account-identity-meta">\n            <p id="account-text"></p>\n            <h2 id="account-heading" data-i18n="accountHeading"></h2>\n          </div>\n        </div>\n        <div class="account-plan">\n          <div id="account-plan-status" class="account-plan-status">\n            <div class="account-plan-head">\n              <span class="account-plan-dot" aria-hidden="true"></span>\n              <strong id="account-plan-title"></strong>\n            </div>\n            <p id="account-plan-detail"></p>\n            <p id="account-usage" class="account-usage" hidden></p>\n          </div>\n          <div id="account-perks" class="account-perks" hidden>\n            <div class="account-perks-head">\n              <span class="account-perks-label"><span class="pro-mini-badge">PRO</span><span data-i18n="proPerksTitle"></span></span>\n              <span class="account-perks-price" data-i18n="proPriceTag"></span>\n            </div>\n            <ul class="account-perks-list">%PERKS%\n            </ul>\n            <a id="account-product-page" class="product-showcase-link" href="https://www.zhiyuanv.com/software.html" target="_blank" rel="noopener noreferrer" data-i18n="productPageLink" hidden></a>\n          </div>\n        </div>\n        <div class="account-primary">\n          <button id="account-bind-email" class="buy" type="button" data-i18n="bindEmailBtn" hidden></button>\n          <button id="account-buy" class="buy" type="button" data-i18n="buyPro" hidden></button>\n          <button id="account-restore-apple" class="account-menu-item" type="button" data-i18n="restoreApple" hidden></button>\n          <button id="account-sign-in" class="buy" type="button" data-i18n="signIn" hidden></button>\n          <a id="account-buy-bundle" class="bundle-card" href="https://www.zhiyuanv.com/software.html" target="_blank" rel="noopener noreferrer" hidden>\n        <svg class="bundle-card-icon" viewBox="16 16 480 480" width="40" height="40" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="114" fill="#172554"/><path fill="#1e3a8a" fill-opacity="0.6" d="M130 16H382A114 114 0 0 1 496 130V232Q256 304 16 252V130A114 114 0 0 1 130 16Z"/><path fill="#fff" d="M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L130 350C122 351 117 343 120 336C160 254 202 172 236 102C238 98 241 96 244 96Z"/><path fill="#93c5fd" fill-opacity="0.38" d="M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L210 344C228 262 239 178 244 96Z"/><path fill="#22d3ee" d="M284 156C288 154 293 155 297 158C350 198 386 260 394 328C395 336 389 342 381 342H274C267 342 262 336 264 329C278 274 284 216 280 164C280 160 281 157 284 156Z"/><path fill="#38bdf8" d="M110 388C176 368 294 378 404 358C409 357 413 363 409 367C374 406 308 422 226 418C172 415 134 404 109 395C104 393 105 389 110 388Z"/><path fill="#fbbf24" d="M366 94C368 112 374 118 392 120C374 122 368 128 366 146C364 128 358 122 340 120C358 118 364 112 366 94Z"/></svg>\n        <span class="bundle-card-text"><span class="bundle-card-tag" data-i18n="bundleTag"></span><strong data-i18n="bundleTitle"></strong><span data-i18n="bundleBody"></span></span>\n      </a>\n        </div>\n        <div id="account-feedback-bar" class="account-feedback-bar" hidden>\n          <button id="account-feedback-btn" class="account-menu-item account-feedback-btn" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.8A1.3 1.3 0 0 1 3.8 2.5h8.4a1.3 1.3 0 0 1 1.3 1.3v5.6a1.3 1.3 0 0 1-1.3 1.3H6.4l-3.1 2.5v-2.5H3.8a1.3 1.3 0 0 1-1.3-1.3Z"/></svg><span data-i18n="feedbackMenu"></span><span id="account-feedback-unread" class="account-feedback-pill" hidden></span></button>\n        </div>\n        <div id="account-actions" class="account-actions" hidden>\n          <button id="switch-account" class="account-menu-item" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5 13.5 5 11 7.5"/><path d="M2.5 5h11"/><path d="M5 13.5 2.5 11 5 8.5"/><path d="M13.5 11h-11"/></svg><span data-i18n="switchAccount"></span></button>\n          <button id="cancel-renewal" class="account-menu-item" type="button" hidden><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8 11.8 4.2"/></svg><span id="cancel-renewal-text"></span></button>\n          <button id="sign-out" class="account-menu-item danger" type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v8.4c0 .72.58 1.3 1.3 1.3H6"/><path d="M10.5 11 13.5 8l-3-3"/><path d="M13.5 8H6.5"/></svg><span data-i18n="signOut"></span></button>\n        </div>\n        <div id="account-phone-slot"></div>\n        <p id="account-message" class="billing-message" role="status" hidden></p>\n      </section>\n    </div>\n';
+var DIALOGS_HTML = '  <div id="upgrade" hidden>\n    <div class="upgrade-card" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">\n      <button class="upgrade-close" data-i18n-title="close">\xD7</button>\n      <div class="upgrade-head">\n        <span class="pro-pill">PRO</span>\n        <h2 id="upgrade-title" data-i18n="proTitle"></h2>\n      </div>\n      <p class="upgrade-sub" data-i18n="proSubtitle"></p>\n      <p id="trial-status" hidden></p>\n      <p id="trial-expired-message" data-i18n="trialExpired" hidden></p>\n      <p id="upgrade-usage" class="upgrade-usage" hidden></p>\n      <p class="upgrade-locked" hidden></p>\n      <p id="upgrade-account" hidden></p>\n      <ul class="upgrade-features"></ul>\n      <div class="upgrade-buy">\n        <button id="buy-pro" class="buy" type="button" data-i18n="buyPro" hidden></button>\n        <button id="upgrade-sign-in" class="buy" type="button" data-i18n="signIn" hidden></button>\n        <button id="restore-apple" class="link-btn" type="button" data-i18n="restoreApple" hidden></button>\n      </div>\n      <div id="upgrade-account-actions" class="account-actions" hidden>\n        <button id="upgrade-switch-account" class="link-btn" type="button" data-i18n="switchAccount"></button>\n        <button id="upgrade-sign-out" class="link-btn danger" type="button" data-i18n="signOut"></button>\n      </div>\n      <div id="upgrade-phone-slot"></div>\n      <p id="checkout-msg" class="billing-message" role="status" hidden></p>\n      <a id="buy-bundle" class="bundle-card" href="https://www.zhiyuanv.com/software.html" target="_blank" rel="noopener noreferrer" hidden>\n        <svg class="bundle-card-icon" viewBox="16 16 480 480" width="40" height="40" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="114" fill="#172554"/><path fill="#1e3a8a" fill-opacity="0.6" d="M130 16H382A114 114 0 0 1 496 130V232Q256 304 16 252V130A114 114 0 0 1 130 16Z"/><path fill="#fff" d="M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L130 350C122 351 117 343 120 336C160 254 202 172 236 102C238 98 241 96 244 96Z"/><path fill="#93c5fd" fill-opacity="0.38" d="M244 96C249 96 254 100 256 107C266 178 264 256 252 332C251 338 246 342 240 342L210 344C228 262 239 178 244 96Z"/><path fill="#22d3ee" d="M284 156C288 154 293 155 297 158C350 198 386 260 394 328C395 336 389 342 381 342H274C267 342 262 336 264 329C278 274 284 216 280 164C280 160 281 157 284 156Z"/><path fill="#38bdf8" d="M110 388C176 368 294 378 404 358C409 357 413 363 409 367C374 406 308 422 226 418C172 415 134 404 109 395C104 393 105 389 110 388Z"/><path fill="#fbbf24" d="M366 94C368 112 374 118 392 120C374 122 368 128 366 146C364 128 358 122 340 120C358 118 364 112 366 94Z"/></svg>\n        <span class="bundle-card-text"><span class="bundle-card-tag" data-i18n="bundleTag"></span><strong data-i18n="bundleTitle"></strong><span data-i18n="bundleBody"></span></span>\n      </a>\n      <div id="upgrade-fallback-wrap" class="upgrade-fallback-wrap" hidden>\n        <button id="upgrade-fallback-btn" type="button" class="link-btn upgrade-fallback-link"></button>\n      </div>\n      <div id="upgrade-feedback-wrap" class="upgrade-feedback-wrap" hidden>\n        <button id="upgrade-feedback-btn" type="button" class="link-btn upgrade-feedback-link" data-i18n="paywallFeedback"></button>\n      </div>\n    </div>\n  </div>\n\n  <div id="yunfan-feedback" hidden>\n    <div class="yf-fb-card" role="dialog" aria-modal="true" aria-labelledby="yunfan-feedback-title">\n      <div class="yf-fb-head">\n        <h2 id="yunfan-feedback-title" data-i18n="feedbackTitle"></h2>\n        <div class="yf-fb-tabs" role="tablist">\n          <button id="yf-fb-tab-compose" type="button" role="tab" aria-selected="true" class="yf-fb-tab is-active" data-i18n="feedbackTabCompose"></button>\n          <button id="yf-fb-tab-mine" type="button" role="tab" aria-selected="false" class="yf-fb-tab"><span data-i18n="feedbackTabMine"></span><span id="yf-fb-mine-badge" class="account-feedback-pill" hidden></span></button>\n        </div>\n        <button id="yf-fb-close" type="button" class="upgrade-close" data-i18n-title="close" aria-label="Close">\xD7</button>\n      </div>\n      <form id="yf-fb-compose-pane" class="yf-fb-body">\n        <div class="yf-fb-cats" role="radiogroup">\n          <button type="button" class="yf-fb-cat is-active" data-fb-cat="bug" data-i18n="feedbackCatBug"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="feature" data-i18n="feedbackCatFeature"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="billing" data-i18n="feedbackCatBilling"></button>\n          <button type="button" class="yf-fb-cat" data-fb-cat="ux" data-i18n="feedbackCatUx"></button>\n        </div>\n        <div id="yf-fb-dropzone" class="yf-fb-dropzone">\n          <textarea id="yf-fb-content" rows="4" maxlength="4000" data-i18n-placeholder="feedbackPlaceholder"></textarea>\n          <div class="yf-fb-media-bar">\n            <div id="yf-fb-thumbs" class="yf-fb-thumbs"></div>\n            <button id="yf-fb-add-img" type="button" class="yf-fb-add-img"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.8"/><circle cx="5.6" cy="6" r="1.1"/><path d="m2.5 11.5 3.4-3.2 2.6 2.4 2.1-1.9 2.9 2.7"/></svg><span data-i18n="feedbackAddImage"></span></button>\n            <input id="yf-fb-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>\n          </div>\n        </div>\n        <div id="yf-fb-contact-field" class="yf-fb-field">\n          <label for="yf-fb-contact" data-i18n="feedbackContactLabel"></label>\n          <input id="yf-fb-contact" type="text" maxlength="200" data-i18n-placeholder="feedbackContactPlaceholder">\n        </div>\n        <p id="yf-fb-contact-signed" class="yf-fb-note" hidden></p>\n        <p class="yf-fb-note" data-i18n="feedbackEnvNote"></p>\n        <p id="yf-fb-status" class="billing-message" role="status" hidden></p>\n        <button id="yf-fb-submit" type="submit" class="buy" data-i18n="feedbackSubmit"></button>\n      </form>\n      <div id="yf-fb-mine-pane" class="yf-fb-body" hidden>\n        <div id="yf-fb-mine-list" class="yf-fb-list"></div>\n        <div id="yf-fb-thread-view" class="yf-fb-thread-view" hidden>\n          <button id="yf-fb-back" type="button" class="link-btn yf-fb-back" data-i18n="feedbackBackToList"></button>\n          <div id="yf-fb-thread-msgs" class="yf-fb-msgs"></div>\n          <form id="yf-fb-reply-form" class="yf-fb-reply-form">\n            <textarea id="yf-fb-reply-text" rows="2" maxlength="4000" data-i18n-placeholder="feedbackReplyPlaceholder"></textarea>\n            <div class="yf-fb-media-bar">\n              <div id="yf-fb-reply-thumbs" class="yf-fb-thumbs"></div>\n              <button id="yf-fb-reply-add-img" type="button" class="yf-fb-add-img"><span data-i18n="feedbackAddImage"></span></button>\n              <input id="yf-fb-reply-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>\n              <button id="yf-fb-reply-submit" type="submit" class="buy yf-fb-reply-btn" data-i18n="feedbackReplySend"></button>\n            </div>\n            <p id="yf-fb-reply-status" class="billing-message" role="status" hidden></p>\n          </form>\n        </div>\n      </div>\n    </div>\n    <div id="yf-fb-zoom" class="yf-fb-zoom" hidden>\n      <img id="yf-fb-zoom-img" alt="">\n    </div>\n  </div>\n\n  <aside id="yunfan-review-banner" class="yf-review-banner" role="status" hidden>\n    <span class="yf-review-ask" data-i18n="reviewBannerAsk"></span>\n    <div class="yf-review-actions">\n      <button id="yf-rev-good" type="button" class="yf-rev-btn yf-rev-btn--good" data-i18n="reviewBannerGood"></button>\n      <button id="yf-rev-feedback" type="button" class="yf-rev-btn" data-i18n="reviewBannerFeedback"></button>\n      <button id="yf-rev-close" type="button" class="yf-rev-close" data-i18n-title="close" aria-label="Close">\xD7</button>\n    </div>\n  </aside>\n\n  <aside id="yunfan-aha-nudge" class="yf-review-banner yf-aha-nudge" role="status" hidden>\n    <span id="yf-aha-text" class="yf-review-ask"></span>\n    <div class="yf-review-actions">\n      <button id="yf-aha-buy" type="button" class="yf-rev-btn yf-rev-btn--good"></button>\n      <button id="yf-aha-close" type="button" class="yf-rev-close" data-i18n-title="close" aria-label="Close">\xD7</button>\n    </div>\n  </aside>\n\n  <template id="phone-sign-in-template">\n    <form class="phone-sign-in" aria-labelledby="phone-sign-in-title">\n      <div class="phone-sign-in-head">\n        <div class="phone-sign-in-brand">\n          <span class="phone-sign-in-badge" aria-hidden="true">\n            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2"/><path d="m2.5 4.4 5.5 4 5.5-4"/></svg>\n          </span>\n          <div>\n            <h3 id="phone-sign-in-title" data-i18n="phoneSignIn"></h3>\n            <p class="phone-sign-in-sub" data-i18n="phoneSignInSub"></p>\n          </div>\n        </div>\n        <button id="cancel-phone-sign-in" type="button" class="phone-sign-in-close" data-i18n-title="close" aria-label="Close">\n          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>\n        </button>\n      </div>\n      <div class="phone-field">\n        <label for="sign-in-phone" data-i18n="phoneNumber"></label>\n        <div class="phone-code-row phone-email-row">\n          <svg class="phone-input-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8"/><path d="m2.4 4.2 5.6 4.2 5.6-4.2"/></svg>\n          <input id="sign-in-phone" type="text" inputmode="email" autocomplete="email" maxlength="254" required data-i18n-placeholder="phonePlaceholder">\n          <button id="send-phone-code" type="button"></button>\n        </div>\n      </div>\n      <div class="phone-field">\n        <label for="sign-in-code" data-i18n="phoneCode"></label>\n        <input id="sign-in-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required data-i18n-placeholder="phoneCodePlaceholder">\n      </div>\n      <div id="wechat-tx-field" class="phone-field" hidden>\n        <label for="sign-in-wechat-tx" data-i18n="wechatTxLabel"></label>\n        <input id="sign-in-wechat-tx" type="text" autocomplete="off" maxlength="64" data-i18n-placeholder="wechatTxPlaceholder">\n      </div>\n      <p id="phone-sign-in-status" class="billing-message" role="status" aria-live="polite" hidden></p>\n      <button class="buy" type="submit" data-i18n="phoneVerifySubmit"></button>\n      <button id="sign-in-web-payment" type="button" class="link-btn" data-i18n="webPaymentSync" hidden></button>\n      <button id="toggle-wechat-tx" type="button" class="link-btn phone-wechat-tx-toggle" data-i18n="wechatTxToggle" hidden></button>\n      <p class="phone-sign-in-hint" data-i18n="phoneSignInHint"></p>\n    </form>\n  </template>\n\n  <template id="wechat-pay-template">\n    <section class="wechat-pay" aria-labelledby="wechat-pay-title">\n      <div class="wechat-pay-head">\n        <div class="wechat-pay-brand">\n          <span class="wechat-pay-icon" aria-hidden="true">\n            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 1.8 3.2 4.6v4.9c0 4.4 2.9 7.8 6.8 8.7 3.9-.9 6.8-4.3 6.8-8.7V4.6L10 1.8Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.2 10.1 2 2 3.8-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>\n          </span>\n          <div>\n            <h3 id="wechat-pay-title" data-i18n="wechatPayTitle"></h3>\n            <p class="wechat-pay-sub" data-i18n="wechatPaySub"></p>\n          </div>\n        </div>\n        <button id="close-wechat-pay" type="button" class="phone-sign-in-close" data-i18n-title="close" aria-label="Close">\n          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>\n        </button>\n      </div>\n      <div class="wechat-pay-meta">\n        <div class="wechat-pay-meta-info">\n          <span class="wechat-pay-product"><span class="pro-mini-badge">PRO</span><span data-i18n="wechatPayProduct"></span></span>\n          <span id="wechat-pay-account" class="wechat-pay-account" hidden></span>\n        </div>\n        <strong id="wechat-pay-amount" class="wechat-pay-amount"></strong>\n      </div>\n      <div id="wechat-pay-stage" class="wechat-pay-stage">\n        <img id="wechat-pay-qr" width="168" height="168" alt="WeChat Pay QR code">\n        <div id="wechat-pay-expired" class="wechat-pay-expired" hidden>\n          <span data-i18n="wechatPayExpired"></span>\n          <button id="refresh-wechat-pay" type="button" class="wechat-refresh-btn" data-i18n="wechatPayRefresh"></button>\n        </div>\n      </div>\n      <div id="card-pay-stage" class="card-pay-stage" hidden>\n        <p id="card-pay-loading" class="card-pay-loading" role="status" hidden></p>\n        <div id="card-pay-form" class="card-pay-form"></div>\n        <button id="card-pay-btn" type="button" class="buy" data-i18n="cardPayBtn"></button>\n      </div>\n      <div class="wechat-pay-status">\n        <span class="wechat-pay-dot" aria-hidden="true"></span>\n        <span id="wechat-pay-expires"></span>\n      </div>\n      <p class="wechat-pay-note" data-i18n="wechatPayNote"></p>\n      <button id="wechat-pay-switch" type="button" class="link-btn wechat-pay-switch" hidden></button>\n      <button id="wechat-pay-sign-in" type="button" class="link-btn wechat-pay-sign-in" data-i18n="wechatPayExistingSignIn" hidden></button>\n    </section>\n  </template>';
 function nodesAfter(parent, before) {
   const nodes = [];
   for (let node = before ? before.nextSibling : parent.firstChild; node; node = node.nextSibling)
@@ -2633,7 +3242,10 @@ var TEMPLATES = {
     "accountSync": "\u9A8C\u8BC1\u90AE\u7BB1\u540E\u81EA\u52A8\u540C\u6B65 Pro \u6743\u76CA\uFF08\u90AE\u4EF6\u5185\u9644\u4E13\u5C5E\u5F00\u901A\u901A\u9053\uFF09",
     "accountTitle": "%APP% \u8D26\u53F7",
     "accountUnavailable": "\u6B64\u9762\u677F\u6682\u4E0D\u652F\u6301\u8FDE\u63A5\u8D26\u53F7\u3002",
-    "buyBundle": "\u8BB0\u8FC7\u7684\u4E1C\u897F\uFF0C\u95EE\u4E00\u53E5\u5C31\u627E\u56DE\u6765 \xB7 \u8BD5\u8BD5 NoteHandoff AI \u7B14\u8BB0 \u2192",
+    "buyBundle": "40+ \u6B3E\u7701\u5FC3 AI \u5DE5\u5177 \xB7 \u6D4F\u89C8\u667A\u5143\u89C6\u754C\u4EA7\u54C1\u5B98\u7F51 \u2192",
+    "bundleTitle": "40+ \u6B3E\u7701\u5FC3 AI \u5DE5\u5177 \xB7 \u667A\u5143\u89C6\u754C",
+    "bundleBody": "\u51E0\u79D2\u641E\u5B9A\u6700\u8017\u795E\u7684\u6838\u5BF9\u3001\u6392\u7248\u4E0E\u6574\u7406\uFF0C\u5C11\u6298\u817E\u5C11\u8FD4\u5DE5\uFF1B\u654F\u611F\u6587\u4EF6\u5168\u7A0B\u4E0D\u79BB\u7535\u8111\uFF0C\u514D\u767B\u5F55\u5C31\u80FD\u514D\u8D39\u6311\u5230\u8D81\u624B\u597D\u5DE5\u5177",
+    "bundleTag": "\u63A8\u5E7F",
     "productPageLink": "\u{1F310} \u67E5\u770B %APP% \u5B98\u7F51\u5B8C\u6574\u529F\u80FD\u6F14\u793A\u4E0E\u5BA2\u6237\u7AEF\u4E0B\u8F7D\xA0\u2192",
     "buyPro": "\u5F00\u901A Pro\uFF08%PRICE%%PER%%TRIAL_OFFER%\uFF09",
     "cardComingSoon": "\u6D77\u5916\u94F6\u884C\u5361\u652F\u4ED8\u5373\u5C06\u4E0A\u7EBF\u3002",
@@ -2663,7 +3275,13 @@ var TEMPLATES = {
     "locked": "\u300C{feature}\u300D\u662F Pro \u529F\u80FD",
     "magicSignedIn": "\u2713 \u90AE\u7BB1\u5DF2\u81EA\u52A8\u9A8C\u8BC1\u767B\u5F55\uFF0C\u6B63\u5728\u540C\u6B65\u6743\u76CA",
     "noProOnAccount": "Pro \u5C1A\u672A\u5F00\u901A",
+    "proExpiredBadge": "Pro \u5DF2\u5230\u671F",
+    "proExpiredTitle": "Pro \u5DF2\u5230\u671F",
+    "proExpiredDetail": "\u6709\u6548\u671F\u5DF2\u7ED3\u675F\uFF08\u5230\u671F\u672A\u81EA\u52A8\u6263\u8D39\uFF09\uFF0C\u91CD\u65B0\u5F00\u901A\u5373\u53EF\u7EE7\u7EED\u4F7F\u7528",
+    "proExpiredBuy": "\u7EED\u671F Pro\uFF08%PRICE%%PER%\uFF09",
+    "trialExpiredWasPro": "\u5F53\u524D\u8D26\u53F7\u7684 Pro \u6709\u6548\u671F\u5DF2\u7ED3\u675F\uFF08\u672A\u81EA\u52A8\u6263\u8D39\uFF09\u3002\u91CD\u65B0\u5F00\u901A\uFF08%PRICE%%PER%\uFF09\u5373\u53EF\u7EE7\u7EED\u4F7F\u7528\uFF0C\u6216\u5207\u6362\u5230\u5176\u4ED6\u5DF2\u5F00\u901A\u8D26\u53F7\u3002",
     "openLoginLink": "\u7EE7\u7EED\u64CD\u4F5C",
+    "openPageYourself": "\u6D4F\u89C8\u5668\u6CA1\u6709\u81EA\u52A8\u6253\u5F00\uFF0C\u8BF7\u70B9\u201C\u7EE7\u7EED\u64CD\u4F5C\u201D\uFF0C\u5728\u6D4F\u89C8\u5668\u91CC\u5B8C\u6210\u3002",
     "phoneCode": "\u90AE\u7BB1\u9A8C\u8BC1\u7801\uFF08\u8F93\u5165 6 \u4F4D\u81EA\u52A8\u9A8C\u8BC1\uFF09",
     "phoneCodeInvalid": "\u9A8C\u8BC1\u7801\u9519\u8BEF\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u68C0\u67E5\u540E\u91CD\u8BD5\u3002",
     "phoneCodePlaceholder": "\u8BF7\u8F93\u5165 6 \u4F4D\u6570\u5B57\u9A8C\u8BC1\u7801",
@@ -2681,6 +3299,7 @@ var TEMPLATES = {
     "phoneSignInSub": "\u9996\u6B21\u9A8C\u8BC1\u81EA\u52A8\u6CE8\u518C\uFF0C\u65E0\u9700\u5BC6\u7801",
     "phoneSignInSubMagic": "\u53D1\u9001\u90AE\u4EF6\u540E\u70B9\u51FB\u90AE\u4EF6\u5185\u6309\u94AE\u5373\u53EF\u5F00\u901A\u6216\u540C\u6B65 Pro\uFF0C\u65E0\u9700\u5BC6\u7801",
     "phoneSignInUnavailable": "\u90AE\u4EF6\u670D\u52A1\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002",
+    "phoneSignInUnfinished": "\u767B\u5F55\u6CA1\u6709\u5B8C\u6210\uFF0C\u8BF7\u91CD\u65B0\u83B7\u53D6\u9A8C\u8BC1\u7801\u518D\u8BD5\u3002",
     "phoneVerifyAndPay": "\u9A8C\u8BC1\u5E76\u7EE7\u7EED\uFF08%PRICE%%PER%\uFF09",
     "phoneVerifySubmit": "\u9A8C\u8BC1\u5E76\u767B\u5F55",
     "proActive": "Pro \u4F1A\u5458",
@@ -2697,6 +3316,7 @@ var TEMPLATES = {
     "sendPhoneCode": "\u83B7\u53D6\u9A8C\u8BC1\u7801",
     "signIn": "\u767B\u5F55",
     "signInAgainDetail": "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u4EE5\u4FDD\u6301 Pro \u6743\u76CA\u540C\u6B65",
+    "signInNotKept": "\u5F53\u524D\u73AF\u5883\u4E0D\u5141\u8BB8\u4FDD\u5B58\u767B\u5F55\uFF0C\u4E0B\u6B21\u6253\u5F00\u53EF\u80FD\u8981\u91CD\u65B0\u767B\u5F55\u3002\u5728\u7CFB\u7EDF\u7EC8\u7AEF\u91CC\u6253\u5F00\u5E76\u767B\u5F55\u4E00\u6B21\uFF0C\u5373\u53EF\u957F\u671F\u4FDD\u5B58\u3002",
     "signInFailed": "\u767B\u5F55\u5931\u8D25\uFF1A{error}",
     "signInOpened": "\u8BF7\u5728\u9A8C\u8BC1\u7A97\u53E3\u5B8C\u6210\u767B\u5F55\uFF0C\u5DF2\u6709 Pro \u6743\u76CA\u5C06\u81EA\u52A8\u540C\u6B65\u3002",
     "signInPageUnavailable": "\u6682\u65F6\u8FDE\u4E0D\u4E0A\u670D\u52A1\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002",
@@ -2707,16 +3327,16 @@ var TEMPLATES = {
     "cancelRenewalNone": "\u8FD9\u4E2A\u8D26\u53F7\u6CA1\u6709\u6B63\u5728\u7EED\u8D39\u7684\u8BA2\u9605\u3002",
     "cancelRenewalSignedOut": "\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u540E\u518D\u53D6\u6D88\u3002",
     "renewalCancelled": "\u5DF2\u53D6\u6D88\u81EA\u52A8\u7EED\u8D39\uFF0C\u4E0D\u4F1A\u518D\u6263\u6B3E",
-    "proRefundWindow": "\u6C38\u4E45\u6709\u6548 \xB7 {date} \u524D\u652F\u6301\u65E0\u7406\u7531\u9000\u6B3E",
-    "refundOrder": "\u7533\u8BF7 %REFUND_DAYS% \u5929\u65E0\u7406\u7531\u9000\u6B3E",
-    "refundOrderConfirm": "\u518D\u70B9\u4E00\u6B21\u786E\u8BA4\u5168\u989D\u9000\u6B3E\u5E76\u6536\u56DE\u6743\u76CA",
-    "refundOrderDone": "\u5DF2\u53D1\u8D77\u5168\u989D\u9000\u6B3E\uFF0C\u6B3E\u9879\u539F\u8DEF\u9000\u56DE\u5FAE\u4FE1",
-    "refundOrderProcessing": "\u5DF2\u63D0\u4EA4\u5FAE\u4FE1\u9000\u6B3E\u5904\u7406\uFF0C\u6B3E\u9879\u5C06\u539F\u8DEF\u9000\u56DE",
-    "refundOrderExpired": "\u5DF2\u8D85\u8FC7 %REFUND_DAYS% \u5929\u65E0\u7406\u7531\u9000\u6B3E\u671F\u9650\u3002",
-    "refundOrderAlreadyUsed": "\u8BE5\u8D26\u53F7\u5DF2\u4F7F\u7528\u8FC7\u672C\u4EA7\u54C1\u7684 %REFUND_DAYS% \u5929\u65E0\u7406\u7531\u81EA\u52A9\u9000\u6B3E\uFF08\u6BCF\u4EA7\u54C1\u9650 1 \u6B21\uFF09\u3002",
-    "refundOrderNone": "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u53EF\u81EA\u52A9\u9000\u6B3E\u7684\u5FAE\u4FE1\u4E70\u65AD\u8BA2\u5355\u3002",
-    "refundOrderSignedOut": "\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u540E\u518D\u7533\u8BF7\u9000\u6B3E\u3002",
-    "refundOrderFailed": "\u6682\u65F6\u65E0\u6CD5\u53D1\u8D77\u9000\u6B3E\uFF0C\u8BA2\u5355\u548C\u6743\u76CA\u672A\u6539\u52A8\u3002\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",
+    "proRefundWindow": "\u6C38\u4E45\u6709\u6548",
+    "refundOrder": "\u8054\u7CFB\u6211\u4EEC\u5904\u7406\u8BA2\u5355",
+    "refundOrderConfirm": "\u786E\u8BA4\u63D0\u4EA4",
+    "refundOrderDone": "\u8BA2\u5355\u5DF2\u5904\u7406",
+    "refundOrderProcessing": "\u6B63\u5728\u5904\u7406\u8BA2\u5355",
+    "refundOrderExpired": "\u8FD9\u7B14\u8BA2\u5355\u4E0D\u80FD\u81EA\u52A9\u5904\u7406\uFF0C\u8BF7\u7528\u201C\u610F\u89C1\u53CD\u9988\u201D\u8054\u7CFB\u6211\u4EEC\u3002",
+    "refundOrderAlreadyUsed": "\u8FD9\u7B14\u8BA2\u5355\u4E0D\u80FD\u81EA\u52A9\u5904\u7406\uFF0C\u8BF7\u7528\u201C\u610F\u89C1\u53CD\u9988\u201D\u8054\u7CFB\u6211\u4EEC\u3002",
+    "refundOrderNone": "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u53EF\u81EA\u52A9\u5904\u7406\u7684\u8BA2\u5355\u3002",
+    "refundOrderSignedOut": "\u767B\u5F55\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u3002",
+    "refundOrderFailed": "\u6682\u65F6\u65E0\u6CD5\u5904\u7406\u8BA2\u5355\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5\u3002",
     "signOut": "\u9000\u51FA\u767B\u5F55",
     "signOutFailed": "\u9000\u51FA\u5931\u8D25\uFF1A{error}",
     "signedOut": "\u5DF2\u9000\u51FA\u8D26\u53F7",
@@ -2742,6 +3362,10 @@ var TEMPLATES = {
     "wechatPayTitle": "\u5FAE\u4FE1\u626B\u7801\u5F00\u901A Pro",
     "wechatPayWaiting": "\u7B49\u5F85\u5FAE\u4FE1\u626B\u7801\u786E\u8BA4 \xB7 \u6709\u6548\u81F3 {time}",
     "wechatPayWaitingSimple": "\u7B49\u5F85\u5FAE\u4FE1\u626B\u7801\u786E\u8BA4\u2026",
+    "wechatPaySwitchToQr": "\u6539\u7528\u5FAE\u4FE1\u626B\u7801\u652F\u4ED8\uFF08{price}\uFF09 \u2192",
+    "wechatPaySwitchToCard": "\u6539\u7528\u6D77\u5916\u94F6\u884C\u5361\u652F\u4ED8\uFF08{price}\uFF09 \u2192",
+    "ahaNudgeText": "\u5DF2\u5B8C\u6210\u9996\u6B21\u4F53\u9A8C\uFF08\u5269\u4F59 {remaining}/{total} \u6B21\u514D\u8D39\u989D\u5EA6\uFF09\xB7 \u5F00\u901A Pro\uFF08%PRICE%%PER%\uFF09\u4E0D\u9650\u6B21\u4F7F\u7528",
+    "ahaNudgeAction": "\u5F00\u901A Pro",
     "restoreApple": "\u6062\u590D Apple \u8D2D\u4E70",
     "appleFreeBadge": "\u89E3\u9501 Pro",
     "appleFreePlan": "\u514D\u8D39\u4E0B\u8F7D\u4F53\u9A8C\u7248",
@@ -2802,11 +3426,12 @@ var TEMPLATES = {
     "bindEmailPlanNote": " \xB7 \u5EFA\u8BAE\u7ED1\u5B9A\u90AE\u7BB1\u4EE5\u4FBF\u6362\u7535\u8111\u540C\u6B65",
     "signOutUnboundConfirm": "\u672A\u7ED1\u90AE\u7BB1\uFF0C\u518D\u70B9\u786E\u8BA4\u9000\u51FA",
     "signOutUnboundWarn": "\u8BF7\u5148\u7ED1\u5B9A\u90AE\u7BB1\uFF0C\u518D\u9000\u51FA\uFF0C\u540E\u7EED\u4F7F\u7528\u90AE\u7BB1\u767B\u5F55\u3002",
+    "webPaymentSync": "\u521A\u5728\u5B98\u7F51\u4ED8\u8FC7\u6B3E\uFF1F\u4E00\u952E\u540C\u6B65\uFF0C\u4E0D\u7528\u9A8C\u8BC1\u7801 \u203A",
     "wechatTxToggle": "\u672A\u7ED1\u90AE\u7BB1\uFF1F\u51ED\u5FAE\u4FE1\u652F\u4ED8\u8D26\u5355\u5355\u53F7\u627E\u56DE \u203A",
     "wechatTxToggleHide": "\u6536\u8D77\u5FAE\u4FE1\u652F\u4ED8\u5355\u53F7\u627E\u56DE",
-    "wechatTxLabel": "\u5FAE\u4FE1\u652F\u4ED8\u4EA4\u6613\u5355\u53F7\uFF08\u5FAE\u4FE1 \u2192 \u6211 \u2192 \u670D\u52A1 \u2192 \u94B1\u5305 \u2192 \u8D26\u5355\u8BE6\u60C5\u4E2D 42000 \u5F00\u5934\u5355\u53F7\uFF09",
-    "wechatTxPlaceholder": "\u7C98\u8D34\u5FAE\u4FE1\u8D26\u5355\u8BE6\u60C5\u4E2D\u7684\u4EA4\u6613\u5355\u53F7\uFF08\u5982 42000...\uFF09",
-    "wechatTxInvalid": "\u8BF7\u8F93\u5165\u5FAE\u4FE1\u652F\u4ED8\u8D26\u5355\u8BE6\u60C5\u4E2D\u7684\u6709\u6548\u4EA4\u6613\u5355\u53F7\uFF08\u5982 42000 \u5F00\u5934\u7684 28 \u4F4D\u6570\u5B57\uFF09\u3002",
+    "wechatTxLabel": "\u5FAE\u4FE1\u652F\u4ED8\u4EA4\u6613\u5355\u53F7\uFF08\u5FAE\u4FE1 \u2192 \u6211 \u2192 \u670D\u52A1 \u2192 \u94B1\u5305 \u2192 \u8D26\u5355\u8BE6\u60C5\u4E2D\u7684 28 \u4F4D\u5355\u53F7\uFF09",
+    "wechatTxPlaceholder": "\u7C98\u8D34\u5FAE\u4FE1\u8D26\u5355\u8BE6\u60C5\u4E2D\u7684\u4EA4\u6613\u5355\u53F7",
+    "wechatTxInvalid": "\u8BF7\u8F93\u5165\u5FAE\u4FE1\u652F\u4ED8\u8D26\u5355\u8BE6\u60C5\u4E2D\u7684\u6709\u6548\u4EA4\u6613\u5355\u53F7\uFF0828 \u4F4D\u6570\u5B57\uFF09\u3002",
     "wechatTxNotFound": "\u672A\u627E\u5230\u8BE5\u5FAE\u4FE1\u652F\u4ED8\u5355\u53F7\u5BF9\u5E94\u7684\u6709\u6548\u8BA2\u5355\uFF0C\u8BF7\u6838\u5BF9\u5FAE\u4FE1\u8D26\u5355\u8BE6\u60C5\u4E2D\u7684\u300C\u4EA4\u6613\u5355\u53F7\u300D\u3002",
     "wechatTxAlreadyLinked": "\u8BE5\u5FAE\u4FE1\u652F\u4ED8\u8BA2\u5355\u5DF2\u7ED1\u5B9A\u5176\u4ED6\u90AE\u7BB1\uFF0C\u8BF7\u76F4\u63A5\u4F7F\u7528\u539F\u7ED1\u5B9A\u90AE\u7BB1\u9A8C\u8BC1\u767B\u5F55\u3002",
     "wechatPayExistingSignIn": "\u5DF2\u8D2D\u4E70\u8FC7\uFF1F\u9A8C\u8BC1\u90AE\u7BB1 / \u51ED\u5FAE\u4FE1\u8D26\u5355\u5355\u53F7\u6062\u590D \u203A",
@@ -2819,6 +3444,7 @@ var TEMPLATES = {
     "freeQuotaReadyDetail": "\u5185\u7F6E\u793A\u4F8B\u53EF\u65E0\u9650\u4F53\u9A8C\uFF1B\u6253\u5F00\u4F60\u81EA\u5DF1\u7684\u6587\u6863\u8FD8\u53EF\u514D\u767B\u5F55\u5B8C\u6574\u4F53\u9A8C {total} \u6B21\u3002",
     "freeQuotaDetail": "\u514D\u767B\u5F55\u53EF\u5B8C\u6574\u4F53\u9A8C {total} \u6B21\u81EA\u5DF1\u7684\u6587\u6863\uFF08\u5F53\u524D\u7B2C {used}/{total} \u6B21\uFF0C\u5269\u4F59 {remaining} \u6B21\uFF09\u3002",
     "freeQuotaLastDetail": "\u5F53\u524D\u6587\u6863\u672C\u6B21\u53EF\u7EE7\u7EED\u5B8C\u6574\u4F7F\u7528\u5168\u90E8\u529F\u80FD\uFF1B\u4E0B\u6B21\u6253\u5F00\u81EA\u6709\u6587\u6863\u9700\u5F00\u901A Pro\u3002",
+    "freeQuotaRule": "\u5185\u7F6E\u793A\u4F8B\u4E0D\u9650\u6B21\u3002\u4F60\u81EA\u5DF1\u7684\u6587\u6863\u53EF\u514D\u8D39\u6253\u5F00 {total} \u6B21\uFF0C\u529F\u80FD\u4E0D\u53D7\u9650\uFF1B\u540C\u4E00\u6587\u6863\u6BCF\u6253\u5F00\u4E00\u6B21\u90FD\u7B97\u4E00\u6B21\u3002",
     "freeQuotaExpired": "{total} \u6B21\u81EA\u6709\u6587\u6863\u514D\u8D39\u5B8C\u6574\u4F53\u9A8C\u5DF2\u7528\u5B8C\u3002\u5F00\u901A Pro\uFF08%PRICE%%PER%%TRIAL_OFFER%\uFF09\u5373\u53EF\u7EE7\u7EED\u65E0\u9650\u4F7F\u7528\uFF1B\u82E5\u5DF2\u5F00\u901A\u8BF7\u76F4\u63A5\u767B\u5F55\u3002",
     "freeQuotaExpiredSignedIn": "{total} \u6B21\u81EA\u6709\u6587\u6863\u514D\u8D39\u5B8C\u6574\u4F53\u9A8C\u5DF2\u7528\u5B8C\u3002\u5F00\u901A Pro\uFF08%PRICE%%PER%%TRIAL_OFFER%\uFF09\u6216\u5207\u6362\u5230\u5DF2\u5F00\u901A\u7684\u8D26\u53F7\u3002",
     "freeQuotaExpiredSignIn": "{total} \u6B21\u81EA\u6709\u6587\u6863\u514D\u8D39\u5B8C\u6574\u4F53\u9A8C\u5DF2\u7528\u5B8C\u3002\u83B7\u53D6\u9A8C\u8BC1\u7801\u540E\u4F1A\u6536\u5230\u5F00\u901A\u90AE\u4EF6\uFF1A\u5728\u90AE\u4EF6\u91CC\u5B8C\u6210\u5F00\u901A\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u89E3\u9501 Pro\uFF1B\u5DF2\u5F00\u901A Pro \u7684\u90AE\u7BB1\u8F93\u5165\u9A8C\u8BC1\u7801\u5373\u53EF\u767B\u5F55\u3002",
@@ -2834,7 +3460,10 @@ var TEMPLATES = {
     "accountSync": "Sign in with email to sync Pro access (verification email includes a one-click upgrade link).",
     "accountTitle": "%APP% account",
     "accountUnavailable": "Account connection is not available in this panel.",
-    "buyBundle": "Ask once to recall anything you noted \xB7 Try NoteHandoff AI Notes \u2192",
+    "buyBundle": "40+ Local AI Tools \xB7 Browse ZhiyuanV Catalog \u2192",
+    "bundleTitle": "40+ Local AI Tools \xB7 ZhiyuanV",
+    "bundleBody": "Turn tedious checks, formatting & cleanup into seconds. Files never leave your machine\u2014try free, no sign-in.",
+    "bundleTag": "Promoted",
     "productPageLink": "\u{1F310} Explore %APP% official showcase, docs & downloads\xA0\u2192",
     "buyPro": "Subscribe (%PRICE%%PER%%TRIAL_OFFER%)",
     "cardComingSoon": "International card checkout (%PRICE%) is coming soon.",
@@ -2864,7 +3493,13 @@ var TEMPLATES = {
     "locked": "\u201C{feature}\u201D is a Pro feature",
     "magicSignedIn": "\u2713 Email verified & signed in automatically",
     "noProOnAccount": "Pro is inactive",
-    "openLoginLink": "Continue to checkout",
+    "proExpiredBadge": "Pro expired",
+    "proExpiredTitle": "Pro expired",
+    "proExpiredDetail": "Your previous Pro access has ended (no auto-renewal). Renew to continue",
+    "proExpiredBuy": "Renew Pro (%PRICE%%PER%)",
+    "trialExpiredWasPro": "Pro on this account has ended (it did not auto-renew). Renew (%PRICE%%PER%) to continue, or switch accounts.",
+    "openLoginLink": "Continue in browser",
+    "openPageYourself": "The browser did not open by itself. Click \u201CContinue in browser\u201D to finish there.",
     "phoneCode": "Verification code (auto-verifies at 6 digits)",
     "phoneCodeInvalid": "The code is incorrect or expired. Check it and try again.",
     "phoneCodePlaceholder": "Enter 6-digit code",
@@ -2882,6 +3517,7 @@ var TEMPLATES = {
     "phoneSignInSub": "New emails register automatically \u2014 no password needed",
     "phoneSignInSubMagic": "Click the link in the email to activate or sync Pro \u2014 no password needed",
     "phoneSignInUnavailable": "Email verification is temporarily unavailable. Try again shortly.",
+    "phoneSignInUnfinished": "Sign-in didn't finish. Get a new code and try again.",
     "phoneVerifyAndPay": "Verify & Continue (%PRICE%%PER%)",
     "phoneVerifySubmit": "Verify & Sign in",
     "proActive": "Pro member",
@@ -2898,6 +3534,7 @@ var TEMPLATES = {
     "sendPhoneCode": "Send code",
     "signIn": "Sign in",
     "signInAgainDetail": "Your sign-in expired. Sign in again to keep Pro in sync.",
+    "signInNotKept": "Your sign-in could not be saved here, so you may have to sign in again next time. Open it from your system terminal and sign in once to keep it.",
     "signInFailed": "Could not sign in: {error}",
     "signInOpened": "Finish signing in \u2014 any existing Pro access will sync automatically.",
     "signInPageUnavailable": "The service can't be reached right now. Check your connection and try again.",
@@ -2908,16 +3545,16 @@ var TEMPLATES = {
     "cancelRenewalNone": "This account has no subscription that is still renewing.",
     "cancelRenewalSignedOut": "Your sign-in has expired. Sign in again, then cancel.",
     "renewalCancelled": "Renewal cancelled: you will not be charged again",
-    "proRefundWindow": "Lifetime access \xB7 Refundable until {date}",
-    "refundOrder": "Request %REFUND_DAYS%-day refund",
-    "refundOrderConfirm": "Click again to confirm full refund",
-    "refundOrderDone": "Full refund issued to your original payment method",
-    "refundOrderProcessing": "Refund is processing to your original payment method",
-    "refundOrderExpired": "The %REFUND_DAYS%-day refund window has expired.",
-    "refundOrderAlreadyUsed": "This account has already used its one-time self-service refund for this product.",
-    "refundOrderNone": "No refundable one-time purchase was found on this account.",
-    "refundOrderSignedOut": "Your sign-in has expired. Sign in again, then request a refund.",
-    "refundOrderFailed": "Could not issue a refund right now, and nothing was changed. Please try again later.",
+    "proRefundWindow": "Lifetime access",
+    "refundOrder": "Get help with this order",
+    "refundOrderConfirm": "Confirm",
+    "refundOrderDone": "Order updated",
+    "refundOrderProcessing": "Order is being processed",
+    "refundOrderExpired": "This order cannot be handled here. Please contact us with the feedback form.",
+    "refundOrderAlreadyUsed": "This order cannot be handled here. Please contact us with the feedback form.",
+    "refundOrderNone": "No self-service order was found on this account.",
+    "refundOrderSignedOut": "Your sign-in has expired. Sign in again.",
+    "refundOrderFailed": "Could not update this order right now. Please try again later.",
     "signOut": "Sign out",
     "signOutFailed": "Could not sign out: {error}",
     "signedOut": "Signed out",
@@ -2943,6 +3580,10 @@ var TEMPLATES = {
     "wechatPayTitle": "WeChat Pay",
     "wechatPayWaiting": "Waiting for confirmation \xB7 Valid until {time}",
     "wechatPayWaitingSimple": "Waiting for confirmation\u2026",
+    "wechatPaySwitchToQr": "\u5FAE\u4FE1\u626B\u7801\u652F\u4ED8\uFF08{price}\uFF09 \xB7 WeChat Pay \u2192",
+    "wechatPaySwitchToCard": "Pay by card ({price}) \u2192",
+    "ahaNudgeText": "First run complete ({remaining}/{total} free left) \xB7 Subscribe to Pro (%PRICE%%PER%) for unlimited access",
+    "ahaNudgeAction": "Get Pro",
     "restoreApple": "Restore Purchases",
     "appleFreeBadge": "Unlock Pro",
     "appleFreePlan": "Free Download Preview",
@@ -3003,10 +3644,11 @@ var TEMPLATES = {
     "bindEmailPlanNote": " \xB7 Link an email for multi-device sync",
     "signOutUnboundConfirm": "Unlinked \xB7 Click again to sign out",
     "signOutUnboundWarn": "Link an email first, then sign out. You\u2019ll sign in with that email from now on.",
+    "webPaymentSync": "Just paid on our website? Sync in one click, no code \u203A",
     "wechatTxToggle": "Paid via WeChat without email? Recover by transaction ID \u203A",
     "wechatTxToggleHide": "Hide WeChat transaction ID recovery",
-    "wechatTxLabel": "WeChat Pay transaction ID (28-digit 42000... ID in your WeChat receipt)",
-    "wechatTxPlaceholder": "Paste your WeChat Pay transaction ID (42000...)",
+    "wechatTxLabel": "WeChat Pay transaction ID (28-digit ID in your WeChat receipt)",
+    "wechatTxPlaceholder": "Paste your WeChat Pay transaction ID",
     "wechatTxInvalid": "Enter a valid WeChat Pay transaction ID from your WeChat receipt.",
     "wechatTxNotFound": "No paid order matched that WeChat transaction ID. Check the ID in your WeChat receipt.",
     "wechatTxAlreadyLinked": "That WeChat purchase is already linked to another email. Sign in with that email directly.",
@@ -3020,6 +3662,7 @@ var TEMPLATES = {
     "freeQuotaReadyDetail": "The starter demo is always free, plus {total} full-featured sessions on your own files.",
     "freeQuotaDetail": "Enjoy {total} full-featured sessions on your own files without sign-in (session {used}/{total}, {remaining} left).",
     "freeQuotaLastDetail": "Full features remain active for this session; opening your next file requires Pro.",
+    "freeQuotaRule": "The built-in demo is always free. Your own files open {total} times for free with every feature; each opening counts, the same file included.",
     "freeQuotaExpired": "You've used all {total} free full-featured sessions on your own files. Subscribe to Pro (%PRICE%%PER%%TRIAL_OFFER%) for unlimited access, or sign in if you already have Pro.",
     "freeQuotaExpiredSignedIn": "You've used all {total} free sessions on your own files. Subscribe to Pro (%PRICE%%PER%%TRIAL_OFFER%) or switch to an account that has it.",
     "freeQuotaExpiredSignIn": "You've used all {total} free sessions on your own files. Get a code to receive the upgrade email \u2014 Pro unlocks here automatically once completed, or enter the code if you already own Pro.",
@@ -3094,7 +3737,8 @@ var LIFETIME_TEMPLATES = {
     bindEmailUnlockedToast: "\u2713 %APP% Pro \u5DF2\u6C38\u4E45\u89E3\u9501\uFF01\u5EFA\u8BAE\u987A\u624B\u7ED1\u5B9A\u90AE\u7BB1\u4EE5\u4FBF\u591A\u53F0\u7535\u8111\u540C\u6B65",
     wechatPayNote: "%PRICE% \u7EC8\u8EAB\u4E70\u65AD \xB7 %REFUND_NOTE%",
     wechatPayProduct: "%APP% Pro \u7EC8\u8EAB\u4F1A\u5458",
-    wechatPaySub: "\u5FAE\u4FE1\u626B\u4E00\u626B\u652F\u4ED8 \xB7 \u4ED8\u6B3E\u540E\u5373\u523B\u6C38\u4E45\u89E3\u9501"
+    wechatPaySub: "\u5FAE\u4FE1\u626B\u4E00\u626B\u652F\u4ED8 \xB7 \u4ED8\u6B3E\u540E\u5373\u523B\u6C38\u4E45\u89E3\u9501",
+    ahaNudgeText: "\u5DF2\u5B8C\u6210\u9996\u6B21\u4F53\u9A8C\uFF08\u5269\u4F59 {remaining}/{total} \u6B21\u514D\u8D39\u989D\u5EA6\uFF09\xB7 %PRICE% \u7EC8\u8EAB\u4E70\u65AD%REFUND_TAG%\uFF0C\u65E0\u9650\u5904\u7406\u81EA\u6709\u5185\u5BB9"
   },
   en: {
     paywallAssure: "Pay by card, no sign-up needed%REFUND_SUB%",
@@ -3111,7 +3755,8 @@ var LIFETIME_TEMPLATES = {
     freeQuotaExpired: "You've used all {total} free full-featured sessions on your own files. Unlock Pro (%PRICE% one-time%REFUND_TAG%) for unlimited lifetime access, or sign in if you already purchased.",
     freeQuotaExpiredSignedIn: "You've used all {total} free sessions on your own files. Unlock Pro (%PRICE% one-time%REFUND_TAG%) or switch to an account that has it.",
     wechatPayNote: "%PRICE% one-time \xB7 %REFUND_NOTE%",
-    wechatPayProduct: "%APP% Pro \xB7 Lifetime"
+    wechatPayProduct: "%APP% Pro \xB7 Lifetime",
+    ahaNudgeText: "First run complete ({remaining}/{total} free left) \xB7 %PRICE% one-time%REFUND_TAG% for unlimited lifetime access"
   }
 };
 var LIFETIME_NO_LOCAL_TRIAL_TEMPLATES = {
@@ -3138,6 +3783,20 @@ var PASS_WORDING_ZH = [
   ["\u5373\u523B\u6C38\u4E45\u89E3\u9501\u65E0\u9650\u4F7F\u7528", "\u5373\u523B\u89E3\u9501\u4E00\u5E74"],
   ["\u5373\u523B\u6C38\u4E45\u89E3\u9501", "\u5373\u523B\u89E3\u9501\u4E00\u5E74"]
 ];
+var PASS_WORDING_EN = [
+  ["%PRICE% \xB7 Lifetime", "%PRICE% \xB7 One year"],
+  ["%PRICE% one-time", "%PRICE% for one year"],
+  [" for unlimited lifetime access", " and use it without limits"]
+];
+var PASS_ONCE_EN = {
+  paywallAssure: "Pay by card, no sign-up needed \xB7 Does not renew%REFUND_SUB%",
+  accountSignedOutSub: "One payment for one year \xB7 Synced across all platforms",
+  proSubtitle: "One payment for one year \xB7 Does not renew%REFUND_SUB%",
+  wechatPayNote: "%PRICE% for one year \xB7 Does not renew%REFUND_SUB%",
+  wechatPayProduct: "%APP% Pro \xB7 One year",
+  proExpiredBuy: "Renew for 1 year (%PRICE%)",
+  trialExpiredWasPro: "Your 1-year Pro pass on this account has ended (no auto-renewal). Renew for 1 year (%PRICE%) or switch accounts."
+};
 var PASS_TEMPLATES = {
   zh: {
     paywallAssure: "\u5FAE\u4FE1\u626B\u7801\u4ED8\u6B3E\uFF0C\u65E0\u9700\u6CE8\u518C \xB7 \u5230\u671F\u4E0D\u81EA\u52A8\u7EED\u8D39%REFUND_SUB%",
@@ -3146,14 +3805,116 @@ var PASS_TEMPLATES = {
     proPriceTag: "%PRICE% / \u5E74",
     proSubtitle: "\u4E00\u6B21\u4ED8\u6B3E\u7528\u4E00\u5E74\uFF0C\u5230\u671F\u4E0D\u81EA\u52A8\u7EED\u8D39%REFUND_SUB%",
     proEndsOn: "\u6709\u6548\u671F\u81F3 {date} \xB7 \u5230\u671F\u4E0D\u81EA\u52A8\u7EED\u8D39",
+    proExpiredBuy: "\u7EED\u671F\u4E00\u5E74\uFF08%PRICE% / \u5E74\uFF09",
+    trialExpiredWasPro: "\u5F53\u524D\u8D26\u53F7\u7684 Pro \u4E00\u5E74\u6709\u6548\u671F\u5DF2\u7ED3\u675F\uFF08\u5230\u671F\u672A\u81EA\u52A8\u6263\u8D39\uFF09\u3002\u7EED\u671F\u4E00\u5E74\uFF08%PRICE% / \u5E74\uFF09\u5373\u53EF\u7EE7\u7EED\u4F7F\u7528\uFF0C\u6216\u5207\u6362\u5230\u5176\u4ED6\u5DF2\u5F00\u901A\u8D26\u53F7\u3002",
     bindEmailSub: "\u9A8C\u8BC1\u540E\uFF0C\u5F53\u524D\u5DF2\u5F00\u901A\u7684 Pro \u5C06\u5173\u8054\u81F3\u8BE5\u90AE\u7BB1\uFF0C\u6362\u7535\u8111\u6216\u591A\u7AEF\u53EF\u4E00\u952E\u6062\u590D",
     bindEmailUnlockedToast: "\u2713 %APP% Pro \u5DF2\u89E3\u9501\uFF01\u5EFA\u8BAE\u987A\u624B\u7ED1\u5B9A\u90AE\u7BB1\u4EE5\u4FBF\u591A\u53F0\u7535\u8111\u540C\u6B65",
     wechatPayNote: "%PRICE% \u4E00\u5E74 \xB7 \u5230\u671F\u4E0D\u81EA\u52A8\u7EED\u8D39%REFUND_SUB%",
     wechatPayProduct: "%APP% Pro \u4E00\u5E74",
-    refundOrderNone: "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u53EF\u81EA\u52A9\u9000\u6B3E\u7684\u5FAE\u4FE1\u8BA2\u5355\u3002"
+    refundOrderNone: "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u53EF\u81EA\u52A9\u5904\u7406\u7684\u8BA2\u5355\u3002"
   },
   en: {
     proEndsOn: "Access until {date} \xB7 does not renew"
+  }
+};
+var PIECE_TEMPLATES = {
+  zh: {
+    accountSignedOutSub: "\u6309\u7BC7\u4ED8\u8D39 \xB7 \u6362\u7535\u8111\u767B\u5F55\u540C\u4E00\u90AE\u7BB1\u5373\u53EF\u7EE7\u7EED\u7528",
+    accountSignedOutRestoreSub: "\u9A8C\u8BC1\u90AE\u7BB1\u4EE5\u540C\u6B65\u5DF2\u4ED8\u8D39\u7684\u5185\u5BB9",
+    accountSync: "\u9A8C\u8BC1\u90AE\u7BB1\u540E\u81EA\u52A8\u540C\u6B65\u5DF2\u4ED8\u8D39\u7684\u5185\u5BB9",
+    buyPro: "\u4ED8\u6B3E\u89E3\u9501\uFF08%PRICE%\uFF09",
+    cardPayConfirming: "\u5DF2\u4ED8\u6B3E\uFF0C\u6B63\u5728\u89E3\u9501\u2026",
+    cardPaySub: "\u652F\u4ED8\u5B8C\u6210\u540E\u8FD9\u91CC\u81EA\u52A8\u89E3\u9501",
+    checkoutOpened: "\u8BF7\u5728\u5F39\u51FA\u7684\u7ED3\u8D26\u7A97\u53E3\u5B8C\u6210\u652F\u4ED8\uFF0C\u5B8C\u6210\u540E\u8FD9\u91CC\u81EA\u52A8\u89E3\u9501\u3002",
+    locked: "\u300C{feature}\u300D\u9700\u8981\u4ED8\u6B3E\u89E3\u9501",
+    phoneCodeSentMagic: "\u9A8C\u8BC1\u90AE\u4EF6\u5DF2\u53D1\u51FA\uFF01\u8FD8\u6CA1\u4ED8\u6B3E\u8BF7\u70B9\u90AE\u4EF6\u5185\u6309\u94AE\u4ED8\u6B3E\uFF0C\u4ED8\u6B3E\u540E\u672C\u7A97\u53E3\u81EA\u52A8\u89E3\u9501\uFF08\u65E0\u9700\u8F93\u9A8C\u8BC1\u7801\uFF09\uFF1B\u4ED8\u8FC7\u6B3E\u8BF7\u76F4\u63A5\u8F93\u5165 6 \u4F4D\u9A8C\u8BC1\u7801\u3002",
+    phoneNotPro: "\u5DF2\u786E\u8BA4\u8BE5\u90AE\u7BB1\uFF0C\u5B83\u8FD8\u6CA1\u6709\u4ED8\u8FC7\u6B3E\u3002\u8BF7\u70B9\u521A\u624D\u6536\u5230\u7684\u90AE\u4EF6\u5185\u6309\u94AE\u4ED8\u6B3E\uFF0C\u4ED8\u6B3E\u540E\u672C\u7A97\u53E3\u4F1A\u81EA\u52A8\u89E3\u9501\uFF0C\u65E0\u9700\u91CD\u8F93\u9A8C\u8BC1\u7801\u3002",
+    phoneSignInForPay: "\u7B2C 1 \u6B65\uFF1A\u9A8C\u8BC1\u90AE\u7BB1\u4EE5\u7ED1\u5B9A\u4ED8\u6B3E",
+    phoneSignInForPaySub: "\u9A8C\u8BC1\u901A\u8FC7\u540E\u7ACB\u5373\u663E\u793A\u5FAE\u4FE1\u652F\u4ED8\u4E8C\u7EF4\u7801",
+    phoneSignInSubMagic: "\u53D1\u9001\u90AE\u4EF6\u540E\u70B9\u51FB\u90AE\u4EF6\u5185\u6309\u94AE\u5373\u53EF\u4ED8\u6B3E\u6216\u540C\u6B65\uFF0C\u65E0\u9700\u5BC6\u7801",
+    phoneVerifyAndPay: "\u9A8C\u8BC1\u5E76\u7EE7\u7EED\uFF08%PRICE%\uFF09",
+    noProOnAccount: "\u6BCF\u7BC7 %PRICE%\uFF0C\u4ED8\u4E00\u6B21\u7528\u4E00\u5E74\uFF0C\u4E0D\u81EA\u52A8\u7EED\u8D39",
+    pieceActive: "\u8FD9\u4E00\u7BC7\u5DF2\u89E3\u9501",
+    pieceBadge: "\u5DF2\u89E3\u9501",
+    pieceBadgeCount: "\u5DF2\u4ED8\u8D39 {count} \u7BC7",
+    pieceBadgeNone: "\u8D26\u53F7",
+    pieceLocked: "\u8FD9\u4E00\u7BC7\u8FD8\u6CA1\u6709\u89E3\u9501",
+    pieceCount: "\u5DF2\u4ED8\u8D39 {count} \u7BC7",
+    pieceNone: "\u8FD8\u6CA1\u6709\u4ED8\u8D39\u7684\u5185\u5BB9",
+    proPerksTitle: "\u4ED8\u6B3E\u540E\u53EF\u4EE5",
+    proPriceTag: "%PRICE% / \u7BC7",
+    proSubtitle: "\u4ED8\u4E00\u6B21\uFF0C\u8FD9\u4E00\u7BC7\u4E00\u5E74\u5185\u4E0D\u9650\u6B21\u6570\uFF0C\u4E0D\u81EA\u52A8\u7EED\u8D39%REFUND_SUB%",
+    proTitle: "\u89E3\u9501\u8FD9\u4E00\u7BC7",
+    proUnlocked: "\u2713 \u5DF2\u4ED8\u6B3E\uFF0C\u8FD9\u4E00\u7BC7\u5DF2\u89E3\u9501",
+    proEndsOn: "\u53EF\u7528\u5230 {date} \xB7 \u5230\u671F\u4E0D\u81EA\u52A8\u7EED\u8D39",
+    paywallMore: "\u67E5\u770B\u5168\u90E8 {count} \u9879",
+    refundOrder: "\u8054\u7CFB\u6211\u4EEC\u5904\u7406\u8BA2\u5355",
+    refundOrderNone: "\u5F53\u524D\u8D26\u53F7\u6CA1\u6709\u53EF\u81EA\u52A9\u5904\u7406\u7684\u8BA2\u5355\u3002",
+    signInAgainDetail: "\u767B\u5F55\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55\u4EE5\u7EE7\u7EED\u4F7F\u7528\u5DF2\u4ED8\u8D39\u7684\u5185\u5BB9",
+    signInOpened: "\u8BF7\u5728\u9A8C\u8BC1\u7A97\u53E3\u5B8C\u6210\u767B\u5F55\uFF0C\u5DF2\u4ED8\u8D39\u7684\u5185\u5BB9\u5C06\u81EA\u52A8\u540C\u6B65\u3002",
+    signInSecondary: "\u4ED8\u8FC7\u6B3E\uFF1F\u767B\u5F55\u540C\u6B65",
+    trialEnded: "\u672A\u4ED8\u6B3E",
+    trialExpired: "",
+    trialExpiredSignedIn: "",
+    trialExpiredNoAccount: "\u8BF7\u5728\u652F\u6301\u8D26\u53F7\u767B\u5F55\u7684\u5BA2\u6237\u7AEF\u4E2D\u540C\u6B65\u5DF2\u4ED8\u8D39\u7684\u5185\u5BB9\u3002",
+    trialExpiredNoPro: "\u8FD9\u4E2A\u90AE\u7BB1\u8FD8\u6CA1\u6709\u4E3A\u8FD9\u4E00\u7BC7\u4ED8\u8FC7\u6B3E\u3002\u8BF7\u70B9\u9A8C\u8BC1\u90AE\u4EF6\u91CC\u7684\u4ED8\u6B3E\u94FE\u63A5\uFF0C\u6216\u5207\u6362\u5230\u4ED8\u8FC7\u6B3E\u7684\u90AE\u7BB1\u3002",
+    trialExpiredSignIn: "\u83B7\u53D6\u9A8C\u8BC1\u7801\u540E\u4F1A\u6536\u5230\u4E00\u5C01\u90AE\u4EF6\uFF1A\u5728\u90AE\u4EF6\u91CC\u4ED8\u6B3E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u89E3\u9501\uFF0C\u65E0\u9700\u8F93\u5165\u9A8C\u8BC1\u7801\uFF1B\u4ED8\u8FC7\u6B3E\u7684\u90AE\u7BB1\u8F93\u5165\u9A8C\u8BC1\u7801\u5373\u53EF\u767B\u5F55\u3002",
+    bindEmailBadge: "\u5DF2\u89E3\u9501 \xB7 \u7A7A\u95F2\u65F6\u8BF7\u7ED1\u5B9A\u90AE\u7BB1",
+    bindEmailPlanNote: " \xB7 \u5EFA\u8BAE\u7ED1\u5B9A\u90AE\u7BB1\u4EE5\u4FBF\u6362\u7535\u8111\u540C\u6B65",
+    bindEmailSub: "\u9A8C\u8BC1\u540E\uFF0C\u4ED8\u8FC7\u7684\u6B3E\u4F1A\u5173\u8054\u5230\u8BE5\u90AE\u7BB1\uFF0C\u6362\u7535\u8111\u4E5F\u80FD\u6062\u590D",
+    bindEmailUnlockedToast: "\u2713 \u5DF2\u4ED8\u6B3E\uFF0C\u8FD9\u4E00\u7BC7\u5DF2\u89E3\u9501\uFF01\u5EFA\u8BAE\u987A\u624B\u7ED1\u5B9A\u90AE\u7BB1\uFF0C\u6362\u7535\u8111\u4E5F\u80FD\u7528",
+    wechatPayNote: "%PRICE% / \u7BC7 \xB7 \u4E00\u5E74\u6709\u6548 \xB7 \u4E0D\u81EA\u52A8\u7EED\u8D39%REFUND_SUB%",
+    wechatPayProduct: "%APP%\uFF081 \u7BC7\uFF09",
+    wechatPaySub: "\u5FAE\u4FE1\u626B\u4E00\u626B\u652F\u4ED8 \xB7 \u4ED8\u6B3E\u540E\u81EA\u52A8\u89E3\u9501",
+    wechatPayTitle: "\u5FAE\u4FE1\u626B\u7801\u4ED8\u6B3E"
+  },
+  en: {
+    accountSignedOutSub: "Pay per piece \xB7 Sign in with the same email on another computer",
+    accountSignedOutRestoreSub: "Verify your email to sync what you paid for",
+    accountSync: "Verify your email to sync what you paid for",
+    buyPro: "Unlock (%PRICE%)",
+    cardPayConfirming: "Paid. Unlocking\u2026",
+    cardPaySub: "%PRICE% \xB7 Unlocks here automatically once paid",
+    checkoutOpened: "Finish paying in the checkout window. This unlocks by itself afterwards.",
+    locked: "\u201C{feature}\u201D is unlocked by paying",
+    phoneCodeSentMagic: "Email sent. Not paid yet? Use the button in the email; this window unlocks by itself once paid. Already paid? Enter the 6-digit code.",
+    phoneNotPro: "Email verified, but nothing has been paid for with it yet. Use the button in the email we sent; this window unlocks by itself once paid.",
+    phoneSignInForPay: "Step 1: verify your email for the receipt",
+    phoneSignInForPaySub: "Goes on to checkout (%PRICE%) once verified",
+    phoneSignInSubMagic: "Use the button in the email to pay or sync, no password needed",
+    phoneVerifyAndPay: "Verify & Continue (%PRICE%)",
+    noProOnAccount: "%PRICE% each, paid once for a year, does not renew",
+    pieceActive: "This one is unlocked",
+    pieceBadge: "Unlocked",
+    pieceBadgeCount: "{count} paid",
+    pieceBadgeNone: "Account",
+    pieceLocked: "This one is not unlocked yet",
+    pieceCount: "{count} paid for",
+    pieceNone: "Nothing paid for yet",
+    proPerksTitle: "What you get",
+    proPriceTag: "%PRICE%",
+    proSubtitle: "One payment, unlimited use of this one for a year, does not renew%REFUND_SUB%",
+    proTitle: "Unlock this one",
+    proUnlocked: "\u2713 Paid and unlocked",
+    proEndsOn: "Yours until {date} \xB7 does not renew",
+    paywallMore: "See all {count}",
+    refundOrder: "Get help with this order",
+    refundOrderNone: "No self-service order was found on this account.",
+    signInAgainDetail: "Your sign-in expired. Sign in again to keep using what you paid for",
+    signInOpened: "Finish signing in; what you paid for syncs automatically.",
+    signInSecondary: "Already paid? Sign in",
+    trialEnded: "Not paid",
+    trialExpired: "",
+    trialExpiredSignedIn: "",
+    trialExpiredNoAccount: "Open %APP% in a client that supports account sign-in to sync what you paid for.",
+    trialExpiredNoPro: "This one has not been paid for with this email. Use the payment link in the verification email, or switch accounts.",
+    trialExpiredSignIn: "Get a code to receive an email: pay from it and this unlocks by itself, no code needed. If you already paid with this email, enter the code to sign in.",
+    bindEmailBadge: "Unlocked \xB7 link email later",
+    bindEmailPlanNote: " \xB7 Link an email to use it on other computers",
+    bindEmailSub: "Link your email so you can restore what you paid for on other computers",
+    bindEmailUnlockedToast: "\u2713 Paid and unlocked! Link an email anytime to use it on other computers",
+    wechatPayNote: "%PRICE% each \xB7 valid for a year \xB7 does not renew%REFUND_SUB%",
+    wechatPayProduct: "%APP% (one)"
   }
 };
 var FREE_USES_TEMPLATES = {
@@ -3201,10 +3962,10 @@ var stringMeta = /* @__PURE__ */ new WeakMap();
 function accountStrings(facts, overrides = {}) {
   const cardPeriod = facts.cardBillingPeriod ?? (facts.billingPeriod ? "year" : "once");
   const subTrial = facts.subscriptionTrialDays ?? 7;
-  const refundDays = facts.refundDays ?? 0;
+  const refundDays = 0;
   const table = (locale, price) => {
     const zh = locale === "zh";
-    const isSub = zh ? facts.billingPeriod === "month" : cardPeriod !== "once";
+    const isSub = zh ? Boolean(facts.billingPeriod) : cardPeriod !== "once";
     const texts = { ...TEMPLATES[locale], ...SUBSCRIPTION_TEMPLATES[locale] };
     if (!isSub)
       Object.assign(texts, LIFETIME_TEMPLATES[locale]);
@@ -3216,7 +3977,7 @@ function accountStrings(facts, overrides = {}) {
       }
       Object.assign(texts, USAGE_TEMPLATES[locale]);
     }
-    if (facts.trialDays === 0) {
+    if (!facts.trialPeriod && facts.trialDays === 0) {
       Object.assign(texts, isSub ? NO_LOCAL_TRIAL_TEMPLATES[locale] : LIFETIME_NO_LOCAL_TRIAL_TEMPLATES[locale]);
     }
     if (facts.freeUses)
@@ -3227,19 +3988,39 @@ function accountStrings(facts, overrides = {}) {
           for (const [lifetime, year] of PASS_WORDING_ZH)
             texts[key] = texts[key].replaceAll(lifetime, year);
       }
+      if (!zh && !isSub) {
+        for (const key of Object.keys(texts))
+          for (const [lifetime, year] of PASS_WORDING_EN)
+            texts[key] = texts[key].replaceAll(lifetime, year);
+        Object.assign(texts, PASS_ONCE_EN);
+      }
       Object.assign(texts, PASS_TEMPLATES[locale]);
     }
-    if (/^notehandoff$/i.test(facts.appName.trim()))
-      texts.buyBundle = "";
+    if (facts.pieces)
+      Object.assign(texts, PIECE_TEMPLATES[locale]);
     Object.assign(texts, overrides[locale]);
-    const per = zh ? isSub ? " / \u6708" : "" : !isSub ? "" : cardPeriod === "year" ? " / year" : " / month";
+    if (facts.trialPeriod === "month") {
+      const restore = zh ? "\u8BF7\u767B\u5F55\u5DF2\u5F00\u901A Pro \u7684\u8D26\u53F7\u3002" : "Sign in with an account that has Pro.";
+      for (const key of Object.keys(texts)) {
+        if (key.startsWith("trialExpired"))
+          texts[key] = restore;
+      }
+      if (zh && facts.passPeriod === "year")
+        texts.paywallAssure = "\u5FAE\u4FE1\u626B\u7801\u652F\u4ED8\uFF0C\u4E00\u6B21\u4ED8\u6B3E\u4F7F\u7528\u4E00\u5E74\uFF0C\u4E0D\u81EA\u52A8\u7EED\u8D39";
+    }
+    if (zh && facts.billingPeriod === "year") {
+      texts.paywallAssure = "\u9A8C\u8BC1\u90AE\u7BB1\u540E\u4F7F\u7528\u5FAE\u4FE1\u7B7E\u7EA6\uFF0C\u6BCF\u5E74\u81EA\u52A8\u7EED\u8D39\uFF0C\u53EF\u968F\u65F6\u53D6\u6D88";
+      for (const key of Object.keys(texts))
+        texts[key] = texts[key].replaceAll("\u8FDE\u7EED\u5305\u6708", "\u8FDE\u7EED\u5305\u5E74").replaceAll("\u6BCF\u6708\u81EA\u52A8\u7EED\u8D39", "\u6BCF\u5E74\u81EA\u52A8\u7EED\u8D39");
+    }
+    const per = zh ? facts.billingPeriod === "year" ? " / \u5E74" : isSub ? " / \u6708" : "" : !isSub ? "" : cardPeriod === "year" ? " / year" : " / month";
     const offer = isSub && subTrial > 0 ? zh ? `\uFF0C\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 ${subTrial} \u5929` : `, ${subTrial}-day free trial for new subscribers` : "";
     const lead = isSub && subTrial > 0 ? zh ? `\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 ${subTrial} \u5929\uFF1B\u4E4B\u540E` : `${subTrial}-day free trial for new subscribers. ` : "";
     const note = isSub && subTrial > 0 ? zh ? `\u65B0\u7528\u6237\u514D\u8D39\u8BD5\u7528 ${subTrial} \u5929 \xB7 ` : `${subTrial}-day free trial \xB7 ` : "";
-    const refundTag = refundDays > 0 ? zh ? ` \xB7 ${refundDays} \u5929\u65E0\u7406\u7531\u9000\u6B3E` : ` \xB7 ${refundDays}-day refund` : "";
-    const refundSub = refundDays > 0 ? zh ? ` \xB7 \u8D2D\u540E ${refundDays} \u5929\u5185\u65E0\u7406\u7531\u5168\u989D\u9000\u6B3E` : ` \xB7 ${refundDays}-day money-back guarantee` : "";
-    const refundNote = refundDays > 0 ? zh ? `\u8D2D\u540E ${refundDays} \u5929\u5185\u53EF\u4E00\u952E\u5168\u989D\u9000\u6B3E` : `${refundDays}-day money-back guarantee` : zh ? "\u6C38\u4E45\u6709\u6548 \xB7 \u65E0\u81EA\u52A8\u7EED\u8D39" : "Lifetime access \xB7 No renewal";
-    const effectiveRefundDays = String(refundDays > 0 ? refundDays : 7);
+    const refundTag = "";
+    const refundSub = "";
+    const refundNote = zh ? "\u6C38\u4E45\u6709\u6548 \xB7 \u65E0\u81EA\u52A8\u7EED\u8D39" : "Lifetime access \xB7 No renewal";
+    const effectiveRefundDays = String(refundDays);
     return Object.fromEntries(Object.entries(texts).map(([key, text2]) => [
       key,
       text2.replaceAll("%APP%", facts.appName).replaceAll("%PRICE%", price).replaceAll("%TRIAL_DAYS%", String(facts.trialDays)).replaceAll("%PER%", per).replaceAll("%TRIAL_OFFER%", offer).replaceAll("%TRIAL_LEAD%", lead).replaceAll("%TRIAL_NOTE%", note).replaceAll("%REFUND_DAYS%", effectiveRefundDays).replaceAll("%REFUND_TAG%", refundTag).replaceAll("%REFUND_SUB%", refundSub).replaceAll("%REFUND_NOTE%", refundNote)
@@ -3272,8 +4053,14 @@ function applyLivePricingToStrings(target, pricing, fallbackFacts, fallbackOverr
   const rebuilt = accountStrings(nextFacts, nextOverrides);
   Object.assign(target.zh, rebuilt.zh);
   Object.assign(target.en, rebuilt.en);
-  stringMeta.set(target, { facts: baseFacts, overrides: baseOverrides });
+  stringMeta.set(target, { facts: nextFacts, overrides: baseOverrides });
   return true;
+}
+function hasDomesticPrice(source) {
+  const facts = stringMeta.get(source)?.facts;
+  if (facts)
+    return Boolean(facts.priceZh.trim());
+  return Boolean(source.zh?.proPriceTag && /\d/.test(source.zh.proPriceTag));
 }
 function defaultProductUrl(source) {
   const appName = typeof source === "string" ? source : stringMeta.get(source)?.facts.appName;
@@ -3289,37 +4076,14 @@ function defaultProductUrl(source) {
   };
 }
 
-// ../../packages/kit-web/dist/editor-frame.js
-var EDITOR_OPEN_MESSAGE = "yunfan-open";
-function editorOpener() {
-  if (typeof window === "undefined" || window.parent === window)
-    return void 0;
-  const outer = window.location?.ancestorOrigins?.[0];
-  if (!outer?.startsWith("vscode-webview://"))
-    return void 0;
-  return (url) => window.parent.postMessage({ type: EDITOR_OPEN_MESSAGE, url }, outer);
-}
-function followColorScheme(signal) {
-  const scheme = typeof window === "undefined" ? void 0 : window.matchMedia?.("(prefers-color-scheme: dark)");
-  if (!scheme)
-    return;
-  const apply = () => {
-    document.documentElement.classList.toggle("dark", scheme.matches);
-    document.documentElement.classList.toggle("light", !scheme.matches);
-  };
-  apply();
-  scheme.addEventListener?.("change", apply);
-  signal?.addEventListener("abort", () => scheme.removeEventListener?.("change", apply), { once: true });
-}
-
 // ../../packages/kit-web/dist/promo.js
-var LABELS = {
-  zh: { sponsored: "\u63A8\u5E7F", cta: "\u4E86\u89E3\u4E00\u4E0B", close: "\u5173\u95ED", more: "\u66F4\u591A", dismissApp: "\u4E0D\u518D\u63A8\u8350\u8FD9\u4E2A\u4EA7\u54C1" },
-  en: { sponsored: "Promoted", cta: "Take a look", close: "Close", more: "More", dismissApp: "Don't recommend this product" }
+var LABELS2 = {
+  zh: { sponsored: "\u63A8\u5E7F", close: "\u5173\u95ED", more: "\u66F4\u591A", dismissApp: "\u4E0D\u518D\u63A8\u8350\u8FD9\u4E2A\u4EA7\u54C1" },
+  en: { sponsored: "Promoted", close: "Close", more: "More", dismissApp: "Don't recommend this product" }
 };
 var pageLocale = () => /^zh/i.test(document.documentElement.lang || navigator.language || "") ? "zh" : "en";
 function promoLabels(locale = pageLocale()) {
-  return { ...LABELS[locale] };
+  return { ...LABELS2[locale] };
 }
 function promoAnswer(raw) {
   if (!raw || typeof raw !== "object")
@@ -3328,7 +4092,7 @@ function promoAnswer(raw) {
   const wait = typeof retryInMs === "number" && Number.isFinite(retryInMs) && retryInMs > 0 ? Math.min(retryInMs, 12e4) : void 0;
   return { ...item && typeof item === "object" && { item }, ...wait && { retryInMs: wait } };
 }
-var dismissAppLabel = () => LABELS[pageLocale()].dismissApp;
+var dismissAppLabel = () => LABELS2[pageLocale()].dismissApp;
 function el(tag, className, text2) {
   const node = document.createElement(tag);
   node.className = className;
@@ -3336,16 +4100,9 @@ function el(tag, className, text2) {
     node.textContent = text2;
   return node;
 }
-function promoTemplate(item, form) {
-  if (form === "inline")
-    return "row";
-  const wanted = item.template ?? (item.image ? "banner" : "card");
-  return wanted === "banner" && !item.image ? "card" : wanted === "row" ? "card" : wanted;
-}
 function showPromo(parent, view) {
   const { item, labels } = view;
-  const template = promoTemplate(item, view.form);
-  const root = el("aside", `yf-promo yf-promo-${view.form} yf-promo-${template}`);
+  const root = el("aside", `yf-promo yf-promo-${view.form}`);
   root.setAttribute("role", "complementary");
   root.setAttribute("aria-label", labels.sponsored);
   let gone = false;
@@ -3357,28 +4114,11 @@ function showPromo(parent, view) {
     document.removeEventListener("pointerdown", outside, true);
     root.remove();
   };
-  if (template === "banner" && item.image) {
-    const media = el("div", "yf-promo-media");
-    if (item.imageRatio && /^[1-9]\d?:[1-9]\d?$/.test(item.imageRatio))
-      media.style.setProperty("--yf-promo-ratio", item.imageRatio.replace(":", " / "));
-    const img = el("img", "yf-promo-image");
-    img.alt = "";
-    img.src = item.image;
-    img.addEventListener("error", () => media.remove());
-    media.append(img);
-    root.append(media);
-  }
-  const body = el("div", "yf-promo-body");
-  const head = el("div", "yf-promo-head");
-  const title = el("strong", "yf-promo-title", item.title);
-  const text2 = el("p", "yf-promo-text", item.body);
-  title.title = item.title;
-  text2.title = item.body;
-  head.append(el("span", "yf-promo-tag", labels.sponsored), title);
-  body.append(head, text2);
-  const actions = el("div", "yf-promo-actions");
-  const go = el("button", "yf-promo-cta", item.cta || labels.cta);
+  const go = el("button", "yf-promo-open");
   go.type = "button";
+  go.setAttribute("aria-label", item.title);
+  go.title = `${item.title}
+${item.body}`;
   go.addEventListener("click", () => {
     view.onEvent("clicked");
     view.open(attributedUrl(item));
@@ -3393,8 +4133,8 @@ function showPromo(parent, view) {
   const menu = el("div", "yf-promo-menu");
   menu.setAttribute("role", "menu");
   menu.hidden = true;
-  const entry = (label, choose) => {
-    const button = el("button", "yf-promo-menu-item", label);
+  const entry = (label2, choose) => {
+    const button = el("button", "yf-promo-menu-item", label2);
     button.type = "button";
     button.setAttribute("role", "menuitem");
     button.addEventListener("click", () => {
@@ -3411,10 +4151,6 @@ function showPromo(parent, view) {
     menuOpen = open;
     menu.hidden = !open;
     more.setAttribute("aria-expanded", String(open));
-    if (open) {
-      const room = actions.clientWidth - menu.offsetWidth;
-      menu.style.left = `${Math.max(0, Math.min(more.offsetLeft, room))}px`;
-    }
     if (open)
       menu.querySelector("button")?.focus();
     else if (focus)
@@ -3432,8 +4168,6 @@ function showPromo(parent, view) {
       setMenu(false);
   }
   document.addEventListener("pointerdown", outside, true);
-  actions.append(go, more, menu);
-  body.append(actions);
   const close = el("button", "yf-promo-close", "\xD7");
   close.type = "button";
   close.title = labels.close;
@@ -3442,10 +4176,17 @@ function showPromo(parent, view) {
     view.onEvent("dismissed");
     remove();
   });
-  root.append(body, close);
+  const corner = el("div", "yf-promo-corner");
+  corner.append(el("span", "yf-promo-tag", labels.sponsored), more, close, menu);
+  const body = el("div", "yf-promo-body");
+  body.append(corner, el("strong", "yf-promo-title", item.title), el("p", "yf-promo-text", item.body));
+  root.append(go, productIcon(item), body);
   parent.append(root);
   view.onEvent("shown");
   return remove;
+}
+function fillToolEntry(card, tool, locale) {
+  fillProductCard(card, tool, LABELS2[locale ?? pageLocale()].sponsored);
 }
 
 // ../../packages/kit-web/dist/account-host.js
@@ -3584,15 +4325,18 @@ function createAccountHost(given) {
       return options.openUrl(url);
     }
     const tab = window.open("about:blank", "_blank");
-    if (tab)
-      tab.opener = null;
+    if (!tab) {
+      const { url, opened } = await request("checkout", { mode, ...locale(), open: true });
+      if (!opened)
+        throw blocked(url);
+      return;
+    }
+    tab.opener = null;
     try {
       const { url } = await request("checkout", { mode, ...locale() });
-      if (!tab)
-        throw blocked(url);
       tab.location.replace(url);
     } catch (error) {
-      tab?.close();
+      tab.close();
       throw error;
     }
   }
@@ -3605,12 +4349,15 @@ function createAccountHost(given) {
     else
       window.open(url, "_blank", "noopener,noreferrer");
   }
-  async function orderPro() {
+  async function orderPro(opts) {
     let result;
     try {
-      result = (await request("order-pro", locale())).result;
+      const loc = opts?.locale ? { locale: opts.locale, paymentLocale: opts.locale } : locale();
+      result = (await request("order-pro", { ...loc, ...opts?.prepared && { prepared: true } })).result;
     } catch (error) {
       if (!(error instanceof AccountRequestError) || error.status !== 501)
+        throw error;
+      if (opts?.prepared)
         throw error;
       await checkout("buy");
       return { status: "redirect", url: "about:blank" };
@@ -3692,9 +4439,12 @@ function createAccountHost(given) {
 }
 function createAccountUi(options) {
   const locale = typeof options.locale === "function" ? options.locale : () => options.locale;
-  const t = (key, vars = {}) => (options.strings[locale()][key] ?? key).replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ""));
+  const tLocale = (loc, key, vars = {}) => (options.strings[loc][key] ?? key).replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ""));
+  const t = (key, vars = {}) => tLocale(locale(), key, vars);
   const ui = {
     t,
+    tLocale,
+    hasDomesticWechat: () => hasDomesticPrice(options.strings),
     applyI18n(root) {
       root.querySelectorAll("[data-i18n]").forEach((el3) => {
         el3.textContent = t(el3.dataset.i18n);
@@ -3730,10 +4480,11 @@ function createAccountUi(options) {
 // ../../packages/kit-web/dist/more-tools.js
 var HEADING = { zh: "\u66F4\u591A\u5DE5\u5177", en: "More tools" };
 function mountMoreTools(host, options = {}) {
+  mountPaywallCard(host, options);
   const panel2 = document.querySelector("#account-panel");
   if (!panel2)
     return;
-  const label = options.label ?? HEADING[options.locale ?? (/^zh/i.test(document.documentElement.lang || navigator.language || "") ? "zh" : "en")];
+  const label2 = options.label ?? HEADING[options.locale ?? (/^zh/i.test(document.documentElement.lang || navigator.language || "") ? "zh" : "en")];
   const fixed = panel2.querySelector("#account-buy-bundle");
   if (fixed)
     fixed.style.display = "none";
@@ -3754,9 +4505,18 @@ function mountMoreTools(host, options = {}) {
     const section = document.createElement("div");
     section.className = "account-tools";
     const heading = document.createElement("p");
-    heading.textContent = label;
+    heading.textContent = label2;
     section.append(heading);
-    appendTools(section, tools, host);
+    for (const tool of tools) {
+      const button = document.createElement("button");
+      button.type = "button";
+      fillToolEntry(button, tool, options.locale);
+      button.addEventListener("click", () => {
+        host.promoEvent(tool.id, "clicked", "inline");
+        host.openExternalUrl(attributedUrl(tool));
+      });
+      section.append(button);
+    }
     const feedback = panel2.querySelector("#account-feedback-bar");
     if (feedback)
       feedback.before(section);
@@ -3765,6 +4525,42 @@ function mountMoreTools(host, options = {}) {
   };
   const observer = new window.MutationObserver(() => void load());
   observer.observe(panel2, { attributes: true, attributeFilter: ["hidden"] });
+  options.signal?.addEventListener("abort", () => observer.disconnect(), { once: true });
+  void load();
+}
+function mountPaywallCard(host, options) {
+  const paywall = document.querySelector("#upgrade");
+  const card = document.querySelector("#buy-bundle");
+  if (!paywall || !card)
+    return;
+  let drawn = "";
+  let shown3;
+  let asking = false;
+  const load = async () => {
+    if (asking || paywall.hidden || card.hidden)
+      return;
+    asking = true;
+    const tools = await host.moreTools().catch(() => void 0);
+    asking = false;
+    if (!tools || options.signal?.aborted)
+      return;
+    shown3 = tools[0];
+    card.style.display = shown3 ? "" : "none";
+    const next = JSON.stringify(shown3 ?? null);
+    if (!shown3 || next === drawn)
+      return;
+    drawn = next;
+    fillToolEntry(card, shown3, options.locale);
+    card.dataset.promo = shown3.id;
+    card.href = attributedUrl(shown3);
+  };
+  card.addEventListener("click", () => {
+    if (shown3)
+      host.promoEvent(shown3.id, "clicked", "popup");
+  }, options.signal && { signal: options.signal });
+  const observer = new window.MutationObserver(() => void load());
+  for (const one of [paywall, card])
+    observer.observe(one, { attributes: true, attributeFilter: ["hidden"] });
   options.signal?.addEventListener("abort", () => observer.disconnect(), { once: true });
   void load();
 }
@@ -3867,6 +4663,112 @@ function mountToolsButton(slot, options) {
   }, { once: true });
 }
 
+// ../../packages/kit-web/dist/promo-welcome.js
+var WELCOME_AFTER_MS = 2e3;
+var STEP_MS = 250;
+var EDGE = 10;
+var shown = (selector) => {
+  const element = document.querySelector(selector);
+  return Boolean(element && !element.hidden);
+};
+function createPromoWelcome(host, options) {
+  const { form } = options;
+  const afterMs = options.afterMs ?? WELCOME_AFTER_MS;
+  const step = Math.min(STEP_MS, Math.max(1, afterMs));
+  let timer;
+  let asking;
+  let layer;
+  let undo;
+  let over = false;
+  const free = () => !document.hidden && !shown("#upgrade") && !shown("#account-panel") && !options.covered?.();
+  const close = () => {
+    if (!layer)
+      return;
+    undo?.();
+    layer.remove();
+    layer = void 0;
+    options.onChange?.(false);
+  };
+  const draw = (item) => {
+    over = true;
+    const box = document.createElement("div");
+    box.className = "yf-promo-welcome";
+    box.addEventListener("keydown", (event) => event.stopPropagation());
+    document.body.append(box);
+    layer = box;
+    const place = () => {
+      const bar = (options.below ?? (() => document.querySelector("#bar")))()?.getBoundingClientRect();
+      const under = bar && bar.height > 0 ? Math.max(0, bar.bottom) : 0;
+      const room = window.innerHeight - box.offsetHeight - EDGE;
+      box.style.top = `${Math.max(EDGE, Math.min(under + EDGE, room))}px`;
+    };
+    showPromo(box, {
+      item,
+      // A card in every host: a row is easily missed.
+      form: "popup",
+      labels: (typeof options.labels === "function" ? options.labels() : options.labels) ?? promoLabels(),
+      onEvent: (event) => {
+        host.promoEvent(item.id, event, form);
+        if (event !== "shown")
+          queueMicrotask(close);
+      },
+      open: (url) => host.openExternalUrl(url)
+    });
+    place();
+    window.addEventListener("resize", place);
+    document.addEventListener("scroll", place, true);
+    undo = () => {
+      window.removeEventListener("resize", place);
+      document.removeEventListener("scroll", place, true);
+    };
+    options.onChange?.(true);
+  };
+  const ask = async () => {
+    const { item } = await host.askPromo(form, PROMO_WELCOME_PLACEMENT).catch(() => ({}));
+    while (item && !over && !free())
+      await new Promise((done) => window.setTimeout(done, step));
+    if (item && !over)
+      draw(item);
+  };
+  const stop = () => {
+    over = true;
+    window.clearTimeout(timer);
+    close();
+  };
+  if (options.signal?.aborted)
+    over = true;
+  else
+    options.signal?.addEventListener("abort", stop, { once: true });
+  return {
+    start() {
+      window.clearTimeout(timer);
+      if (over || asking)
+        return;
+      let seen = 0;
+      const look = () => {
+        if (over)
+          return;
+        if (seen >= afterMs) {
+          asking = ask().finally(() => {
+            asking = void 0;
+          });
+          return;
+        }
+        timer = window.setTimeout(() => {
+          seen = !over && free() ? seen + step : 0;
+          look();
+        }, step);
+      };
+      look();
+    },
+    showing: () => Boolean(layer),
+    settled: async () => {
+      await asking;
+    },
+    stop
+  };
+}
+
 // ../../packages/kit-web/dist/promo-moments.js
 var VIEW_TIMINGS = { viewedMs: 5e3, busyRetryMs: 1e3, busyGiveUpMs: 10 * 6e4 };
 function createViewWatch(options) {
@@ -3913,7 +4815,7 @@ function createViewWatch(options) {
   };
 }
 var EDITABLE = 'textarea, select, input:not([type="button"]):not([type="checkbox"]):not([type="radio"]), [contenteditable]:not([contenteditable="false"])';
-var shown = (selector) => {
+var shown2 = (selector) => {
   const element = document.querySelector(selector);
   return Boolean(element && !element.hidden);
 };
@@ -3927,7 +4829,14 @@ function createPromoMoments(host, options) {
     const focused = document.activeElement;
     return Boolean(focused?.matches(EDITABLE) && !slot.contains(focused));
   };
-  const welcome = () => slot.isConnected && !document.hidden && !slot.childElementCount && !shown("#upgrade") && !shown("#account-panel") && !typing() && !options.busy?.();
+  const welcome = options.welcome === false ? void 0 : createPromoWelcome(host, {
+    form,
+    labels: options.labels,
+    signal: options.signal,
+    afterMs: options.timings?.welcomeMs,
+    ...options.welcome
+  });
+  const free = () => slot.isConnected && !document.hidden && !slot.childElementCount && !welcome?.showing() && !shown2("#upgrade") && !shown2("#account-panel") && !typing() && !options.busy?.();
   const draw = (item) => {
     const take = showPromo(slot, {
       item,
@@ -3948,35 +4857,53 @@ function createPromoMoments(host, options) {
     options.onChange?.(true);
   };
   const watch = createViewWatch({
-    free: welcome,
+    free,
     timings: options.timings,
-    async ask(seenMs, free) {
+    async ask(seenMs, isFree) {
+      await welcome?.settled();
       const key = viewing;
-      if (!free || key === void 0 || asked.has(key))
+      if (!isFree || key === void 0 || asked.has(key))
         return;
       const mine = turn;
       const answer = await host.askPromo(form, PROMO_VIEW_PLACEMENT, seenMs);
       if (answer.retryInMs)
         return answer;
       asked.add(key);
-      if (answer.item && mine === turn && key === viewing && welcome())
+      if (answer.item && mine === turn && key === viewing && free())
         draw(answer.item);
       return answer;
     }
   });
+  const dismiss = () => {
+    turn++;
+    viewing = void 0;
+    watch.cancel();
+    const take = remove;
+    remove = void 0;
+    if (take) {
+      take();
+      options.onChange?.(false);
+    }
+  };
+  options.signal?.addEventListener("abort", dismiss, { once: true });
+  welcome?.start();
   return {
     async done(placement) {
-      if (!welcome())
+      if (!free())
         return false;
       const mine = ++turn;
+      await welcome?.settled();
+      if (mine !== turn || !free())
+        return false;
       const { item } = await host.askPromo(form, placement).catch(() => ({}));
-      if (!item || mine !== turn || !welcome())
+      if (!item || mine !== turn || !free())
         return false;
       draw(item);
       return true;
     },
     opened(key) {
       viewing = key;
+      welcome?.start();
       if (asked.has(key))
         watch.cancel();
       else
@@ -3986,17 +4913,7 @@ function createPromoMoments(host, options) {
       viewing = void 0;
       watch.cancel();
     },
-    dismiss() {
-      turn++;
-      viewing = void 0;
-      watch.cancel();
-      const take = remove;
-      remove = void 0;
-      if (take) {
-        take();
-        options.onChange?.(false);
-      }
-    }
+    dismiss
   };
 }
 
@@ -4062,8 +4979,8 @@ function decode(key, raw, type) {
   if (type === "array" && !v.startsWith("[")) {
     const lines = v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     if (key === "materials")
-      return lines.map((line) => {
-        const parts = line.split(/[|｜]/).map((x) => x.trim());
+      return lines.map((line2) => {
+        const parts = line2.split(/[|｜]/).map((x) => x.trim());
         if (parts.length < 2 || parts.length > 3 || !parts[0] || !parts[1])
           throw Error();
         return {
@@ -4077,8 +4994,8 @@ function decode(key, raw, type) {
   }
   if (key === "fields" && !v.startsWith("{")) {
     const result = /* @__PURE__ */ Object.create(null);
-    for (const line of v.split(/\r?\n/).filter((x) => x.trim())) {
-      const parts = line.split("=").map((x) => x.trim());
+    for (const line2 of v.split(/\r?\n/).filter((x) => x.trim())) {
+      const parts = line2.split("=").map((x) => x.trim());
       if (parts.length !== 2 || !parts[0] || !parts[1] || Object.hasOwn(result, parts[0]))
         throw Error();
       result[parts[0]] = parts[1];
@@ -4542,9 +5459,9 @@ function panel(session, steps, locale, slug, signal, done) {
   };
   const autoKeys = new Set("expectedRev requestId occurrenceRef batchRef planRef packetRef roundRef previousRoundRef snapshotRef itemRef slotRef incidentRef volumeRef baselineRef beforeRef afterRef jobId updatedPlanRef revision".split(" "));
   let reviewChoices = [];
-  function jump(name, seed = {}, label) {
+  function jump(name, seed = {}, label2) {
     const target = steps.find((x) => x.name === name);
-    const button = el2("button", label ?? (target ? titleOf(target) : name));
+    const button = el2("button", label2 ?? (target ? titleOf(target) : name));
     button.type = "button";
     button.className = "jump";
     button.onclick = () => {
@@ -4625,7 +5542,7 @@ function panel(session, steps, locale, slug, signal, done) {
     form.replaceChildren();
     for (const [key, f] of Object.entries(step.form.properties)) {
       const required = f.default === void 0 && step.form.required?.includes(key);
-      const label = el2("label", caption(key) + (required ? " *" : ""));
+      const label2 = el2("label", caption(key) + (required ? " *" : ""));
       const complex = ["object", "array"].includes(f.type);
       const input = f.enum ? el2("select") : complex ? el2("textarea") : el2("input");
       input.name = key;
@@ -4679,10 +5596,10 @@ function panel(session, steps, locale, slug, signal, done) {
           feedback.textContent = message;
         });
       }
-      label.append(input);
+      label2.append(input);
       const feedback = el2("small");
       feedback.setAttribute("aria-live", "polite");
-      label.append(feedback);
+      label2.append(feedback);
       let hint = hints[key]?.[lang] ?? f.description;
       if (key === "confirm" && step.name === "approve-packet")
         hint = zh ? "\u4EC5\u5728\u590D\u6838\u8131\u654F\u7247\u6BB5\u540E\u6388\u6743\u6A21\u578B\u8BFB\u53D6\uFF0C\u6709\u6548\u671F 15 \u5206\u949F\u3002" : "Review masked excerpts before allowing model access for 15 minutes.";
@@ -4691,7 +5608,7 @@ function panel(session, steps, locale, slug, signal, done) {
       if (key === "includeTaskSessions")
         hint = zh ? "\u4EC5\u9650\u6B64\u5DE5\u4F5C\u533A\u4E2D\u7531\u540C\u4E00\u4EFB\u52A1\u65B0\u5EFA\u7684\u4F1A\u8BDD\u3002" : "Only sessions created by this task in the same workspace.";
       if (hint)
-        label.append(el2("small", hint));
+        label2.append(el2("small", hint));
       const compact = slug === "collectcheck" && key === "idColumn" || autoKeys.has(key) && !!input.value || !required && !["configRefs", "nameColumn", "idColumn", "mode", "includeTaskSessions", "filter"].includes(key) || key === "findings" && reviewChoices.length > 0 || key === "minutes" && !["mute", "quiet", "snooze"].includes(step.name);
       if (key === "requestId" && input instanceof HTMLInputElement)
         input.readOnly = true;
@@ -4702,7 +5619,7 @@ function panel(session, steps, locale, slug, signal, done) {
         const selects = /* @__PURE__ */ new Map();
         const initial = decode("fields", input.value, "object");
         for (const field of mapping.fields) {
-          const line = el2("label", field), pick = el2("select");
+          const line2 = el2("label", field), pick = el2("select");
           const empty = el2("option", zh ? "\u4F7F\u7528\u540C\u540D\u5217" : "Match by name");
           empty.value = "";
           pick.append(empty);
@@ -4717,8 +5634,8 @@ function panel(session, steps, locale, slug, signal, done) {
             input.value = encode("fields", Object.fromEntries([...selects].filter(([, v]) => v.value).map(([k, v]) => [k, v.value])));
             input.dispatchEvent(new Event("input"));
           };
-          line.append(pick);
-          group.append(line);
+          line2.append(pick);
+          group.append(line2);
         }
         form.append(group);
       }
@@ -4751,7 +5668,7 @@ function panel(session, steps, locale, slug, signal, done) {
         maker.append(add);
         form.append(maker);
       }
-      (compact ? options : form).append(label);
+      (compact ? options : form).append(label2);
       input.addEventListener("invalid", () => {
         if (more.contains(input))
           more.open = true;
@@ -4796,9 +5713,9 @@ function panel(session, steps, locale, slug, signal, done) {
           ]) {
             if (!v.quote)
               continue;
-            const line = el2("div");
-            line.append(el2("small", caption(v.role)), el2("p", v.quote));
-            pair.append(line);
+            const line2 = el2("div");
+            line2.append(el2("small", caption(v.role)), el2("p", v.quote));
+            pair.append(line2);
             if (v.blockId)
               quotes.push({ role: v.role, blockId: v.blockId, version: v.version, quote: v.quote });
           }

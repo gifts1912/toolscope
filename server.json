@@ -3,7 +3,7 @@
   "name": "com.zhiyuanv/toolscope",
   "title": "MCP Configuration Audit · ToolScope",
   "description": "MCP Configuration Audit — Compare tool declarations across local configurations",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://zhiyuanv.com/toolscope.html",
   "repository": {
     "url": "https://github.com/gifts1912/toolscope",
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "toolscope-mcp",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "transport": {
         "type": "stdio"
       },
