@@ -91,4 +91,14 @@ Use `npx -y toolscope-mcp@0.1.2 mcp` for stdio. To register with one of Cursor, 
 
 ![ToolScope 中文示例](assets/demo-toolscope-zh.gif)
 
+## DeepSeek Harness
+
+[MCP 工具找不到，怎样排查版本冲突？](https://www.zhiyuanv.com/deepseek-harness-toolscope-plugin.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope) · [智能体运维](https://www.zhiyuanv.com/deepseek-harness-agents-workflows.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope)
+
+点击「体验示例」，展开版本要求、可见性与可调用性。 实际版本 1.0.0 不满足 ^2.0.0。示例中可见性、可调用性都为未知。
+
+[Why is an MCP tool missing?](https://www.zhiyuanv.com/en/deepseek-harness-toolscope-plugin.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope) · [Agent operations](https://www.zhiyuanv.com/en/deepseek-harness-agents-workflows.html?utm_source=github_crosspromo&utm_medium=readme&utm_campaign=toolscope)
+
+Run the example and inspect the version, visibility and callability fields. Version 1.0.0 falls outside ^2.0.0. Visibility and callability remain unknown.
+
 [More local tools by Zhiyuan Vision](https://www.zhiyuanv.com/software.html?utm_source=github_crosspromo)
