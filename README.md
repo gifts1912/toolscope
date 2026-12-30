@@ -182,3 +182,10 @@ Free and paid DeepSeek Harness / VS Code / Cursor / Claude Code plugins from the
 
 </details>
 <!-- related-plugins:end -->
+
+
+## Pro annual pass · Pro 年会员
+
+免费预览。显示工具数、缺失和版本冲突数，展开 2 项差异及配置来源。标清静态声明和运行时观测范围。Pro 可查看其余逐项差异、完整基线对比或导出脱敏基线。 **¥19.9/年**，仅本插件有效，到期不自动续费。在插件面板开通或恢复，受限宿主只提供恢复入口。
+
+Preview two configuration differences free. Pro includes all details and baseline export. **CNY 19.9/year** for ToolScope only. No automatic renewal. Open the plugin panel to purchase or restore access. Some hosts support restoration only.
