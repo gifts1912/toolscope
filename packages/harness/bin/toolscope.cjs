@@ -33,9 +33,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// node_modules/yaml/dist/nodes/identity.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/identity.js
 var require_identity = __commonJS({
-  "node_modules/yaml/dist/nodes/identity.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/identity.js"(exports2) {
     "use strict";
     var ALIAS = /* @__PURE__ */ Symbol.for("yaml.alias");
     var DOC = /* @__PURE__ */ Symbol.for("yaml.document");
@@ -90,9 +90,9 @@ var require_identity = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/visit.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/visit.js
 var require_visit = __commonJS({
-  "node_modules/yaml/dist/visit.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/visit.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var BREAK = /* @__PURE__ */ Symbol("break visit");
@@ -248,9 +248,9 @@ var require_visit = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/directives.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/directives.js
 var require_directives = __commonJS({
-  "node_modules/yaml/dist/doc/directives.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/directives.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var visit3 = require_visit();
@@ -419,9 +419,9 @@ var require_directives = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/anchors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/anchors.js
 var require_anchors = __commonJS({
-  "node_modules/yaml/dist/doc/anchors.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/anchors.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var visit3 = require_visit();
@@ -489,9 +489,9 @@ var require_anchors = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/applyReviver.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/applyReviver.js
 var require_applyReviver = __commonJS({
-  "node_modules/yaml/dist/doc/applyReviver.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/applyReviver.js"(exports2) {
     "use strict";
     function applyReviver(reviver, obj, key, val) {
       if (val && typeof val === "object") {
@@ -539,9 +539,9 @@ var require_applyReviver = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/toJS.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/toJS.js
 var require_toJS = __commonJS({
-  "node_modules/yaml/dist/nodes/toJS.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/toJS.js"(exports2) {
     "use strict";
     var identity = require_identity();
     function toJS(value, arg, ctx) {
@@ -569,9 +569,9 @@ var require_toJS = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Node.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Node.js
 var require_Node = __commonJS({
-  "node_modules/yaml/dist/nodes/Node.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Node.js"(exports2) {
     "use strict";
     var applyReviver = require_applyReviver();
     var identity = require_identity();
@@ -610,9 +610,9 @@ var require_Node = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Alias.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Alias.js
 var require_Alias = __commonJS({
-  "node_modules/yaml/dist/nodes/Alias.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Alias.js"(exports2) {
     "use strict";
     var anchors = require_anchors();
     var visit3 = require_visit();
@@ -728,9 +728,9 @@ var require_Alias = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Scalar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Scalar.js
 var require_Scalar = __commonJS({
-  "node_modules/yaml/dist/nodes/Scalar.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Scalar.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Node = require_Node();
@@ -758,9 +758,9 @@ var require_Scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/createNode.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/createNode.js
 var require_createNode = __commonJS({
-  "node_modules/yaml/dist/doc/createNode.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/createNode.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var identity = require_identity();
@@ -833,9 +833,9 @@ var require_createNode = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Collection.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Collection.js
 var require_Collection = __commonJS({
-  "node_modules/yaml/dist/nodes/Collection.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Collection.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var identity = require_identity();
@@ -976,9 +976,9 @@ var require_Collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyComment.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyComment.js
 var require_stringifyComment = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyComment.js"(exports2) {
     "use strict";
     var stringifyComment = (str2) => str2.replace(/^(?!$)(?: $)?/gm, "#");
     function indentComment(comment, indent) {
@@ -993,9 +993,9 @@ var require_stringifyComment = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/foldFlowLines.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/foldFlowLines.js
 var require_foldFlowLines = __commonJS({
-  "node_modules/yaml/dist/stringify/foldFlowLines.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/foldFlowLines.js"(exports2) {
     "use strict";
     var FOLD_FLOW = "flow";
     var FOLD_BLOCK = "block";
@@ -1129,9 +1129,9 @@ ${indent}${text3.slice(fold + 1, end2)}`;
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyString.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyString.js
 var require_stringifyString = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyString.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyString.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var foldFlowLines = require_foldFlowLines();
@@ -1412,9 +1412,9 @@ ${indent}`);
   }
 });
 
-// node_modules/yaml/dist/stringify/stringify.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringify.js
 var require_stringify = __commonJS({
-  "node_modules/yaml/dist/stringify/stringify.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringify.js"(exports2) {
     "use strict";
     var anchors = require_anchors();
     var identity = require_identity();
@@ -1536,9 +1536,9 @@ ${ctx.indent}${str2}`;
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyPair.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyPair.js
 var require_stringifyPair = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyPair.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyPair.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -1669,9 +1669,9 @@ ${ctx.indent}`;
   }
 });
 
-// node_modules/yaml/dist/log.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/log.js
 var require_log = __commonJS({
-  "node_modules/yaml/dist/log.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/log.js"(exports2) {
     "use strict";
     var node_process = require("process");
     function debug(logLevel, ...messages) {
@@ -1691,9 +1691,9 @@ var require_log = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/merge.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/merge.js
 var require_merge = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/merge.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -1751,9 +1751,9 @@ var require_merge = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/addPairToJSMap.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/addPairToJSMap.js
 var require_addPairToJSMap = __commonJS({
-  "node_modules/yaml/dist/nodes/addPairToJSMap.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/addPairToJSMap.js"(exports2) {
     "use strict";
     var log = require_log();
     var merge3 = require_merge();
@@ -1815,9 +1815,9 @@ var require_addPairToJSMap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/Pair.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Pair.js
 var require_Pair = __commonJS({
-  "node_modules/yaml/dist/nodes/Pair.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/Pair.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var stringifyPair = require_stringifyPair();
@@ -1855,9 +1855,9 @@ var require_Pair = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyCollection.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyCollection.js
 var require_stringifyCollection = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyCollection.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyCollection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var stringify = require_stringify();
@@ -2006,9 +2006,9 @@ ${indent}${end}`;
   }
 });
 
-// node_modules/yaml/dist/nodes/YAMLMap.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/YAMLMap.js
 var require_YAMLMap = __commonJS({
-  "node_modules/yaml/dist/nodes/YAMLMap.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/YAMLMap.js"(exports2) {
     "use strict";
     var stringifyCollection = require_stringifyCollection();
     var addPairToJSMap = require_addPairToJSMap();
@@ -2150,9 +2150,9 @@ var require_YAMLMap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/map.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/map.js
 var require_map = __commonJS({
-  "node_modules/yaml/dist/schema/common/map.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/map.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var YAMLMap = require_YAMLMap();
@@ -2172,9 +2172,9 @@ var require_map = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/nodes/YAMLSeq.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/YAMLSeq.js
 var require_YAMLSeq = __commonJS({
-  "node_modules/yaml/dist/nodes/YAMLSeq.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/nodes/YAMLSeq.js"(exports2) {
     "use strict";
     var createNode = require_createNode();
     var stringifyCollection = require_stringifyCollection();
@@ -2288,9 +2288,9 @@ var require_YAMLSeq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/seq.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/seq.js
 var require_seq = __commonJS({
-  "node_modules/yaml/dist/schema/common/seq.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/seq.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var YAMLSeq = require_YAMLSeq();
@@ -2310,9 +2310,9 @@ var require_seq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/string.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/string.js
 var require_string = __commonJS({
-  "node_modules/yaml/dist/schema/common/string.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/string.js"(exports2) {
     "use strict";
     var stringifyString = require_stringifyString();
     var string6 = {
@@ -2329,9 +2329,9 @@ var require_string = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/common/null.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/null.js
 var require_null = __commonJS({
-  "node_modules/yaml/dist/schema/common/null.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/common/null.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var nullTag = {
@@ -2347,9 +2347,9 @@ var require_null = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/bool.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/bool.js
 var require_bool = __commonJS({
-  "node_modules/yaml/dist/schema/core/bool.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/bool.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var boolTag = {
@@ -2371,9 +2371,9 @@ var require_bool = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyNumber.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyNumber.js
 var require_stringifyNumber = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyNumber.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyNumber.js"(exports2) {
     "use strict";
     function stringifyNumber({ format, minFractionDigits, tag, value }) {
       if (typeof value === "bigint")
@@ -2398,9 +2398,9 @@ var require_stringifyNumber = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/float.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/float.js
 var require_float = __commonJS({
-  "node_modules/yaml/dist/schema/core/float.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/float.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var stringifyNumber = require_stringifyNumber();
@@ -2444,9 +2444,9 @@ var require_float = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/int.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/int.js
 var require_int = __commonJS({
-  "node_modules/yaml/dist/schema/core/int.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/int.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -2489,9 +2489,9 @@ var require_int = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/core/schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/schema.js
 var require_schema = __commonJS({
-  "node_modules/yaml/dist/schema/core/schema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/core/schema.js"(exports2) {
     "use strict";
     var map2 = require_map();
     var _null7 = require_null();
@@ -2517,9 +2517,9 @@ var require_schema = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/json/schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/json/schema.js
 var require_schema2 = __commonJS({
-  "node_modules/yaml/dist/schema/json/schema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/json/schema.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var map2 = require_map();
@@ -2584,9 +2584,9 @@ var require_schema2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/binary.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/binary.js
 var require_binary = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/binary.js"(exports2) {
     "use strict";
     var node_buffer = require("buffer");
     var Scalar = require_Scalar();
@@ -2650,9 +2650,9 @@ var require_binary = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/pairs.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/pairs.js
 var require_pairs = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/pairs.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -2728,9 +2728,9 @@ ${cn.comment}` : item.comment;
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/omap.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/omap.js
 var require_omap = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/omap.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var toJS = require_toJS();
@@ -2806,9 +2806,9 @@ var require_omap = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/bool.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/bool.js
 var require_bool2 = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/bool.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     function boolStringify({ value, source }, ctx) {
@@ -2838,9 +2838,9 @@ var require_bool2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/float.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/float.js
 var require_float2 = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/float.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var stringifyNumber = require_stringifyNumber();
@@ -2887,9 +2887,9 @@ var require_float2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/int.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/int.js
 var require_int2 = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/int.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/int.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     var intIdentify = (value) => typeof value === "bigint" || Number.isInteger(value);
@@ -2966,9 +2966,9 @@ var require_int2 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/set.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/set.js
 var require_set = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/set.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -3055,9 +3055,9 @@ var require_set = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js
 var require_timestamp = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/timestamp.js"(exports2) {
     "use strict";
     var stringifyNumber = require_stringifyNumber();
     function parseSexagesimal(str2, asBigInt) {
@@ -3143,9 +3143,9 @@ var require_timestamp = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/yaml-1.1/schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/schema.js
 var require_schema3 = __commonJS({
-  "node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/yaml-1.1/schema.js"(exports2) {
     "use strict";
     var map2 = require_map();
     var _null7 = require_null();
@@ -3187,9 +3187,9 @@ var require_schema3 = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/tags.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/tags.js
 var require_tags = __commonJS({
-  "node_modules/yaml/dist/schema/tags.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/tags.js"(exports2) {
     "use strict";
     var map2 = require_map();
     var _null7 = require_null();
@@ -3281,9 +3281,9 @@ var require_tags = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/schema/Schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/Schema.js
 var require_Schema = __commonJS({
-  "node_modules/yaml/dist/schema/Schema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/schema/Schema.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var map2 = require_map();
@@ -3313,9 +3313,9 @@ var require_Schema = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/stringify/stringifyDocument.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyDocument.js
 var require_stringifyDocument = __commonJS({
-  "node_modules/yaml/dist/stringify/stringifyDocument.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/stringify/stringifyDocument.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var stringify = require_stringify();
@@ -3393,9 +3393,9 @@ var require_stringifyDocument = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/doc/Document.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/Document.js
 var require_Document = __commonJS({
-  "node_modules/yaml/dist/doc/Document.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/doc/Document.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var Collection = require_Collection();
@@ -3702,9 +3702,9 @@ var require_Document = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/errors.js
 var require_errors = __commonJS({
-  "node_modules/yaml/dist/errors.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/errors.js"(exports2) {
     "use strict";
     var YAMLError = class extends Error {
       constructor(name, pos, code, message) {
@@ -3767,9 +3767,9 @@ ${pointer}
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-props.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-props.js
 var require_resolve_props = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-props.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-props.js"(exports2) {
     "use strict";
     function resolveProps(tokens, { flow, indicator, next, offset, onError, parentIndent, startOnNewline }) {
       let spaceBefore = false;
@@ -3901,9 +3901,9 @@ var require_resolve_props = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-contains-newline.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-contains-newline.js
 var require_util_contains_newline = __commonJS({
-  "node_modules/yaml/dist/compose/util-contains-newline.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-contains-newline.js"(exports2) {
     "use strict";
     function containsNewline(key) {
       if (!key)
@@ -3943,9 +3943,9 @@ var require_util_contains_newline = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-flow-indent-check.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-flow-indent-check.js
 var require_util_flow_indent_check = __commonJS({
-  "node_modules/yaml/dist/compose/util-flow-indent-check.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-flow-indent-check.js"(exports2) {
     "use strict";
     var utilContainsNewline = require_util_contains_newline();
     function flowIndentCheck(indent, fc, onError) {
@@ -3961,9 +3961,9 @@ var require_util_flow_indent_check = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-map-includes.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-map-includes.js
 var require_util_map_includes = __commonJS({
-  "node_modules/yaml/dist/compose/util-map-includes.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-map-includes.js"(exports2) {
     "use strict";
     var identity = require_identity();
     function mapIncludes(ctx, items, search) {
@@ -3977,9 +3977,9 @@ var require_util_map_includes = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-map.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-map.js
 var require_resolve_block_map = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-block-map.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-map.js"(exports2) {
     "use strict";
     var Pair = require_Pair();
     var YAMLMap = require_YAMLMap();
@@ -4085,9 +4085,9 @@ var require_resolve_block_map = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-seq.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-seq.js
 var require_resolve_block_seq = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-block-seq.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-seq.js"(exports2) {
     "use strict";
     var YAMLSeq = require_YAMLSeq();
     var resolveProps = require_resolve_props();
@@ -4136,9 +4136,9 @@ var require_resolve_block_seq = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-end.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-end.js
 var require_resolve_end = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-end.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-end.js"(exports2) {
     "use strict";
     function resolveEnd(end, offset, reqSpace, onError) {
       let comment = "";
@@ -4179,9 +4179,9 @@ var require_resolve_end = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-flow-collection.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-flow-collection.js
 var require_resolve_flow_collection = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-flow-collection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Pair = require_Pair();
@@ -4373,9 +4373,9 @@ var require_resolve_flow_collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-collection.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-collection.js
 var require_compose_collection = __commonJS({
-  "node_modules/yaml/dist/compose/compose-collection.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-collection.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -4438,9 +4438,9 @@ var require_compose_collection = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-block-scalar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-scalar.js
 var require_resolve_block_scalar = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-block-scalar.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     function resolveBlockScalar(ctx, scalar, onError) {
@@ -4621,9 +4621,9 @@ var require_resolve_block_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/resolve-flow-scalar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-flow-scalar.js
 var require_resolve_flow_scalar = __commonJS({
-  "node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/resolve-flow-scalar.js"(exports2) {
     "use strict";
     var Scalar = require_Scalar();
     var resolveEnd = require_resolve_end();
@@ -4842,9 +4842,9 @@ var require_resolve_flow_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-scalar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-scalar.js
 var require_compose_scalar = __commonJS({
-  "node_modules/yaml/dist/compose/compose-scalar.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-scalar.js"(exports2) {
     "use strict";
     var identity = require_identity();
     var Scalar = require_Scalar();
@@ -4923,9 +4923,9 @@ var require_compose_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/util-empty-scalar-position.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-empty-scalar-position.js
 var require_util_empty_scalar_position = __commonJS({
-  "node_modules/yaml/dist/compose/util-empty-scalar-position.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/util-empty-scalar-position.js"(exports2) {
     "use strict";
     function emptyScalarPosition(offset, before, pos) {
       if (before) {
@@ -4953,9 +4953,9 @@ var require_util_empty_scalar_position = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-node.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-node.js
 var require_compose_node = __commonJS({
-  "node_modules/yaml/dist/compose/compose-node.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-node.js"(exports2) {
     "use strict";
     var Alias = require_Alias();
     var identity = require_identity();
@@ -5059,9 +5059,9 @@ var require_compose_node = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/compose-doc.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-doc.js
 var require_compose_doc = __commonJS({
-  "node_modules/yaml/dist/compose/compose-doc.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/compose-doc.js"(exports2) {
     "use strict";
     var Document = require_Document();
     var composeNode = require_compose_node();
@@ -5102,9 +5102,9 @@ var require_compose_doc = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/compose/composer.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/composer.js
 var require_composer = __commonJS({
-  "node_modules/yaml/dist/compose/composer.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/compose/composer.js"(exports2) {
     "use strict";
     var node_process = require("process");
     var directives = require_directives();
@@ -5310,9 +5310,9 @@ ${end.comment}` : end.comment;
   }
 });
 
-// node_modules/yaml/dist/parse/cst-scalar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-scalar.js
 var require_cst_scalar = __commonJS({
-  "node_modules/yaml/dist/parse/cst-scalar.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-scalar.js"(exports2) {
     "use strict";
     var resolveBlockScalar = require_resolve_block_scalar();
     var resolveFlowScalar = require_resolve_flow_scalar();
@@ -5495,9 +5495,9 @@ var require_cst_scalar = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst-stringify.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-stringify.js
 var require_cst_stringify = __commonJS({
-  "node_modules/yaml/dist/parse/cst-stringify.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-stringify.js"(exports2) {
     "use strict";
     var stringify = (cst) => "type" in cst ? stringifyToken(cst) : stringifyItem(cst);
     function stringifyToken(token) {
@@ -5556,9 +5556,9 @@ var require_cst_stringify = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst-visit.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-visit.js
 var require_cst_visit = __commonJS({
-  "node_modules/yaml/dist/parse/cst-visit.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst-visit.js"(exports2) {
     "use strict";
     var BREAK = /* @__PURE__ */ Symbol("break visit");
     var SKIP = /* @__PURE__ */ Symbol("skip children");
@@ -5618,9 +5618,9 @@ var require_cst_visit = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/cst.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst.js
 var require_cst = __commonJS({
-  "node_modules/yaml/dist/parse/cst.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/cst.js"(exports2) {
     "use strict";
     var cstScalar = require_cst_scalar();
     var cstStringify = require_cst_stringify();
@@ -5720,9 +5720,9 @@ var require_cst = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/lexer.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/lexer.js
 var require_lexer = __commonJS({
-  "node_modules/yaml/dist/parse/lexer.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/lexer.js"(exports2) {
     "use strict";
     var cst = require_cst();
     function isEmpty(ch) {
@@ -6309,9 +6309,9 @@ var require_lexer = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/line-counter.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/line-counter.js
 var require_line_counter = __commonJS({
-  "node_modules/yaml/dist/parse/line-counter.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/line-counter.js"(exports2) {
     "use strict";
     var LineCounter = class {
       constructor() {
@@ -6340,9 +6340,9 @@ var require_line_counter = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/parse/parser.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/parser.js
 var require_parser = __commonJS({
-  "node_modules/yaml/dist/parse/parser.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/parse/parser.js"(exports2) {
     "use strict";
     var node_process = require("process");
     var cst = require_cst();
@@ -7214,9 +7214,9 @@ var require_parser = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/public-api.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/public-api.js
 var require_public_api = __commonJS({
-  "node_modules/yaml/dist/public-api.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/public-api.js"(exports2) {
     "use strict";
     var composer = require_composer();
     var Document = require_Document();
@@ -7311,9 +7311,9 @@ var require_public_api = __commonJS({
   }
 });
 
-// node_modules/yaml/dist/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/index.js
 var require_dist = __commonJS({
-  "node_modules/yaml/dist/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/yaml/dist/index.js"(exports2) {
     "use strict";
     var composer = require_composer();
     var Document = require_Document();
@@ -7363,9 +7363,9 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/semver/internal/constants.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/constants.js
 var require_constants = __commonJS({
-  "node_modules/semver/internal/constants.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/constants.js"(exports2, module2) {
     "use strict";
     var SEMVER_SPEC_VERSION = "2.0.0";
     var MAX_LENGTH = 256;
@@ -7423,9 +7423,9 @@ var require_constants = __commonJS({
   }
 });
 
-// node_modules/semver/internal/debug.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/debug.js
 var require_debug = __commonJS({
-  "node_modules/semver/internal/debug.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/debug.js"(exports2, module2) {
     "use strict";
     var debug = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {
     };
@@ -7433,9 +7433,9 @@ var require_debug = __commonJS({
   }
 });
 
-// node_modules/semver/internal/re.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/re.js
 var require_re = __commonJS({
-  "node_modules/semver/internal/re.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/re.js"(exports2, module2) {
     "use strict";
     var {
       MAX_SAFE_COMPONENT_LENGTH,
@@ -7521,9 +7521,9 @@ var require_re = __commonJS({
   }
 });
 
-// node_modules/semver/internal/parse-options.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/parse-options.js
 var require_parse_options = __commonJS({
-  "node_modules/semver/internal/parse-options.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/parse-options.js"(exports2, module2) {
     "use strict";
     var looseOption = Object.freeze({ loose: true });
     var emptyOpts = Object.freeze({});
@@ -7540,9 +7540,9 @@ var require_parse_options = __commonJS({
   }
 });
 
-// node_modules/semver/internal/identifiers.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/identifiers.js
 var require_identifiers = __commonJS({
-  "node_modules/semver/internal/identifiers.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/identifiers.js"(exports2, module2) {
     "use strict";
     var numeric = /^[0-9]+$/;
     var compareIdentifiers = (a, b) => {
@@ -7565,9 +7565,9 @@ var require_identifiers = __commonJS({
   }
 });
 
-// node_modules/semver/classes/semver.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/semver.js
 var require_semver = __commonJS({
-  "node_modules/semver/classes/semver.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/semver.js"(exports2, module2) {
     "use strict";
     var debug = require_debug();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants();
@@ -7857,9 +7857,9 @@ var require_semver = __commonJS({
   }
 });
 
-// node_modules/semver/functions/parse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/parse.js
 var require_parse = __commonJS({
-  "node_modules/semver/functions/parse.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/parse.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var parse6 = (version3, options, throwErrors = false) => {
@@ -7879,9 +7879,9 @@ var require_parse = __commonJS({
   }
 });
 
-// node_modules/semver/functions/valid.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/valid.js
 var require_valid = __commonJS({
-  "node_modules/semver/functions/valid.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/valid.js"(exports2, module2) {
     "use strict";
     var parse6 = require_parse();
     var valid = (version3, options) => {
@@ -7892,9 +7892,9 @@ var require_valid = __commonJS({
   }
 });
 
-// node_modules/semver/functions/clean.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/clean.js
 var require_clean = __commonJS({
-  "node_modules/semver/functions/clean.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/clean.js"(exports2, module2) {
     "use strict";
     var parse6 = require_parse();
     var clean = (version3, options) => {
@@ -7905,9 +7905,9 @@ var require_clean = __commonJS({
   }
 });
 
-// node_modules/semver/functions/inc.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/inc.js
 var require_inc = __commonJS({
-  "node_modules/semver/functions/inc.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/inc.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var inc = (version3, release, options, identifier, identifierBase) => {
@@ -7929,9 +7929,9 @@ var require_inc = __commonJS({
   }
 });
 
-// node_modules/semver/functions/diff.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/diff.js
 var require_diff = __commonJS({
-  "node_modules/semver/functions/diff.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/diff.js"(exports2, module2) {
     "use strict";
     var parse6 = require_parse();
     var diff = (version1, version22) => {
@@ -7973,9 +7973,9 @@ var require_diff = __commonJS({
   }
 });
 
-// node_modules/semver/functions/major.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/major.js
 var require_major = __commonJS({
-  "node_modules/semver/functions/major.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/major.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var major = (a, loose) => new SemVer(a, loose).major;
@@ -7983,9 +7983,9 @@ var require_major = __commonJS({
   }
 });
 
-// node_modules/semver/functions/minor.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/minor.js
 var require_minor = __commonJS({
-  "node_modules/semver/functions/minor.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/minor.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var minor = (a, loose) => new SemVer(a, loose).minor;
@@ -7993,9 +7993,9 @@ var require_minor = __commonJS({
   }
 });
 
-// node_modules/semver/functions/patch.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/patch.js
 var require_patch = __commonJS({
-  "node_modules/semver/functions/patch.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/patch.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var patch = (a, loose) => new SemVer(a, loose).patch;
@@ -8003,9 +8003,9 @@ var require_patch = __commonJS({
   }
 });
 
-// node_modules/semver/functions/prerelease.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/prerelease.js
 var require_prerelease = __commonJS({
-  "node_modules/semver/functions/prerelease.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/prerelease.js"(exports2, module2) {
     "use strict";
     var parse6 = require_parse();
     var prerelease = (version3, options) => {
@@ -8016,9 +8016,9 @@ var require_prerelease = __commonJS({
   }
 });
 
-// node_modules/semver/functions/compare.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare.js
 var require_compare = __commonJS({
-  "node_modules/semver/functions/compare.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
@@ -8026,9 +8026,9 @@ var require_compare = __commonJS({
   }
 });
 
-// node_modules/semver/functions/rcompare.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/rcompare.js
 var require_rcompare = __commonJS({
-  "node_modules/semver/functions/rcompare.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/rcompare.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var rcompare = (a, b, loose) => compare(b, a, loose);
@@ -8036,9 +8036,9 @@ var require_rcompare = __commonJS({
   }
 });
 
-// node_modules/semver/functions/compare-loose.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare-loose.js
 var require_compare_loose = __commonJS({
-  "node_modules/semver/functions/compare-loose.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare-loose.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var compareLoose = (a, b) => compare(a, b, true);
@@ -8046,9 +8046,9 @@ var require_compare_loose = __commonJS({
   }
 });
 
-// node_modules/semver/functions/compare-build.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare-build.js
 var require_compare_build = __commonJS({
-  "node_modules/semver/functions/compare-build.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/compare-build.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var compareBuild = (a, b, loose) => {
@@ -8060,9 +8060,9 @@ var require_compare_build = __commonJS({
   }
 });
 
-// node_modules/semver/functions/sort.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/sort.js
 var require_sort = __commonJS({
-  "node_modules/semver/functions/sort.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/sort.js"(exports2, module2) {
     "use strict";
     var compareBuild = require_compare_build();
     var sort = (list2, loose) => list2.sort((a, b) => compareBuild(a, b, loose));
@@ -8070,9 +8070,9 @@ var require_sort = __commonJS({
   }
 });
 
-// node_modules/semver/functions/rsort.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/rsort.js
 var require_rsort = __commonJS({
-  "node_modules/semver/functions/rsort.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/rsort.js"(exports2, module2) {
     "use strict";
     var compareBuild = require_compare_build();
     var rsort = (list2, loose) => list2.sort((a, b) => compareBuild(b, a, loose));
@@ -8080,9 +8080,9 @@ var require_rsort = __commonJS({
   }
 });
 
-// node_modules/semver/functions/gt.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/gt.js
 var require_gt = __commonJS({
-  "node_modules/semver/functions/gt.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/gt.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var gt = (a, b, loose) => compare(a, b, loose) > 0;
@@ -8090,9 +8090,9 @@ var require_gt = __commonJS({
   }
 });
 
-// node_modules/semver/functions/lt.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/lt.js
 var require_lt = __commonJS({
-  "node_modules/semver/functions/lt.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/lt.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var lt = (a, b, loose) => compare(a, b, loose) < 0;
@@ -8100,9 +8100,9 @@ var require_lt = __commonJS({
   }
 });
 
-// node_modules/semver/functions/eq.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/eq.js
 var require_eq = __commonJS({
-  "node_modules/semver/functions/eq.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/eq.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var eq = (a, b, loose) => compare(a, b, loose) === 0;
@@ -8110,9 +8110,9 @@ var require_eq = __commonJS({
   }
 });
 
-// node_modules/semver/functions/neq.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/neq.js
 var require_neq = __commonJS({
-  "node_modules/semver/functions/neq.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/neq.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var neq = (a, b, loose) => compare(a, b, loose) !== 0;
@@ -8120,9 +8120,9 @@ var require_neq = __commonJS({
   }
 });
 
-// node_modules/semver/functions/gte.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/gte.js
 var require_gte = __commonJS({
-  "node_modules/semver/functions/gte.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/gte.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var gte = (a, b, loose) => compare(a, b, loose) >= 0;
@@ -8130,9 +8130,9 @@ var require_gte = __commonJS({
   }
 });
 
-// node_modules/semver/functions/lte.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/lte.js
 var require_lte = __commonJS({
-  "node_modules/semver/functions/lte.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/lte.js"(exports2, module2) {
     "use strict";
     var compare = require_compare();
     var lte = (a, b, loose) => compare(a, b, loose) <= 0;
@@ -8140,9 +8140,9 @@ var require_lte = __commonJS({
   }
 });
 
-// node_modules/semver/functions/cmp.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/cmp.js
 var require_cmp = __commonJS({
-  "node_modules/semver/functions/cmp.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/cmp.js"(exports2, module2) {
     "use strict";
     var eq = require_eq();
     var neq = require_neq();
@@ -8190,9 +8190,9 @@ var require_cmp = __commonJS({
   }
 });
 
-// node_modules/semver/functions/coerce.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/coerce.js
 var require_coerce = __commonJS({
-  "node_modules/semver/functions/coerce.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/coerce.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var parse6 = require_parse();
@@ -8236,9 +8236,9 @@ var require_coerce = __commonJS({
   }
 });
 
-// node_modules/semver/functions/truncate.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/truncate.js
 var require_truncate = __commonJS({
-  "node_modules/semver/functions/truncate.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/truncate.js"(exports2, module2) {
     "use strict";
     var parse6 = require_parse();
     var constants = require_constants();
@@ -8277,9 +8277,9 @@ var require_truncate = __commonJS({
   }
 });
 
-// node_modules/semver/internal/lrucache.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/lrucache.js
 var require_lrucache = __commonJS({
-  "node_modules/semver/internal/lrucache.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/lrucache.js"(exports2, module2) {
     "use strict";
     var LRUCache = class {
       constructor() {
@@ -8315,9 +8315,9 @@ var require_lrucache = __commonJS({
   }
 });
 
-// node_modules/semver/internal/trim-comparator-whitespace.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/trim-comparator-whitespace.js
 var require_trim_comparator_whitespace = __commonJS({
-  "node_modules/semver/internal/trim-comparator-whitespace.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/internal/trim-comparator-whitespace.js"(exports2, module2) {
     "use strict";
     var {
       MAX_LENGTH,
@@ -8506,9 +8506,9 @@ var require_trim_comparator_whitespace = __commonJS({
   }
 });
 
-// node_modules/semver/classes/range.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/range.js
 var require_range = __commonJS({
-  "node_modules/semver/classes/range.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/range.js"(exports2, module2) {
     "use strict";
     var SPACE_CHARACTERS = /\s+/g;
     var Range = class _Range {
@@ -8891,9 +8891,9 @@ var require_range = __commonJS({
   }
 });
 
-// node_modules/semver/classes/comparator.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/comparator.js
 var require_comparator = __commonJS({
-  "node_modules/semver/classes/comparator.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/classes/comparator.js"(exports2, module2) {
     "use strict";
     var ANY = /* @__PURE__ */ Symbol("SemVer ANY");
     var Comparator = class _Comparator {
@@ -9004,9 +9004,9 @@ var require_comparator = __commonJS({
   }
 });
 
-// node_modules/semver/functions/satisfies.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/satisfies.js
 var require_satisfies = __commonJS({
-  "node_modules/semver/functions/satisfies.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/functions/satisfies.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var satisfies = (version3, range, options) => {
@@ -9021,9 +9021,9 @@ var require_satisfies = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/to-comparators.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/to-comparators.js
 var require_to_comparators = __commonJS({
-  "node_modules/semver/ranges/to-comparators.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/to-comparators.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
@@ -9031,9 +9031,9 @@ var require_to_comparators = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/max-satisfying.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/max-satisfying.js
 var require_max_satisfying = __commonJS({
-  "node_modules/semver/ranges/max-satisfying.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/max-satisfying.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -9060,9 +9060,9 @@ var require_max_satisfying = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/min-satisfying.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/min-satisfying.js
 var require_min_satisfying = __commonJS({
-  "node_modules/semver/ranges/min-satisfying.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/min-satisfying.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -9089,9 +9089,9 @@ var require_min_satisfying = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/min-version.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/min-version.js
 var require_min_version = __commonJS({
-  "node_modules/semver/ranges/min-version.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/min-version.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -9148,9 +9148,9 @@ var require_min_version = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/valid.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/valid.js
 var require_valid2 = __commonJS({
-  "node_modules/semver/ranges/valid.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/valid.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var validRange = (range, options) => {
@@ -9164,9 +9164,9 @@ var require_valid2 = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/outside.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/outside.js
 var require_outside = __commonJS({
-  "node_modules/semver/ranges/outside.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/outside.js"(exports2, module2) {
     "use strict";
     var SemVer = require_semver();
     var Comparator = require_comparator();
@@ -9233,9 +9233,9 @@ var require_outside = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/gtr.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/gtr.js
 var require_gtr = __commonJS({
-  "node_modules/semver/ranges/gtr.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/gtr.js"(exports2, module2) {
     "use strict";
     var outside = require_outside();
     var gtr = (version3, range, options) => outside(version3, range, ">", options);
@@ -9243,9 +9243,9 @@ var require_gtr = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/ltr.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/ltr.js
 var require_ltr = __commonJS({
-  "node_modules/semver/ranges/ltr.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/ltr.js"(exports2, module2) {
     "use strict";
     var outside = require_outside();
     var ltr = (version3, range, options) => outside(version3, range, "<", options);
@@ -9253,9 +9253,9 @@ var require_ltr = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/intersects.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/intersects.js
 var require_intersects = __commonJS({
-  "node_modules/semver/ranges/intersects.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/intersects.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var intersects = (r1, r2, options) => {
@@ -9267,9 +9267,9 @@ var require_intersects = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/simplify.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/simplify.js
 var require_simplify = __commonJS({
-  "node_modules/semver/ranges/simplify.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/simplify.js"(exports2, module2) {
     "use strict";
     var satisfies = require_satisfies();
     var compare = require_compare();
@@ -9317,9 +9317,9 @@ var require_simplify = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/subset.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/subset.js
 var require_subset = __commonJS({
-  "node_modules/semver/ranges/subset.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/ranges/subset.js"(exports2, module2) {
     "use strict";
     var Range = require_range();
     var Comparator = require_comparator();
@@ -9479,9 +9479,9 @@ var require_subset = __commonJS({
   }
 });
 
-// node_modules/semver/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/index.js
 var require_semver2 = __commonJS({
-  "node_modules/semver/index.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/semver/index.js"(exports2, module2) {
     "use strict";
     var internalRe = require_re();
     var constants = require_constants();
@@ -9576,9 +9576,9 @@ var require_semver2 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/codegen/code.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS({
-  "node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.regexpCode = exports2.getEsmExportName = exports2.getProperty = exports2.safeStringify = exports2.stringify = exports2.strConcat = exports2.addCodeArg = exports2.str = exports2._ = exports2.nil = exports2._Code = exports2.Name = exports2.IDENTIFIER = exports2._CodeOrName = void 0;
@@ -9730,9 +9730,9 @@ var require_code = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/codegen/scope.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS({
-  "node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/scope.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ValueScope = exports2.ValueScopeName = exports2.Scope = exports2.varKinds = exports2.UsedValueState = void 0;
@@ -9875,9 +9875,9 @@ var require_scope = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/codegen/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS({
-  "node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/codegen/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.or = exports2.and = exports2.not = exports2.CodeGen = exports2.operators = exports2.varKinds = exports2.ValueScopeName = exports2.ValueScope = exports2.Scope = exports2.Name = exports2.regexpCode = exports2.stringify = exports2.getProperty = exports2.nil = exports2.strConcat = exports2.str = exports2._ = void 0;
@@ -10595,9 +10595,9 @@ var require_codegen = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/util.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS({
-  "node_modules/ajv/dist/compile/util.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/util.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.checkStrictMode = exports2.getErrorPath = exports2.Type = exports2.useFunc = exports2.setEvaluated = exports2.evaluatedPropsToName = exports2.mergeEvaluated = exports2.eachItem = exports2.unescapeJsonPointer = exports2.escapeJsonPointer = exports2.escapeFragment = exports2.unescapeFragment = exports2.schemaRefOrVal = exports2.schemaHasRulesButRef = exports2.schemaHasRules = exports2.checkUnknownRules = exports2.alwaysValidSchema = exports2.toHash = void 0;
@@ -10762,9 +10762,9 @@ var require_util = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/names.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS({
-  "node_modules/ajv/dist/compile/names.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/names.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -10801,9 +10801,9 @@ var require_names = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/errors.js
 var require_errors2 = __commonJS({
-  "node_modules/ajv/dist/compile/errors.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/errors.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendErrors = exports2.resetErrorsCount = exports2.reportExtraError = exports2.reportError = exports2.keyword$DataError = exports2.keywordError = void 0;
@@ -10923,9 +10923,9 @@ var require_errors2 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/boolSchema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS({
-  "node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/boolSchema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.boolOrEmptySchema = exports2.topBoolOrEmptySchema = void 0;
@@ -10974,9 +10974,9 @@ var require_boolSchema = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/rules.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS({
-  "node_modules/ajv/dist/compile/rules.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/rules.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getRules = exports2.isJSONType = void 0;
@@ -11005,9 +11005,9 @@ var require_rules = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/applicability.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS({
-  "node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/applicability.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.shouldUseRule = exports2.shouldUseGroup = exports2.schemaHasRulesForType = void 0;
@@ -11028,9 +11028,9 @@ var require_applicability = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/dataType.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS({
-  "node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/dataType.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.reportTypeError = exports2.checkDataTypes = exports2.checkDataType = exports2.coerceAndCheckDataType = exports2.getJSONTypes = exports2.getSchemaTypes = exports2.DataType = void 0;
@@ -11212,9 +11212,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/defaults.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS({
-  "node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/defaults.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.assignDefaults = void 0;
@@ -11249,9 +11249,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/code.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/code.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/code.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateUnion = exports2.validateArray = exports2.usePattern = exports2.callValidateCode = exports2.schemaProperties = exports2.allSchemaProperties = exports2.noPropertyInData = exports2.propertyInData = exports2.isOwnProperty = exports2.hasPropFunc = exports2.reportMissingProp = exports2.checkMissingProp = exports2.checkReportMissingProp = void 0;
@@ -11382,9 +11382,9 @@ var require_code2 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/keyword.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS({
-  "node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/keyword.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateKeywordUsage = exports2.validSchemaType = exports2.funcKeywordCode = exports2.macroKeywordCode = void 0;
@@ -11500,9 +11500,9 @@ var require_keyword = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/subschema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS({
-  "node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/subschema.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.extendSubschemaMode = exports2.extendSubschemaData = exports2.getSubschema = void 0;
@@ -11583,9 +11583,9 @@ var require_subschema = __commonJS({
   }
 });
 
-// node_modules/fast-deep-equal/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS({
-  "node_modules/fast-deep-equal/index.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-deep-equal/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function equal(a, b) {
       if (a === b) return true;
@@ -11618,9 +11618,9 @@ var require_fast_deep_equal = __commonJS({
   }
 });
 
-// node_modules/json-schema-traverse/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS({
-  "node_modules/json-schema-traverse/index.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/json-schema-traverse/index.js"(exports2, module2) {
     "use strict";
     var traverse = module2.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
@@ -11706,9 +11706,9 @@ var require_json_schema_traverse = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/resolve.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS({
-  "node_modules/ajv/dist/compile/resolve.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/resolve.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getSchemaRefs = exports2.resolveUrl = exports2.normalizeId = exports2._getFullPath = exports2.getFullPath = exports2.inlineRef = void 0;
@@ -11862,9 +11862,9 @@ var require_resolve = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/validate/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS({
-  "node_modules/ajv/dist/compile/validate/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/validate/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.getData = exports2.KeywordCxt = exports2.validateFunctionCode = void 0;
@@ -12370,9 +12370,9 @@ var require_validate = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/runtime/validation_error.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS({
-  "node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/validation_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var ValidationError = class extends Error {
@@ -12386,9 +12386,9 @@ var require_validation_error = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/ref_error.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS({
-  "node_modules/ajv/dist/compile/ref_error.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/ref_error.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var resolve_1 = require_resolve();
@@ -12403,9 +12403,9 @@ var require_ref_error = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/compile/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS({
-  "node_modules/ajv/dist/compile/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/compile/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.resolveSchema = exports2.getCompilingSchema = exports2.resolveRef = exports2.compileSchema = exports2.SchemaEnv = void 0;
@@ -12627,9 +12627,9 @@ var require_compile = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/refs/data.json
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS({
-  "node_modules/ajv/dist/refs/data.json"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/refs/data.json"(exports2, module2) {
     module2.exports = {
       $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
       description: "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -12646,9 +12646,9 @@ var require_data = __commonJS({
   }
 });
 
-// node_modules/fast-uri/lib/utils.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS({
-  "node_modules/fast-uri/lib/utils.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/lib/utils.js"(exports2, module2) {
     "use strict";
     var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
     var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -13180,9 +13180,9 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/fast-uri/lib/schemes.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS({
-  "node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/lib/schemes.js"(exports2, module2) {
     "use strict";
     var { isUUID } = require_utils();
     var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -13391,9 +13391,9 @@ var require_schemes = __commonJS({
   }
 });
 
-// node_modules/fast-uri/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS({
-  "node_modules/fast-uri/index.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/fast-uri/index.js"(exports2, module2) {
     "use strict";
     var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
     var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -13821,9 +13821,9 @@ var require_fast_uri = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/runtime/uri.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS({
-  "node_modules/ajv/dist/runtime/uri.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/uri.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var uri = require_fast_uri();
@@ -13832,9 +13832,9 @@ var require_uri = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/core.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/core.js
 var require_core = __commonJS({
-  "node_modules/ajv/dist/core.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/core.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = void 0;
@@ -14443,9 +14443,9 @@ var require_core = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/core/id.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS({
-  "node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/id.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var def = {
@@ -14458,9 +14458,9 @@ var require_id = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/core/ref.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS({
-  "node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/ref.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.callRef = exports2.getValidate = void 0;
@@ -14580,9 +14580,9 @@ var require_ref = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/core/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/core/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var id_1 = require_id();
@@ -14601,9 +14601,9 @@ var require_core2 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitNumber.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14633,9 +14633,9 @@ var require_limitNumber = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/multipleOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14661,9 +14661,9 @@ var require_multipleOf = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/runtime/ucs2length.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS({
-  "node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/ucs2length.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     function ucs2length(str2) {
@@ -14687,9 +14687,9 @@ var require_ucs2length = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitLength.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14719,9 +14719,9 @@ var require_limitLength = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/pattern.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/pattern.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -14756,9 +14756,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14785,9 +14785,9 @@ var require_limitProperties = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/required.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/required.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -14867,9 +14867,9 @@ var require_required = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/limitItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -14896,9 +14896,9 @@ var require_limitItems = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/runtime/equal.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS({
-  "node_modules/ajv/dist/runtime/equal.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/runtime/equal.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var equal = require_fast_deep_equal();
@@ -14907,9 +14907,9 @@ var require_equal = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var dataType_1 = require_dataType();
@@ -14974,9 +14974,9 @@ var require_uniqueItems = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/const.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/const.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15003,9 +15003,9 @@ var require_const = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/enum.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/enum.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15052,9 +15052,9 @@ var require_enum = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/validation/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS({
-  "node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/validation/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var limitNumber_1 = require_limitNumber();
@@ -15090,9 +15090,9 @@ var require_validation = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateAdditionalItems = void 0;
@@ -15143,9 +15143,9 @@ var require_additionalItems = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/items.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/items.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateTuple = void 0;
@@ -15200,9 +15200,9 @@ var require_items = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var items_1 = require_items();
@@ -15217,9 +15217,9 @@ var require_prefixItems = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/items2020.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15252,9 +15252,9 @@ var require_items2020 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/contains.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/contains.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15346,9 +15346,9 @@ var require_contains = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/dependencies.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.validateSchemaDeps = exports2.validatePropertyDeps = exports2.error = void 0;
@@ -15440,9 +15440,9 @@ var require_dependencies = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15483,9 +15483,9 @@ var require_propertyNames = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15589,9 +15589,9 @@ var require_additionalProperties = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/properties.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/properties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var validate_1 = require_validate();
@@ -15647,9 +15647,9 @@ var require_properties = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15721,9 +15721,9 @@ var require_patternProperties = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/not.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/not.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15752,9 +15752,9 @@ var require_not = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/anyOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var code_1 = require_code2();
@@ -15769,9 +15769,9 @@ var require_anyOf = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/oneOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15827,9 +15827,9 @@ var require_oneOf = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/allOf.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15854,9 +15854,9 @@ var require_allOf = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/if.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/if.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -15923,9 +15923,9 @@ var require_if = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/thenElse.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var util_1 = require_util();
@@ -15941,9 +15941,9 @@ var require_thenElse = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/applicator/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS({
-  "node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/applicator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var additionalItems_1 = require_additionalItems();
@@ -15989,9 +15989,9 @@ var require_applicator = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/format/format.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS({
-  "node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/format/format.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -16079,9 +16079,9 @@ var require_format = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/format/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/format/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var format_1 = require_format();
@@ -16090,9 +16090,9 @@ var require_format2 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/metadata.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS({
-  "node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/metadata.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.contentVocabulary = exports2.metadataVocabulary = void 0;
@@ -16113,9 +16113,9 @@ var require_metadata = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/draft7.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS({
-  "node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/draft7.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var core_1 = require_core2();
@@ -16135,9 +16135,9 @@ var require_draft7 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/discriminator/types.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS({
-  "node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/discriminator/types.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.DiscrError = void 0;
@@ -16149,9 +16149,9 @@ var require_types = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/vocabularies/discriminator/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS({
-  "node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/vocabularies/discriminator/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var codegen_1 = require_codegen();
@@ -16254,9 +16254,9 @@ var require_discriminator = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/refs/json-schema-draft-07.json
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS({
-  "node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/refs/json-schema-draft-07.json"(exports2, module2) {
     module2.exports = {
       $schema: "http://json-schema.org/draft-07/schema#",
       $id: "http://json-schema.org/draft-07/schema#",
@@ -16411,9 +16411,9 @@ var require_json_schema_draft_07 = __commonJS({
   }
 });
 
-// node_modules/ajv/dist/ajv.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS({
-  "node_modules/ajv/dist/ajv.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv/dist/ajv.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.MissingRefError = exports2.ValidationError = exports2.CodeGen = exports2.Name = exports2.nil = exports2.stringify = exports2.str = exports2._ = exports2.KeywordCxt = exports2.Ajv = void 0;
@@ -16481,9 +16481,9 @@ var require_ajv = __commonJS({
   }
 });
 
-// node_modules/ajv-formats/dist/formats.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS({
-  "node_modules/ajv-formats/dist/formats.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/formats.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatNames = exports2.fastFormats = exports2.fullFormats = void 0;
@@ -16684,9 +16684,9 @@ var require_formats = __commonJS({
   }
 });
 
-// node_modules/ajv-formats/dist/limit.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS({
-  "node_modules/ajv-formats/dist/limit.js"(exports2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/limit.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.formatLimitDefinition = void 0;
@@ -16756,9 +16756,9 @@ var require_limit = __commonJS({
   }
 });
 
-// node_modules/ajv-formats/dist/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/index.js
 var require_dist2 = __commonJS({
-  "node_modules/ajv-formats/dist/index.js"(exports2, module2) {
+  "../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/ajv-formats/dist/index.js"(exports2, module2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     var formats_1 = require_formats();
@@ -16798,7 +16798,7 @@ var require_dist2 = __commonJS({
   }
 });
 
-// ../../node_modules/zod/v4/classic/external.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -17061,7 +17061,7 @@ __export(external_exports, {
   xor: () => xor
 });
 
-// ../../node_modules/zod/v4/core/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -17378,7 +17378,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 
-// ../../node_modules/zod/v4/core/util.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -18234,7 +18234,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../node_modules/zod/v4/core/core.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/core.js
 var _a;
 var NEVER = /* @__PURE__ */ Object.freeze({
   status: "aborted"
@@ -18356,7 +18356,7 @@ function config(newConfig) {
   return globalConfig;
 }
 
-// ../../node_modules/zod/v4/core/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -18548,7 +18548,7 @@ function prettifyError(error63) {
   return lines.join("\n");
 }
 
-// ../../node_modules/zod/v4/core/parse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -18708,7 +18708,7 @@ var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
 };
 var safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync($ZodRealError);
 
-// ../../node_modules/zod/v4/core/regexes.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -18880,7 +18880,7 @@ var sha512_hex = /^[0-9a-fA-F]{128}$/;
 var sha512_base64 = /* @__PURE__ */ fixedBase64(86, "==");
 var sha512_base64url = /* @__PURE__ */ fixedBase64url(86);
 
-// ../../node_modules/zod/v4/core/checks.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a5;
   inst._zod ?? (inst._zod = {});
@@ -19356,7 +19356,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../node_modules/zod/v4/core/doc.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/doc.js
 var Doc = class {
   constructor(args = [], closed2 = {}) {
     this.content = [];
@@ -19397,14 +19397,14 @@ ${content.join("\n")}
   }
 };
 
-// ../../node_modules/zod/v4/core/versions.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../node_modules/zod/v4/core/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a5;
   inst ?? (inst = {});
@@ -21846,7 +21846,7 @@ function handleRefineResult(result, payload, input2, inst) {
   }
 }
 
-// ../../node_modules/zod/v4/core/memoizer.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -22123,7 +22123,7 @@ function isBackEdge(ctx, value) {
   return backEdges !== void 0 && isRef(value) && backEdges.has(value);
 }
 
-// ../../node_modules/zod/v4/locales/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -22191,7 +22191,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 
-// ../../node_modules/zod/v4/locales/ar.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ar.js
 var error = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0641", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
@@ -22303,7 +22303,7 @@ function ar_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/az.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/az.js
 var error2 = () => {
   const Sizable = {
     string: { unit: "simvol", verb: "olmal\u0131d\u0131r" },
@@ -22414,7 +22414,7 @@ function az_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/be.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -22583,7 +22583,7 @@ function be_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/bg.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/bg.js
 var error4 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
@@ -22709,7 +22709,7 @@ function bg_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/bn.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/bn.js
 var error5 = () => {
   const Sizable = {
     string: { unit: "\u0985\u0995\u09CD\u09B7\u09B0", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
@@ -22823,7 +22823,7 @@ function bn_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ca.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ca.js
 var error6 = () => {
   const Sizable = {
     string: { unit: "car\xE0cters", verb: "contenir" },
@@ -22937,7 +22937,7 @@ function ca_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ckb.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ckb.js
 var error7 = () => {
   const Sizable = {
     string: { unit: "\u067E\u06CC\u062A", verb: "\u0628\u06CE\u062A" },
@@ -23070,7 +23070,7 @@ function ckb_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/cs.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/cs.js
 var error8 = () => {
   const Sizable = {
     string: { unit: "znak\u016F", verb: "m\xEDt" },
@@ -23187,7 +23187,7 @@ function cs_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/da.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/da.js
 var error9 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "havde" },
@@ -23308,7 +23308,7 @@ function da_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/de.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/de.js
 var error10 = () => {
   const Sizable = {
     string: { unit: "Zeichen", verb: "zu haben" },
@@ -23422,7 +23422,7 @@ function de_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/el.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/el.js
 var error11 = () => {
   const Sizable = {
     string: { unit: "\u03C7\u03B1\u03C1\u03B1\u03BA\u03C4\u03AE\u03C1\u03B5\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
@@ -23535,7 +23535,7 @@ function el_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/en.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/en.js
 var error12 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -23660,7 +23660,7 @@ function en_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/eo.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/eo.js
 var error13 = () => {
   const Sizable = {
     string: { unit: "karaktrojn", verb: "havi" },
@@ -23775,7 +23775,7 @@ function eo_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/es.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/es.js
 var error14 = () => {
   const Sizable = {
     string: { unit: "caracteres", verb: "tener" },
@@ -23912,7 +23912,7 @@ function es_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/fa.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/fa.js
 var error15 = () => {
   const Sizable = {
     string: { unit: "\u06A9\u0627\u0631\u0627\u06A9\u062A\u0631", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
@@ -24032,7 +24032,7 @@ function fa_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/fi.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/fi.js
 var error16 = () => {
   const Sizable = {
     string: { unit: "merkki\xE4", subject: "merkkijonon" },
@@ -24150,7 +24150,7 @@ function fi_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/fr.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/fr.js
 var error17 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -24280,7 +24280,7 @@ function fr_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/fr-CA.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/fr-CA.js
 var error18 = () => {
   const Sizable = {
     string: { unit: "caract\xE8res", verb: "avoir" },
@@ -24393,7 +24393,7 @@ function fr_CA_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/gu.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/gu.js
 var error19 = () => {
   const Sizable = {
     string: { unit: "\u0A85\u0A95\u0ACD\u0AB7\u0AB0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
@@ -24507,7 +24507,7 @@ function gu_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/he.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/he.js
 var error20 = () => {
   const TypeNames = {
     string: { label: "\u05DE\u05D7\u05E8\u05D5\u05D6\u05EA", gender: "f" },
@@ -24709,7 +24709,7 @@ function he_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/hi.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/hi.js
 var error21 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
@@ -24821,7 +24821,7 @@ function hi_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/hr.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/hr.js
 var error22 = () => {
   const Sizable = {
     string: { unit: "znakova", verb: "imati" },
@@ -24948,7 +24948,7 @@ function hr_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/hu.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/hu.js
 var error23 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "legyen" },
@@ -25062,7 +25062,7 @@ function hu_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/hy.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -25221,7 +25221,7 @@ function hy_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/id.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/id.js
 var error25 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "memiliki" },
@@ -25333,7 +25333,7 @@ function id_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/is.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/is.js
 var error26 = () => {
   const Sizable = {
     string: { unit: "stafi", verb: "a\xF0 hafa" },
@@ -25448,7 +25448,7 @@ function is_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/it.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/it.js
 var error27 = () => {
   const Sizable = {
     string: { unit: "caratteri", verb: "avere" },
@@ -25562,7 +25562,7 @@ function it_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ja.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ja.js
 var error28 = () => {
   const Sizable = {
     string: { unit: "\u6587\u5B57", verb: "\u3067\u3042\u308B" },
@@ -25675,7 +25675,7 @@ function ja_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ka.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ka.js
 var error29 = () => {
   const Sizable = {
     string: { unit: "\u10E1\u10D8\u10DB\u10D1\u10DD\u10DA\u10DD", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
@@ -25793,7 +25793,7 @@ function ka_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/km.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/km.js
 var error30 = () => {
   const Sizable = {
     string: { unit: "\u178F\u17BD\u17A2\u1780\u17D2\u179F\u179A", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
@@ -25909,12 +25909,12 @@ function km_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/kh.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 
-// ../../node_modules/zod/v4/locales/kn.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/kn.js
 var error31 = () => {
   const Sizable = {
     string: { unit: "\u0C85\u0C95\u0CCD\u0CB7\u0CB0\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
@@ -26030,7 +26030,7 @@ function kn_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ko.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ko.js
 var error32 = () => {
   const Sizable = {
     string: { unit: "\uBB38\uC790", verb: "to have" },
@@ -26147,7 +26147,7 @@ function ko_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/lt.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/lt.js
 var capitalizeFirstCharacter = (text3) => {
   return text3.charAt(0).toUpperCase() + text3.slice(1);
 };
@@ -26355,7 +26355,7 @@ function lt_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/mk.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/mk.js
 var error34 = () => {
   const Sizable = {
     string: { unit: "\u0437\u043D\u0430\u0446\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
@@ -26470,7 +26470,7 @@ function mk_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ms.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ms.js
 var error35 = () => {
   const Sizable = {
     string: { unit: "aksara", verb: "mempunyai" },
@@ -26583,7 +26583,7 @@ function ms_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ne.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ne.js
 var error36 = () => {
   const Sizable = {
     string: { unit: "\u0905\u0915\u094D\u0937\u0930", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
@@ -26695,7 +26695,7 @@ function ne_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/nl.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/nl.js
 var error37 = () => {
   const Sizable = {
     string: { unit: "tekens", verb: "heeft" },
@@ -26811,7 +26811,7 @@ function nl_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/nn.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/nn.js
 var error38 = () => {
   const Sizable = {
     string: { unit: "teikn", verb: "\xE5 ha" },
@@ -26925,7 +26925,7 @@ function nn_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/no.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/no.js
 var error39 = () => {
   const Sizable = {
     string: { unit: "tegn", verb: "\xE5 ha" },
@@ -27039,7 +27039,7 @@ function no_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ota.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ota.js
 var error40 = () => {
   const Sizable = {
     string: { unit: "harf", verb: "olmal\u0131d\u0131r" },
@@ -27154,7 +27154,7 @@ function ota_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ps.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ps.js
 var error41 = () => {
   const Sizable = {
     string: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
@@ -27274,7 +27274,7 @@ function ps_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/pl.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/pl.js
 var error42 = () => {
   const Sizable = {
     string: { unit: "znak\xF3w", verb: "mie\u0107" },
@@ -27389,7 +27389,7 @@ function pl_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/pt.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/pt.js
 var error43 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -27533,7 +27533,7 @@ function pt_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/pt-BR.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/pt-BR.js
 var error44 = () => {
   const Sizable = {
     string: { unit: "caracteres" },
@@ -27678,7 +27678,7 @@ function pt_BR_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ro.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ro.js
 var error45 = () => {
   const Sizable = {
     string: { unit: "caractere", verb: "s\u0103 aib\u0103" },
@@ -27801,7 +27801,7 @@ function ro_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ru.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -27970,7 +27970,7 @@ function ru_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/sk.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/sk.js
 var error47 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "ma\u0165" },
@@ -28087,7 +28087,7 @@ function sk_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/sl.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/sl.js
 var error48 = () => {
   const Sizable = {
     string: { unit: "znakov", verb: "imeti" },
@@ -28202,7 +28202,7 @@ function sl_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/sv.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/sv.js
 var error49 = () => {
   const Sizable = {
     string: { unit: "tecken", verb: "att ha" },
@@ -28318,7 +28318,7 @@ function sv_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ta.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ta.js
 var error50 = () => {
   const Sizable = {
     string: { unit: "\u0B8E\u0BB4\u0BC1\u0BA4\u0BCD\u0BA4\u0BC1\u0B95\u0BCD\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
@@ -28434,7 +28434,7 @@ function ta_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/tg.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/tg.js
 var error51 = () => {
   const Sizable = {
     string: { unit: "\u0430\u043B\u043E\u043C\u0430\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
@@ -28551,7 +28551,7 @@ function tg_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/th.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/th.js
 var error52 = () => {
   const Sizable = {
     string: { unit: "\u0E15\u0E31\u0E27\u0E2D\u0E31\u0E01\u0E29\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
@@ -28667,7 +28667,7 @@ function th_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/tk.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/tk.js
 var error53 = () => {
   const Sizable = {
     string: { unit: "simwol", verb: "bolmaly" },
@@ -28775,7 +28775,7 @@ function tk_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/tr.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/tr.js
 var error54 = () => {
   const Sizable = {
     string: { unit: "karakter", verb: "olmal\u0131" },
@@ -28886,7 +28886,7 @@ function tr_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/uk.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/uk.js
 var error55 = () => {
   const Sizable = {
     string: { unit: "\u0441\u0438\u043C\u0432\u043E\u043B\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
@@ -29000,12 +29000,12 @@ function uk_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/ua.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 
-// ../../node_modules/zod/v4/locales/ur.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/ur.js
 var error56 = () => {
   const Sizable = {
     string: { unit: "\u062D\u0631\u0648\u0641", verb: "\u06C1\u0648\u0646\u0627" },
@@ -29121,7 +29121,7 @@ function ur_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/uz.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/uz.js
 var error57 = () => {
   const Sizable = {
     string: { unit: "belgi", verb: "bo\u2018lishi kerak" },
@@ -29235,7 +29235,7 @@ function uz_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/vi.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/vi.js
 var error58 = () => {
   const Sizable = {
     string: { unit: "k\xFD t\u1EF1", verb: "c\xF3" },
@@ -29349,7 +29349,7 @@ function vi_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/zh-CN.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/zh-CN.js
 var error59 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u7B26", verb: "\u5305\u542B" },
@@ -29464,7 +29464,7 @@ function zh_CN_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/zh-TW.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/zh-TW.js
 var error60 = () => {
   const Sizable = {
     string: { unit: "\u5B57\u5143", verb: "\u64C1\u6709" },
@@ -29577,7 +29577,7 @@ function zh_TW_default() {
   };
 }
 
-// ../../node_modules/zod/v4/locales/yo.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/locales/yo.js
 var error61 = () => {
   const Sizable = {
     string: { unit: "\xE0mi", verb: "n\xED" },
@@ -29690,7 +29690,7 @@ function yo_default() {
   };
 }
 
-// ../../node_modules/zod/v4/core/registries.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/registries.js
 var _a2;
 var $output = /* @__PURE__ */ Symbol("ZodOutput");
 var $input = /* @__PURE__ */ Symbol("ZodInput");
@@ -29740,7 +29740,7 @@ function registry() {
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
 
-// ../../node_modules/zod/v4/core/compile.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/compile.js
 var INVALID = /* @__PURE__ */ Symbol.for("zod.compile.invalid");
 var FALLBACK_FLAG = /* @__PURE__ */ Symbol.for("zod.compile.fallback");
 var ZodCompileAsyncError = class extends Error {
@@ -31350,7 +31350,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
   return accessor;
 }
 
-// ../../node_modules/zod/v4/core/api.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -32409,7 +32409,7 @@ function _stringFormat(Class3, format, fnOrRegex, _params = {}) {
   return inst;
 }
 
-// ../../node_modules/zod/v4/core/to-json-schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -32939,7 +32939,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   return finalize(ctx, schema);
 };
 
-// ../../node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -33451,8 +33451,8 @@ function rewriteKeyNames(ctx) {
       bySchema.set(entry.schema, entry);
   }
   const rewrites = /* @__PURE__ */ new Map();
-  for (const record3 of pendingRecords.get(ctx) ?? []) {
-    const seen = ctx.seen.get(record3);
+  for (const record4 of pendingRecords.get(ctx) ?? []) {
+    const seen = ctx.seen.get(record4);
     const names = (seen?.def ?? seen?.schema)?.propertyNames;
     if (!names || names === true || rewrites.has(names))
       continue;
@@ -33687,7 +33687,7 @@ function toJSONSchema(input2, params) {
   return finalize(ctx, input2);
 }
 
-// ../../node_modules/zod/v4/core/json-schema-generator.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator = class {
   /** @deprecated Access via ctx instead */
   get metadataRegistry() {
@@ -33765,10 +33765,10 @@ var JSONSchemaGenerator = class {
   }
 };
 
-// ../../node_modules/zod/v4/core/json-schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 
-// ../../node_modules/zod/v4/classic/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -33949,7 +33949,7 @@ __export(schemas_exports2, {
   xor: () => xor
 });
 
-// ../../node_modules/zod/v4/classic/checks.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -33984,7 +33984,7 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 
-// ../../node_modules/zod/v4/classic/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -34030,7 +34030,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, void 0
   Parent: Error
 });
 
-// ../../node_modules/zod/v4/classic/parse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/parse.js
 var parse2 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse2 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -34044,7 +34044,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../node_modules/zod/v4/classic/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -35509,7 +35509,7 @@ function preprocess(fn, schema) {
   });
 }
 
-// ../../node_modules/zod/v4/classic/compat.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/compat.js
 var ZodIssueCode = {
   invalid_type: "invalid_type",
   too_big: "too_big",
@@ -35535,7 +35535,7 @@ var ZodFirstPartyTypeKind;
 /* @__PURE__ */ (function(ZodFirstPartyTypeKind3) {
 })(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
 
-// ../../node_modules/zod/v4/classic/iso.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -35560,7 +35560,7 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 
-// ../../node_modules/zod/v4/classic/from-json-schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/from-json-schema.js
 var z = {
   ...schemas_exports2,
   ...checks_exports2,
@@ -36293,7 +36293,7 @@ function fromJSONSchema(schema, params) {
   return convertSchema(normalized, ctx);
 }
 
-// ../../node_modules/zod/v4/core/visit.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/core/visit.js
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node3, rewritten) => {
@@ -36448,7 +36448,7 @@ function visit(schema, fnOrHandlers) {
   return run(schema);
 }
 
-// ../../node_modules/zod/v4/classic/deep-partial.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -36460,7 +36460,7 @@ function deepPartial(schema) {
   });
 }
 
-// ../../node_modules/zod/v4/classic/in-out.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -36490,7 +36490,7 @@ function output(schema) {
   });
 }
 
-// ../../node_modules/zod/v4/classic/coerce.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -36515,16 +36515,16 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 
-// ../../packages/kit-studio/dist/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-studio/dist/index.js
 var import_node_crypto4 = require("node:crypto");
 var import_node_path5 = require("node:path");
 var import_node_os6 = require("node:os");
 var import_node_fs3 = require("node:fs");
 
-// ../../packages/kit-node/dist/license/locale.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/locale.js
 var import_node_child_process = require("node:child_process");
 
-// ../../packages/kit-node/dist/license/context.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/context.js
 var env = (kit, name) => `${kit.config.envPrefix}_${name}`;
 async function storageStamp(storage) {
   try {
@@ -36596,7 +36596,7 @@ function createServiceContext(kit, storage, getOrigin, options) {
   return ctx;
 }
 
-// ../../packages/kit-node/dist/license/locale.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/locale.js
 var ZH_LOCALE_RE = /^zh(?:[-_.]|$)/i;
 var EN_LOCALE_RE = /^en(?:[-_.]|$)/i;
 var DOMESTIC_TIME_ZONE = /^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Beijing)|PRC)$/i;
@@ -36705,7 +36705,7 @@ function clientLocale(kit, _uiLocaleHint) {
   return detectOsLocale(kit);
 }
 
-// ../../packages/kit-core/dist/new-version.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/new-version.js
 var HOWS = /* @__PURE__ */ new Set(["harness", "command", "market", "reinstall"]);
 function parseNewVersion(raw) {
   const value = raw;
@@ -36716,11 +36716,66 @@ function parseNewVersion(raw) {
   return { version: value.version, how: value.how, ...typeof value.command === "string" && { command: value.command.slice(0, 200) } };
 }
 
-// ../../packages/kit-core/dist/host-policy.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/host-policy.js
 var NO_PURCHASE_HOSTS = /* @__PURE__ */ new Set(["codex", "chatgpt"]);
 var purchaseAllowed = (host) => !NO_PURCHASE_HOSTS.has((host ?? "").trim().toLowerCase());
 
-// ../../packages/kit-core/dist/promo.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/recommendation.js
+var record2 = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+var integer2 = (x, lo, hi) => typeof x === "number" && Number.isInteger(x) && x >= lo && x <= hi;
+var app = (x) => typeof x === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(x);
+function parseTrace(raw) {
+  if (!record2(raw) || !app(raw.source) || !integer2(raw.revision, 1, 2147483647) || !integer2(raw.pool, 1, 20) || typeof raw.probability !== "number" || !(raw.probability > 0 && raw.probability <= 1))
+    return;
+  const arm = raw.arm;
+  if (arm !== "control" && arm !== "holdout" && arm !== "ranked" && arm !== "explore")
+    return;
+  return { source: raw.source, revision: raw.revision, pool: raw.pool, probability: raw.probability, arm };
+}
+function parseRanking(raw, sanitize2) {
+  if (!record2(raw) || !integer2(raw.revision, 1, 2147483647) || !Array.isArray(raw.items) || raw.items.length > 10 || !integer2(raw.control, 0, 100) || !integer2(raw.holdout, 0, 100 - raw.control) || !integer2(raw.explore, 0, 30) || typeof raw.experiment !== "string" || !/^[a-z0-9][a-z0-9_-]{0,63}$/.test(raw.experiment))
+    return;
+  const mode = raw.mode;
+  if (mode !== "hybrid" && mode !== "smart" && mode !== "manual" && mode !== "fixed")
+    return;
+  const items = [];
+  const targets = /* @__PURE__ */ new Set();
+  for (const row of raw.items) {
+    if (!record2(row))
+      continue;
+    const [item] = sanitize2([row]);
+    if (!item || !item.id.startsWith("rr-") || !integer2(item.priority, 1, 100) || !item.placements?.length || targets.has(item.app))
+      continue;
+    targets.add(item.app);
+    const related = Array.isArray(row.related) ? row.related.filter(app).slice(0, 100) : [];
+    const bonus = {};
+    if (record2(row.bonus))
+      for (const [k, v] of Object.entries(row.bonus)) {
+        if (/^[a-z][a-z0-9_]{0,31}$/.test(k) && integer2(v, -30, 30))
+          bonus[k] = v;
+      }
+    items.push({ ...item, related, bonus });
+  }
+  if (items.length)
+    return {
+      mode,
+      revision: raw.revision,
+      experiment: raw.experiment,
+      control: raw.control,
+      holdout: raw.holdout,
+      explore: raw.explore,
+      items
+    };
+}
+function rankedScore(item, mode, slot, recent, now, shows) {
+  const weight = item.priority ?? 0;
+  if (mode === "fixed" || mode === "manual")
+    return weight;
+  const peers = item.related.filter((key) => recent[key] > 0 && recent[key] <= now && now - recent[key] < 30 * 864e5).length;
+  return weight * (mode === "smart" ? 0.35 : 1) + Math.min(24, peers * 8) + (item.bonus[slot] ?? 0) - Math.min(30, shows * 12);
+}
+
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/promo.js
 var PROMO_FLOORS = {
   popupIntervalDays: 1,
   inlineIntervalDays: 0.5,
@@ -36755,49 +36810,51 @@ function readPromoState(raw) {
   const state = emptyPromoState();
   if (!raw || typeof raw !== "object")
     return state;
-  const record3 = raw;
-  if (record3.disabled === true)
+  const record4 = raw;
+  if (record4.disabled === true)
     state.disabled = true;
-  if (finite(record3.firstSeen) && record3.firstSeen > 0)
-    state.firstSeen = record3.firstSeen;
-  if (record3.apps && typeof record3.apps === "object") {
-    for (const [app, on] of Object.entries(record3.apps)) {
-      if (APP.test(app) && on === true)
-        (state.apps ??= {})[app] = true;
+  if (finite(record4.firstSeen) && record4.firstSeen > 0)
+    state.firstSeen = record4.firstSeen;
+  if (record4.apps && typeof record4.apps === "object") {
+    for (const [app2, on] of Object.entries(record4.apps)) {
+      if (APP.test(app2) && on === true)
+        (state.apps ??= {})[app2] = true;
     }
   }
-  if (record3.used && typeof record3.used === "object") {
-    for (const [app, at] of Object.entries(record3.used)) {
-      if (APP.test(app) && finite(at) && at > 0)
-        (state.used ??= {})[app] = at;
+  if (record4.used && typeof record4.used === "object") {
+    for (const [app2, at] of Object.entries(record4.used)) {
+      if (APP.test(app2) && finite(at) && at > 0)
+        (state.used ??= {})[app2] = at;
     }
   }
-  if (record3.referrals && typeof record3.referrals === "object") {
-    for (const [app, value] of Object.entries(record3.referrals)) {
+  if (record4.referrals && typeof record4.referrals === "object") {
+    for (const [app2, value] of Object.entries(record4.referrals)) {
       const r = value;
-      if (!APP.test(app) || !r || typeof r !== "object" || typeof r.campaign !== "string" || !ID.test(r.campaign) || !finite(r.at))
+      if (!APP.test(app2) || !r || typeof r !== "object" || typeof r.campaign !== "string" || !ID.test(r.campaign) || !finite(r.at))
         continue;
-      (state.referrals ??= {})[app] = {
+      (state.referrals ??= {})[app2] = {
         campaign: r.campaign,
         at: r.at,
+        ...parseTrace(r.decision) && { decision: parseTrace(r.decision) },
+        ...typeof r.placement === "string" && PLACEMENT.test(r.placement) && { placement: r.placement },
         ...finite(r.version) && { version: r.version },
         ...typeof r.variant === "string" && TOKEN.test(r.variant) && { variant: r.variant },
         ...typeof r.from === "string" && APP.test(r.from) && { from: r.from }
       };
     }
   }
-  if (Array.isArray(record3.recent)) {
-    const recent = record3.recent.filter(finite).slice(-RECENT_KEEP);
+  if (Array.isArray(record4.recent)) {
+    const recent = record4.recent.filter(finite).slice(-RECENT_KEEP);
     if (recent.length)
       state.recent = recent;
   }
-  const last = record3.lastShown;
+  const last = record4.lastShown;
   for (const form of ["popup", "inline"]) {
     const at = last?.[form];
     if (finite(at))
       state.lastShown[form] = at;
   }
-  const items = record3.items;
+  const items = record4.items;
   if (items && typeof items === "object") {
     for (const [id, value] of Object.entries(items)) {
       if (!ID.test(id) || !value || typeof value !== "object")
@@ -37011,10 +37068,12 @@ function parsePromoManifest(raw) {
     return void 0;
   const ttl = finite(m.ttlSeconds) ? Math.min(MAX_TTL, Math.max(MIN_TTL, Math.floor(m.ttlSeconds))) : 3600;
   const enabled = m.enabled !== false;
+  const ranking = enabled && parseRanking(m.ranking, sanitizePromoItems);
   return {
     revision: typeof m.revision === "string" && m.revision.length <= 64 ? m.revision : "",
     ttlSeconds: ttl,
     enabled,
+    ...ranking && { ranking },
     rules: mergePromoRules(m.policy),
     items: enabled ? sanitizePromoItems(m.campaigns) : []
   };
@@ -37058,7 +37117,7 @@ function promoViewWaitMs(rules, seenMs) {
   return Math.max(0, Math.ceil(delayMs - Math.max(0, seenMs)));
 }
 function excludedInstallation(item, pick3) {
-  return item.audience?.excludeInstalled?.some((app) => pick3.state.used?.[app] !== void 0 || pick3.isInstalled(app)) ?? false;
+  return item.audience?.excludeInstalled?.some((app2) => pick3.state.used?.[app2] !== void 0 || pick3.isInstalled(app2)) ?? false;
 }
 function eligible(item, pick3) {
   const { rules, state, now } = pick3;
@@ -37133,8 +37192,38 @@ function pickPromoDecision(pick3) {
   const welcome = pick3.placement === PROMO_WELCOME_PLACEMENT;
   if (welcome ? shownToday(pick3) : paced(pick3))
     return {};
+  const rank = pick3.ranking;
+  const slot = promoPlacementNames(pick3.placement).at(-1);
+  let control;
+  if (slot && rank && rank.items.some((i) => i.placements?.includes(slot))) {
+    const planned = rank.items.filter((i) => i.placements?.includes(slot)).sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+    const pool = (rank.mode === "fixed" ? planned.slice(0, 1) : planned).filter((i) => eligible(i, pick3));
+    if (!pool.length)
+      return {};
+    const bucket = pick3.installId ? promoHash(pick3.installId + ":" + rank.experiment + ":strategy") % 100 : 100;
+    const trace = { source: pick3.self, revision: rank.revision, arm: "ranked", probability: 1, pool: pool.length };
+    if (bucket < rank.holdout) {
+      return { held: { ...pool[0], placement: pick3.placement, decision: { ...trace, arm: "holdout" } } };
+    }
+    if (bucket < rank.holdout + rank.control) {
+      control = { ...trace, arm: "control" };
+    } else {
+      const score = (i) => rankedScore(i, rank.mode, slot, pick3.recentApps ?? {}, pick3.now, state.items[i.id]?.shows ?? 0);
+      pool.sort((a, b) => score(b) - score(a));
+      const random = pick3.random ?? Math.random;
+      const epsilon = pool.length > 1 && (rank.mode === "smart" || rank.mode === "hybrid") ? rank.explore / 100 : 0;
+      const exploring = epsilon > 0 && random() < epsilon;
+      const selected = exploring ? Math.floor(random() * pool.length) : 0;
+      trace.arm = exploring ? "explore" : "ranked";
+      trace.probability = epsilon / pool.length + (selected === 0 ? 1 - epsilon : 0);
+      return { item: { ...pool[selected], placement: pick3.placement, decision: trace } };
+    }
+  }
   const candidates = pick3.items.map((item, index) => ({ item, index })).filter(({ item }) => eligible(item, pick3)).sort((a, b) => (b.item.priority ?? 0) - (a.item.priority ?? 0) || (state.items[a.item.id]?.shows ?? 0) - (state.items[b.item.id]?.shows ?? 0) || (Date.parse(a.item.startsAt ?? "") || 0) - (Date.parse(b.item.startsAt ?? "") || 0) || a.index - b.index);
-  const chosen = candidates[0]?.item;
+  const base2 = candidates[0]?.item;
+  if (!base2 && control && rank)
+    return { held: { ...rank.items[0], decision: control, placement: pick3.placement } };
+  const chosen = control && base2 ? { ...base2, decision: control } : base2;
   if (!chosen)
     return {};
   if (chosen.experiment && pick3.installId) {
@@ -37150,9 +37239,16 @@ function pickPromoTools(pick3) {
   if (state.disabled)
     return [];
   const apps = /* @__PURE__ */ new Set();
-  return pick3.items.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick3.self && !pick3.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick3) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => Number(b.app === "zhiyuanv") - Number(a.app === "zhiyuanv") || (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
+  const rank = pick3.ranking;
+  const tools = rank?.items.filter((i) => i.placements?.includes(PROMO_TOOLS_PLACEMENT)) ?? [];
+  let entries = pick3.items;
+  if (rank && tools.length) {
+    const list2 = tools.map((i) => ({ ...i, priority: rankedScore(i, rank.mode, PROMO_TOOLS_PLACEMENT, pick3.recentApps ?? {}, pick3.now, 0) })).sort((a, b) => b.priority - a.priority);
+    entries = [...pick3.items.filter((i) => i.app === "zhiyuanv"), ...rank.mode === "fixed" ? list2.slice(0, 1) : list2];
+  }
+  return entries.filter((item) => item.placements?.includes(PROMO_TOOLS_PLACEMENT) && item.app !== pick3.self && !pick3.isInstalled(item.app) && !state.apps?.[item.app] && !excludedInstallation(item, pick3) && !(item.startsAt && Date.parse(item.startsAt) > now) && !(item.endsAt && Date.parse(item.endsAt) <= now)).sort((a, b) => Number(b.app === "zhiyuanv") - Number(a.app === "zhiyuanv") || (b.priority ?? 0) - (a.priority ?? 0)).filter((item) => !apps.has(item.app) && apps.add(item.app)).slice(0, 5).map((item) => withVariant(item, void 0, PROMO_TOOLS_PLACEMENT));
 }
-function applyPromoEvent(state, id, event, form, now, app) {
+function applyPromoEvent(state, id, event, form, now, app2) {
   const seen = state.items[id] ?? { shows: 0 };
   switch (event) {
     case "shown": {
@@ -37173,7 +37269,7 @@ function applyPromoEvent(state, id, event, form, now, app) {
     case "opted_out":
       return {
         ...state,
-        ...app && APP.test(app) && { apps: { ...state.apps, [app]: true } },
+        ...app2 && APP.test(app2) && { apps: { ...state.apps, [app2]: true } },
         items: { ...state.items, [id]: closed(seen, now) }
       };
     default:
@@ -37183,16 +37279,16 @@ function applyPromoEvent(state, id, event, form, now, app) {
 function closed(seen, now) {
   return { ...seen, dismissed: true, dismissedAt: now, dismissals: (seen.dismissals ?? (seen.dismissed ? 1 : 0)) + 1 };
 }
-function notePromoReferral(state, app, referral) {
-  if (!APP.test(app) || !ID.test(referral.campaign) || state.used?.[app] !== void 0)
+function notePromoReferral(state, app2, referral) {
+  if (!APP.test(app2) || !ID.test(referral.campaign) || state.used?.[app2] !== void 0)
     return state;
-  return { ...state, referrals: { ...state.referrals, [app]: referral } };
+  return { ...state, referrals: { ...state.referrals, [app2]: referral } };
 }
-function notePromoUse(state, app, now) {
-  if (!APP.test(app) || state.used?.[app] !== void 0)
+function notePromoUse(state, app2, now) {
+  if (!APP.test(app2) || state.used?.[app2] !== void 0)
     return { state };
-  const { [app]: referral, ...rest } = state.referrals ?? {};
-  const next = { ...state, used: { ...state.used, [app]: now } };
+  const { [app2]: referral, ...rest } = state.referrals ?? {};
+  const next = { ...state, used: { ...state.used, [app2]: now } };
   if (referral) {
     if (Object.keys(rest).length)
       next.referrals = rest;
@@ -37203,7 +37299,7 @@ function notePromoUse(state, app, now) {
   return { state: next, ...fresh && { referral } };
 }
 
-// ../../packages/kit-core/dist/products.generated.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "actioninbox", name: "ActionInbox", homeDir: ".actioninbox" },
   { id: "aigccheck", name: "AigcCheck", homeDir: ".aigccheck" },
@@ -37270,13 +37366,13 @@ var GENERATED_PRODUCTS = [
   { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
 ];
 
-// ../../packages/kit-core/dist/products.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/products.js
 var YUNFAN_PRODUCTS = GENERATED_PRODUCTS;
 function installedDirs(products = YUNFAN_PRODUCTS) {
   return Object.fromEntries(products.map((product) => [product.id, product.homeDir]));
 }
 
-// ../../packages/kit-core/dist/feedback.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/feedback.js
 var VSCODE_EXTENSIONS = {
   claimdiff: ["claimdiff", "claimdiff-vscode"],
   planvas: ["planvas", "planvas"],
@@ -37293,7 +37389,7 @@ function productStoreReviewUrl(productIdOrSlug, host) {
   return `https://marketplace.visualstudio.com/items?itemName=${encodeURIComponent(`${publisher}.${extName}`)}&ssr=false#review-details`;
 }
 
-// ../../packages/kit-core/dist/pii.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/pii.js
 var GAP = "\\s?(?:\u53F7\u7801|\u53F7|No\\.?|Number)?\\s*[:(\\[]?\\s*";
 var label = (words, value) => new RegExp(`(?<=(?:${words})${GAP})${value}`, "gi");
 var SEP = "[-\\s./\xB7_]{0,2}";
@@ -37322,7 +37418,7 @@ var RULES = [
   ["\u4F4F\u5740", /(?<![A-Za-z])P\.? ?O\.? Box \d{1,6}/gi]
 ];
 
-// ../../packages/kit-core/dist/ai-label.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/ai-label.js
 var TOOL = "(?:AIGC|AI|\u4EBA\u5DE5\u667A\u80FD|\u5927\u8BED\u8A00\u6A21\u578B|\u5927\u6A21\u578B|\u751F\u6210\u5F0F|\u667A\u80FD\u52A9\u624B|DeepSeek|Chat ?GPT|GPT|\u8C46\u5305|Kimi|\u901A\u4E49\u5343\u95EE|\u901A\u4E49|\u5343\u95EE|Qwen|\u6587\u5FC3\u4E00\u8A00|\u6587\u5C0F\u8A00|\u5143\u5B9D|\u6DF7\u5143|\u667A\u8C31\u6E05\u8A00|ChatGLM|Claude|Gemini|Copilot|\u8BAF\u98DE\u661F\u706B|\u661F\u706B|\u5373\u68A6|\u53EF\u7075|Midjourney|Stable ?Diffusion|Grok|MiniMax|\u6D77\u87BA)";
 var MAKE = "(?:\u751F\u6210|\u5408\u6210|\u8F85\u52A9|\u534F\u52A9|\u521B\u4F5C|\u64B0\u5199|\u5199\u4F5C|\u5236\u4F5C|\u7ED8\u5236|\u6DA6\u8272|\u6539\u5199|\u7FFB\u8BD1|\u6821\u5BF9)";
 var THING = "(?:\u6587|\u8BBA\u6587|\u6587\u7AE0|\u5185\u5BB9|\u7BC7|\u56FE|\u6BB5|\u62A5\u544A|\u7A3F\u4EF6|\u7A3F|\u4F5C\u54C1|\u89C6\u9891|\u97F3\u9891|\u56FE\u7247|\u56FE\u50CF|\u63D2\u56FE|\u914D\u56FE|\u5C01\u9762|\u6587\u5B57|\u6587\u6848|\u6458\u8981|\u8BD1\u6587)";
@@ -37346,11 +37442,11 @@ var LABELS = [
 ].map((source) => new RegExp(source, "giu"));
 var NAMES_AI = new RegExp(TOOL, "iu");
 
-// ../../packages/kit-core/dist/paper.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/paper.js
 var CAPTION = new RegExp("^\\s*(?:\u7EED?[\u56FE\u8868]|\u9644[\u56FE\u8868]|Fig(?:ure|\\.)?|Table|Tab\\.?)\\s*[A-Za-z]?\\d+(?:\\s*[-\u2014\u2013.\uFF0E]\\s*\\d+)*(?=[\\s\\u3000:\uFF1A.\u3001\uFF08(]|\\p{Script=Han}|$)", "iu");
 var CITATIONS = new RegExp(`${/\[\d[\d\s,，、–—~-]*\]|［\d[\d\s,，、–—~-]*］|〔\d[\d\s,，、–—~-]*〕/.source}`, "gu");
 
-// ../../packages/kit-core/dist/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-core/dist/index.js
 var YUNFAN_BILLING_ORIGIN = "https://zhiyuanv.com";
 function isLoopbackOrigin(origin) {
   return /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d{1,5})?$/.test(origin);
@@ -37383,7 +37479,7 @@ function hasAccess(state, now = Date.now()) {
   return state.pro || (state.trialUntil ?? 0) > now || state.freeQuota?.activeAllowed === true;
 }
 
-// ../../packages/kit-node/dist/free-uses.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/free-uses.js
 var import_node_crypto = require("node:crypto");
 var import_promises = require("node:fs/promises");
 var import_node_os = require("node:os");
@@ -37496,7 +37592,7 @@ function createFreeUses({ envPrefix, homeDir, total: configured = FREE_USES, now
   };
 }
 
-// ../../packages/kit-node/dist/license/api.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/api.js
 var import_node_http = require("node:http");
 var import_node_https = require("node:https");
 var import_node_fs = require("node:fs");
@@ -37712,10 +37808,10 @@ function telemetryRequest(origin, payload) {
   });
 }
 
-// ../../packages/kit-node/dist/license/telemetry.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/telemetry.js
 var import_node_os5 = require("node:os");
 
-// ../../packages/kit-node/dist/license/storage.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/storage.js
 var import_promises2 = require("node:fs/promises");
 var import_node_crypto2 = require("node:crypto");
 var import_node_os3 = require("node:os");
@@ -37939,13 +38035,13 @@ async function localTrial(kit) {
   return { deadline: trialDeadline(kit.config, started), startedNow };
 }
 
-// ../../packages/kit-node/dist/promo.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/promo.js
 var import_node_crypto3 = require("node:crypto");
 var import_node_fs2 = require("node:fs");
 var import_node_os4 = require("node:os");
 var import_node_path4 = require("node:path");
 
-// ../../packages/kit-node/dist/mcp-guide.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/mcp-guide.js
 var isRecord = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 function leaves(value, out) {
   if (typeof value === "string") {
@@ -38013,7 +38109,7 @@ function guideToolResults(server) {
   s.registerTool = (name, config4, handler) => register.call(server, name, config4, config4?.outputSchema ? handler : async (...args) => withGuide(await handler(...args)));
 }
 
-// ../../packages/kit-node/dist/license/mcp-host.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/mcp-host.js
 var noted;
 var awaitingClient = false;
 function hostFromMcpClientName(name) {
@@ -38098,7 +38194,7 @@ function bindMcpClient(server) {
   };
 }
 
-// ../../packages/kit-node/dist/promo.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/promo.js
 var INSTALLED_DIRS = installedDirs();
 var FETCH_TIMEOUT_MS = 2500;
 var MAX_STALE_MS = 7 * DAY_MS;
@@ -38182,6 +38278,11 @@ function createPromoKit(config4) {
   const installedDirs2 = { ...INSTALLED_DIRS, ...config4.installedDirs };
   let shownThisSession = 0;
   const picked = /* @__PURE__ */ new Map();
+  function remember(item, form) {
+    const known = { item, form };
+    picked.set(form + ":" + item.id, known);
+    picked.set(item.id, known);
+  }
   const failedUntil = /* @__PURE__ */ new Map();
   let origin;
   let host;
@@ -38205,6 +38306,41 @@ function createPromoKit(config4) {
     } catch {
     }
   };
+  const prefFile = () => (0, import_node_path4.join)(dir(), "promo-preference.json");
+  const preference = (value) => {
+    if (value)
+      writeJson(prefFile(), value);
+    const v = readJson2(prefFile());
+    return v === "standard" || v === "off" ? v : "personal";
+  };
+  const activityFile = () => (0, import_node_path4.join)(dir(), "promo-activity.json");
+  const activity = () => {
+    const saved = readJson2(activityFile());
+    const recent = /* @__PURE__ */ Object.create(null);
+    const paid = /* @__PURE__ */ new Set();
+    if (saved && typeof saved === "object")
+      for (const [app2, entry] of Object.entries(saved)) {
+        if (!/^[a-z][a-z0-9-]{0,31}$/.test(app2) || !Number.isFinite(entry?.at))
+          continue;
+        recent[app2] = entry.at;
+        if (entry.pro === true)
+          paid.add(app2);
+      }
+    return { recent, paid };
+  };
+  let lastTier;
+  function noteActivity(tier2) {
+    if (lastTier === tier2 || preference() !== "personal" || feedOff())
+      return;
+    const { recent, paid } = activity();
+    const data = /* @__PURE__ */ Object.create(null);
+    for (const [id, at] of Object.entries(recent))
+      if (paid.has(id) || Date.now() - at < 30 * DAY_MS)
+        data[id] = { at, pro: paid.has(id) };
+    data[config4.app] = { at: Date.now(), pro: tier2 === "pro" };
+    writeJson(activityFile(), data);
+    lastTier = tier2;
+  }
   const writeState = (state) => writeJson(stateFile(), state);
   const readState = () => {
     let state = readPromoState(readJson2(stateFile()));
@@ -38220,7 +38356,7 @@ function createPromoKit(config4) {
       changed = true;
       const r = noted2.referral;
       if (r) {
-        report({ id: r.campaign, app: config4.app, title: "", body: "", url: "", ...r.version !== void 0 && { version: r.version }, ...r.variant && { variant: r.variant } }, "installed");
+        report({ id: r.campaign, ...r.decision && { decision: r.decision }, ...r.placement && { placement: r.placement }, app: config4.app, title: "", body: "", url: "", ...r.version !== void 0 && { version: r.version }, ...r.variant && { variant: r.variant } }, "installed");
       }
     }
     if (changed)
@@ -38230,10 +38366,10 @@ function createPromoKit(config4) {
   const welcomeFile = () => (0, import_node_path4.join)(dir(), "promo-welcome.json");
   const readWelcome = () => {
     const saved = readJson2(welcomeFile());
-    const record3 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v]) => ok(v)));
+    const record4 = (value, ok) => Object.fromEntries(Object.entries(value && typeof value === "object" ? value : {}).filter(([, v]) => ok(v)));
     return {
-      apps: record3(saved?.apps, (v) => v === "due" || v === "done"),
-      shown: record3(saved?.shown, (v) => typeof v === "number")
+      apps: record4(saved?.apps, (v) => v === "due" || v === "done"),
+      shown: record4(saved?.shown, (v) => typeof v === "number")
     };
   };
   const welcomeDue = (request2, state, saved) => {
@@ -38247,8 +38383,8 @@ function createPromoKit(config4) {
     writeJson(welcomeFile(), saved);
     return true;
   };
-  const isInstalled = (app) => {
-    const folder = installedDirs2[app];
+  const isInstalled = (app2) => {
+    const folder = installedDirs2[app2];
     return !!folder && !env2("HOME") && !process.env.YUNFAN_HOME && (0, import_node_fs2.existsSync)((0, import_node_path4.join)((0, import_node_os4.homedir)(), folder));
   };
   const install2 = () => {
@@ -38306,6 +38442,7 @@ function createPromoKit(config4) {
   const feedOff = (from = host) => runsInClaude(from) || doNotTrack() || env2("DISABLE_TELEMETRY") === "1" || env2("DISABLE_PROMO_FEED") === "1";
   function query(request2) {
     const q = new URLSearchParams({ app: config4.app, locale: request2.locale, tier: request2.tier });
+    q.set("rank", preference() === "personal" ? "1" : "0");
     if (request2.host)
       q.set("host", request2.host);
     const os = osName();
@@ -38330,7 +38467,7 @@ function createPromoKit(config4) {
     const paywall = request2.placement === PROMO_PAYWALL_PLACEMENT;
     const revalidate = paywall || request2.tier === "pro" && request2.placement === PROMO_TOOLS_PLACEMENT;
     if (!revalidate && valid && age < valid.ttlSeconds * 1e3)
-      return valid;
+      return feedOff(request2.host) ? { ...valid, ranking: void 0 } : valid;
     const offline = !origin_ || feedOff(request2.host) || (failedUntil.get(key) ?? 0) > now;
     if (!offline) {
       try {
@@ -38357,7 +38494,9 @@ function createPromoKit(config4) {
       }
       failedUntil.set(key, now + RETRY_AFTER_FAILURE_MS);
     }
-    return !paywall && valid && age < MAX_STALE_MS ? valid : void 0;
+    if (paywall || !valid || age >= MAX_STALE_MS)
+      return void 0;
+    return feedOff(request2.host) || age >= valid.ttlSeconds * 1e3 ? { ...valid, ranking: void 0 } : valid;
   }
   function loadQueue() {
     if (!queue) {
@@ -38417,6 +38556,7 @@ function createPromoKit(config4) {
     const events = loadQueue();
     events.push({
       campaign: item.id,
+      ...item.decision && { decision: item.decision },
       ...item.version !== void 0 && { version: item.version },
       ...item.variant && { variant: item.variant },
       event,
@@ -38469,10 +38609,12 @@ function createPromoKit(config4) {
     origin = request2.origin ?? origin;
     host = request2.host;
     tier = request2.tier;
+    noteActivity(tier);
     if (loadQueue().length)
       scheduleReport();
   };
   return {
+    preference,
     opened(request2) {
       try {
         if (!request2.origin || feedOff(request2.host) || process.env.YUNFAN_DISABLE_PROMO_EVENTS === "1")
@@ -38502,9 +38644,23 @@ function createPromoKit(config4) {
         if (state.disabled)
           return [];
         const live = await current({ ...request2, completed: 0, placement: PROMO_TOOLS_PLACEMENT });
+        const pref = preference();
+        const { recent, paid } = activity();
+        const options = {
+          state,
+          self: config4.app,
+          now: Date.now(),
+          recentApps: recent,
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          isInstalled: (app2) => isInstalled(app2) || paid.has(app2) || !!config4.ownsProduct?.(app2)
+        };
+        const menu = (items2) => pickPromoTools({
+          ...options,
+          items: pref === "off" ? items2.filter((i) => i.app === "zhiyuanv") : items2
+        });
         if (config4.standaloneMenu) {
           const items2 = live?.items ?? offlineDirectory(request2.locale);
-          const selected = pickPromoTools({ items: items2, state, self: config4.app, isInstalled, now: Date.now() }).map(withoutPicture);
+          const selected = menu(items2).map(withoutPicture);
           picked.clear();
           if (live && !eventsOff())
             for (const item of selected)
@@ -38512,10 +38668,10 @@ function createPromoKit(config4) {
           return selected;
         }
         if (!live)
-          return void 0;
-        const items = await Promise.all(pickPromoTools({ items: live.items, state, self: config4.app, isInstalled, now: Date.now() }).map((item) => inlineImage(iconOnly(item))));
+          return pref === "off" ? [] : void 0;
+        const items = await Promise.all(menu(live.items).map((item) => inlineImage(iconOnly(item))));
         for (const item of items)
-          picked.set(item.id, { item, form: request2.form });
+          remember(item, request2.form);
         return items;
       } catch {
         return void 0;
@@ -38526,7 +38682,8 @@ function createPromoKit(config4) {
         request2 = withHost(request2);
         met(request2);
         const state = readState();
-        if (state.disabled)
+        const pref = preference();
+        if (state.disabled || pref === "off")
           return void 0;
         const welcome = request2.placement === PROMO_WELCOME_PLACEMENT ? readWelcome() : void 0;
         if (welcome && !welcomeDue(request2, state, welcome))
@@ -38542,10 +38699,13 @@ function createPromoKit(config4) {
         const preview = paywall ? void 0 : previewItem(items);
         if (preview) {
           const item2 = await inlineImage(iconOnly({ ...preview, placement: request2.placement }));
-          picked.set(item2.id, { item: item2, form: request2.form });
+          remember(item2, request2.form);
           return item2;
         }
+        const { recent, paid } = activity();
         const decision = pickPromoDecision({
+          ranking: pref === "personal" ? live?.ranking : void 0,
+          recentApps: recent,
           items,
           // Debugging shows a recommendation every time it is asked for, and still honours what the person closed or
           // turned off.
@@ -38559,7 +38719,7 @@ function createPromoKit(config4) {
           shownThisSession,
           self: config4.app,
           selfFirstSeen: debug ? 0 : state.used?.[config4.app],
-          isInstalled: debug ? () => false : isInstalled,
+          isInstalled: debug ? () => false : (app2) => paid.has(app2) || isInstalled(app2) || !!config4.ownsProduct?.(app2),
           ...welcome && { welcomed: welcome.shown },
           installId: install2(),
           now: Date.now()
@@ -38568,17 +38728,17 @@ function createPromoKit(config4) {
           report(decision.held, "held", request2.form);
           return void 0;
         }
-        if (!decision.item)
+        if (!decision.item || pref !== preference())
           return void 0;
         const item = await inlineImage(iconOnly(decision.item));
-        picked.set(item.id, { item, form: request2.form });
+        remember(item, request2.form);
         return item;
       } catch {
         return void 0;
       }
     },
     event(id, event, form) {
-      const known = picked.get(id);
+      const known = picked.get(form + ":" + id) ?? picked.get(id);
       if (config4.standaloneMenu && (!known || eventsOff() || event !== "shown" && event !== "clicked"))
         return;
       if (event === "shown" && known?.item.placement === PROMO_TOOLS_PLACEMENT) {
@@ -38595,6 +38755,8 @@ function createPromoKit(config4) {
           campaign: item.id,
           at: now,
           from: config4.app,
+          ...item.decision && { decision: item.decision },
+          ...item.placement && (item.decision || item.id.startsWith("rr-")) && { placement: item.placement },
           ...item.version !== void 0 && { version: item.version },
           ...item.variant && { variant: item.variant }
         });
@@ -38620,7 +38782,7 @@ function createPromoKit(config4) {
   };
 }
 
-// ../../packages/kit-node/dist/license/pieces.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/pieces.js
 function readPieces(raw) {
   if (!Array.isArray(raw))
     return [];
@@ -38659,7 +38821,7 @@ function pieceRequest(ctx) {
   return { item: piece };
 }
 
-// ../../packages/kit-node/dist/license/waiting.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/waiting.js
 var WAIT_FAST_MS = 2500;
 var WAIT_SLOW_MS = 3e4;
 var WAIT_FAST_FOR_MS = 30 * 6e4;
@@ -38683,12 +38845,12 @@ async function waitFor(ctx, origin, token, email4) {
   ctx.waiting = ctx.waiting.slice(-MAX_WAITING);
   scheduleWait(ctx, ctx.waitPollMs);
   await writeSession(ctx, async () => {
-    let record3 = {};
+    let record4 = {};
     try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
+      record4 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    if (typeof record3.token !== "string")
+    if (typeof record4.token !== "string")
       await ctx.storage.write(signedOutRecord(ctx));
   }).catch(() => {
   });
@@ -38759,12 +38921,12 @@ async function checkWaiting(ctx) {
     return;
   if (ctx.waiting.length !== before) {
     await writeSession(ctx, async () => {
-      let record3 = {};
+      let record4 = {};
       try {
-        record3 = JSON.parse(await ctx.storage.read() || "{}");
+        record4 = JSON.parse(await ctx.storage.read() || "{}");
       } catch {
       }
-      if (typeof record3.token !== "string")
+      if (typeof record4.token !== "string")
         await ctx.storage.write(signedOutRecord(ctx));
     }).catch(() => {
     });
@@ -38777,12 +38939,12 @@ async function parkUnpaidSession(ctx) {
   await writeSession(ctx, async () => {
     if (ctx.current.pro || !ctx.current.connected)
       return;
-    let record3 = {};
+    let record4 = {};
     try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
+      record4 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    if (typeof record3.token !== "string" || typeof record3.origin !== "string")
+    if (typeof record4.token !== "string" || typeof record4.origin !== "string")
       return;
     let currentOrigin;
     try {
@@ -38790,11 +38952,11 @@ async function parkUnpaidSession(ctx) {
     } catch {
       return;
     }
-    if (record3.origin !== currentOrigin)
+    if (record4.origin !== currentOrigin)
       return;
-    if (typeof record3.checkoutUrl === "string")
+    if (typeof record4.checkoutUrl === "string")
       return;
-    const response = await entitlement(record3.origin, record3.token).catch(() => null);
+    const response = await entitlement(record4.origin, record4.token).catch(() => null);
     if (!response?.ok)
       return;
     const latest = await response.json().catch(() => null);
@@ -38808,8 +38970,8 @@ async function parkUnpaidSession(ctx) {
     ctx.lastCheck = 0;
     const now = Date.now();
     ctx.waiting = [
-      ...ctx.waiting.filter((w) => w.token !== record3.token),
-      { origin: record3.origin, token: record3.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
+      ...ctx.waiting.filter((w) => w.token !== record4.token),
+      { origin: record4.origin, token: record4.token, email: ctx.lastSignIn ?? "", since: now, fastUntil: now + WAIT_FAST_FOR_MS }
     ].slice(-MAX_WAITING);
     await ctx.storage.write(signedOutRecord(ctx));
     update(ctx, false);
@@ -38817,18 +38979,18 @@ async function parkUnpaidSession(ctx) {
   scheduleWait(ctx, ctx.waitPollMs);
 }
 
-// ../../packages/kit-node/dist/license/trial.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/trial.js
 function hydrateSession(ctx) {
   return ctx.hydrated ??= (async () => {
     try {
-      const record3 = JSON.parse(await ctx.storage.read() || "{}");
-      const remembered = record3.lastSignIn;
+      const record4 = JSON.parse(await ctx.storage.read() || "{}");
+      const remembered = record4.lastSignIn;
       if (typeof remembered === "string" && remembered.trim() && !ctx.lastSignIn) {
         ctx.lastSignIn = remembered.trim().slice(0, 254);
         ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
       }
-      if (typeof record3.token !== "string" && Array.isArray(record3.waiting) && !ctx.waiting.length) {
-        ctx.waiting = record3.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
+      if (typeof record4.token !== "string" && Array.isArray(record4.waiting) && !ctx.waiting.length) {
+        ctx.waiting = record4.waiting.filter(isWaitingToken).slice(-MAX_WAITING);
         scheduleWait(ctx, ctx.waitPollMs);
       }
     } catch {
@@ -38900,7 +39062,7 @@ function countForReview(ctx, event, count) {
   });
 }
 
-// ../../packages/kit-node/dist/license/telemetry.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/telemetry.js
 var PASSIVE_TELEMETRY_EVENTS = /* @__PURE__ */ new Set([
   "plugin_activate",
   "plugin_install",
@@ -38923,14 +39085,14 @@ function inferNodeHost(kit) {
   if (process.env.ANTIGRAVITY_CONFIG_DIR)
     return "antigravity";
   if (process.env.VSCODE_PID || process.env.TERM_PROGRAM === "vscode") {
-    const app = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
-    if (app.includes("cursor"))
+    const app2 = (process.env.VSCODE_NLS_CONFIG || process.execPath || "").toLowerCase();
+    if (app2.includes("cursor"))
       return "cursor";
-    if (app.includes("windsurf"))
+    if (app2.includes("windsurf"))
       return "windsurf";
-    if (app.includes("trae"))
+    if (app2.includes("trae"))
       return "trae";
-    if (app.includes("qoder"))
+    if (app2.includes("qoder"))
       return "qoder";
     return "vscode";
   }
@@ -39075,7 +39237,7 @@ async function flushTelemetry(ctx) {
   await sendPendingTelemetry(ctx);
 }
 
-// ../../packages/kit-node/dist/license/new-version.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/new-version.js
 function isNewer(latest, current) {
   const parse6 = (v) => /^(\d+)\.(\d+)\.(\d+)$/.exec(v ?? "")?.slice(1).map(Number);
   const a = parse6(latest), b = parse6(current);
@@ -39095,15 +39257,15 @@ function updateSteps(host, entry = process.argv[1] ?? "") {
     return void 0;
   const cached3 = /\/\.(claude|codex|qoder|codebuddy)[^/]*\/(?:.*\/)?plugins\/cache\/([^/]+)\/([^/]+)\//.exec(path2);
   if (cached3 && SAFE_NAME.test(cached3[2]) && SAFE_NAME.test(cached3[3])) {
-    const [, app, market, name] = cached3;
-    if (app === "claude") {
+    const [, app2, market, name] = cached3;
+    if (app2 === "claude") {
       if (/^(?:claude|anthropic)-/.test(market))
         return void 0;
       return { how: "command", command: `claude plugin update ${name}@${market}` };
     }
-    if (app === "codex")
+    if (app2 === "codex")
       return { how: "command", command: "codex plugin marketplace upgrade" };
-    if (app === "qoder")
+    if (app2 === "qoder")
       return { how: "command", command: `qodercli plugins update ${name}` };
     return { how: "market" };
   }
@@ -39117,7 +39279,7 @@ function updateSteps(host, entry = process.argv[1] ?? "") {
   return void 0;
 }
 
-// ../../packages/kit-node/dist/license/session.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/session.js
 var OFFLINE_PRO_GRACE_MS = 7 * 24 * 60 * 6e4;
 var CLOCK_SKEW_MS = 5e3;
 var PRO_RECHECK_STAMP_MS = 12 * 60 * 6e4;
@@ -39236,12 +39398,12 @@ async function rememberSignIn(ctx, id) {
   ctx.lastSignIn = clean;
   ctx.current = { ...ctx.current, lastSignIn: ctx.lastSignIn };
   await writeSession(ctx, async () => {
-    let record3 = {};
+    let record4 = {};
     try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
+      record4 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
     }
-    await ctx.storage.write(JSON.stringify({ ...record3, lastSignIn: ctx.lastSignIn }));
+    await ctx.storage.write(JSON.stringify({ ...record4, lastSignIn: ctx.lastSignIn }));
   }).catch(() => {
   });
 }
@@ -39261,8 +39423,8 @@ async function loadApplePurchase(ctx) {
 }
 async function storedSessionIsPro(ctx, origin) {
   try {
-    const record3 = JSON.parse(await ctx.storage.read() || "{}");
-    return record3.origin === origin && typeof record3.token === "string" && !record3.proPieces && typeof record3.proVerifiedAt === "number" && record3.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record3.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
+    const record4 = JSON.parse(await ctx.storage.read() || "{}");
+    return record4.origin === origin && typeof record4.token === "string" && !record4.proPieces && typeof record4.proVerifiedAt === "number" && record4.proVerifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - record4.proVerifiedAt < OFFLINE_PRO_GRACE_MS;
   } catch {
     return false;
   }
@@ -39363,35 +39525,35 @@ async function rememberProCheck(ctx, token, active, account) {
     if (version3 !== ctx.generation || ctx.disposed)
       return;
     const before = await storageStamp(ctx.storage);
-    let record3;
+    let record4;
     try {
-      record3 = JSON.parse(await ctx.storage.read() || "{}");
+      record4 = JSON.parse(await ctx.storage.read() || "{}");
     } catch {
       return;
     }
-    if (record3.token !== token)
+    if (record4.token !== token)
       return;
-    const at = typeof record3.proVerifiedAt === "number" ? record3.proVerifiedAt : void 0;
+    const at = typeof record4.proVerifiedAt === "number" ? record4.proVerifiedAt : void 0;
     const pieces = !ctx.ownsAll && ctx.pieces.length ? ctx.pieces : void 0;
     active ||= Boolean(pieces);
-    const unchanged = JSON.stringify(record3.proPieces) === JSON.stringify(pieces);
+    const unchanged = JSON.stringify(record4.proPieces) === JSON.stringify(pieces);
     if (active ? unchanged && at !== void 0 && Date.now() - at < PRO_RECHECK_STAMP_MS && at <= Date.now() : at === void 0)
       return;
     if (version3 !== ctx.generation || ctx.disposed || await storageStamp(ctx.storage) !== before)
       return;
-    const { proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = record3;
+    const { proVerifiedAt: _at, proAccount: _account, proPieces: _pieces, ...rest } = record4;
     await ctx.storage.write(JSON.stringify(active ? { ...rest, proVerifiedAt: Date.now(), ...pieces && { proPieces: pieces }, ...account && { proAccount: account } } : rest));
   }).catch(() => {
   });
 }
-async function settlePendingToken(ctx, record3, version3) {
-  const pending = record3.pendingToken;
+async function settlePendingToken(ctx, record4, version3) {
+  const pending = record4.pendingToken;
   if (typeof pending !== "string")
-    return record3;
+    return record4;
   let promote = false;
   let gone = false;
   try {
-    const response = await entitlement(record3.origin, pending);
+    const response = await entitlement(record4.origin, pending);
     if (response.status === 401)
       gone = true;
     else if (response.ok) {
@@ -39401,13 +39563,13 @@ async function settlePendingToken(ctx, record3, version3) {
   } catch {
   }
   if (!promote && !gone)
-    return record3;
+    return record4;
   return await writeSession(ctx, async () => {
     if (version3 !== ctx.generation || ctx.disposed)
-      return record3;
+      return record4;
     const latest = JSON.parse(await ctx.storage.read() || "{}");
-    if (latest.origin !== record3.origin || latest.token !== record3.token || latest.pendingToken !== pending)
-      return record3;
+    if (latest.origin !== record4.origin || latest.token !== record4.token || latest.pendingToken !== pending)
+      return record4;
     const { pendingToken: _token, pendingCheckoutUrl, ...kept } = latest;
     let next = kept;
     if (promote) {
@@ -39416,7 +39578,7 @@ async function settlePendingToken(ctx, record3, version3) {
     }
     await ctx.storage.write(JSON.stringify(next));
     return next;
-  }).catch(() => record3);
+  }).catch(() => record4);
 }
 function refresh(ctx, fetchCatalog = true) {
   if (ctx.connection)
@@ -39446,29 +39608,29 @@ function refresh(ctx, fetchCatalog = true) {
         return;
       if (!stored)
         return update(ctx, false);
-      let record3 = JSON.parse(stored);
-      if (record3.origin !== origin || typeof record3.token !== "string")
+      let record4 = JSON.parse(stored);
+      if (record4.origin !== origin || typeof record4.token !== "string")
         return update(ctx, false);
-      record3 = await settlePendingToken(ctx, record3, version3);
+      record4 = await settlePendingToken(ctx, record4, version3);
       if (version3 !== ctx.generation || ctx.disposed)
         return;
-      token = record3.token;
-      const verifiedAt = record3.proVerifiedAt;
+      token = record4.token;
+      const verifiedAt = record4.proVerifiedAt;
       if (typeof verifiedAt === "number" && verifiedAt <= Date.now() + CLOCK_SKEW_MS && Date.now() - verifiedAt < OFFLINE_PRO_GRACE_MS) {
-        offlinePro = { ...ctx.kit.config.pieces && Array.isArray(record3.proPieces) && { pieces: readPieces(record3.proPieces) }, ...typeof record3.proAccount === "string" && { account: record3.proAccount.slice(0, 64) } };
+        offlinePro = { ...ctx.kit.config.pieces && Array.isArray(record4.proPieces) && { pieces: readPieces(record4.proPieces) }, ...typeof record4.proAccount === "string" && { account: record4.proAccount.slice(0, 64) } };
       }
-      const response = await entitlement(origin, record3.token);
+      const response = await entitlement(origin, record4.token);
       if (version3 !== ctx.generation || ctx.disposed)
         return;
       if (response.status === 401) {
-        if (typeof record3.pendingToken === "string") {
+        if (typeof record4.pendingToken === "string") {
           token = void 0;
-          const pending = record3.pendingToken;
+          const pending = record4.pendingToken;
           return await writeSession(ctx, async () => {
             if (version3 !== ctx.generation || ctx.disposed)
               return;
             const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (latest.token !== record3.token || latest.pendingToken !== pending)
+            if (latest.token !== record4.token || latest.pendingToken !== pending)
               return;
             const checkoutUrl = latest.pendingCheckoutUrl;
             await ctx.storage.write(sessionRecord(ctx, { origin, token: pending, ...typeof checkoutUrl === "string" && { checkoutUrl } }));
@@ -39489,7 +39651,7 @@ function refresh(ctx, fetchCatalog = true) {
             return;
           try {
             const latest = JSON.parse(await ctx.storage.read() || "{}");
-            if (typeof latest.token === "string" && latest.token !== record3.token)
+            if (typeof latest.token === "string" && latest.token !== record4.token)
               return;
             if (!ctx.lastSignIn && typeof latest.lastSignIn === "string" && latest.lastSignIn.trim()) {
               ctx.lastSignIn = latest.lastSignIn.trim().slice(0, 254);
@@ -39507,12 +39669,12 @@ function refresh(ctx, fetchCatalog = true) {
       if (version3 !== ctx.generation || ctx.disposed)
         return;
       if (state.connected === true && state.active !== true && ctx.appleTx?.signedTransactionInfo) {
-        if (await bindApplePurchaseToToken(ctx, origin, record3.token, ctx.appleTx))
+        if (await bindApplePurchaseToToken(ctx, origin, record4.token, ctx.appleTx))
           state.active = true;
       }
       applyEntitlement(ctx, state);
       if (state.connected === true || state.pending !== true)
-        await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, state), ctx.current.account);
+        await rememberProCheck(ctx, record4.token, serverSaysPro(ctx, state), ctx.current.account);
       delay = !unlocks(ctx, state) && (state.pending === true || Date.now() < ctx.fastPollUntil) ? 2500 : 6e4;
     } catch {
       const awaited = Date.now() < ctx.fastPollUntil;
@@ -39536,7 +39698,7 @@ function refresh(ctx, fetchCatalog = true) {
   return ctx.connection;
 }
 
-// ../../packages/kit-node/dist/license/account.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/account.js
 function maskPhone(phone) {
   const clean = phone.trim();
   const at = clean.indexOf("@");
@@ -39625,9 +39787,9 @@ async function signInByPhone(ctx, phone, code, localeHint, wechatTransactionId) 
     try {
       const stored = await ctx.storage.read();
       if (stored) {
-        const record3 = JSON.parse(stored);
-        if (record3.origin === origin && typeof record3.token === "string")
-          existingToken = record3.token;
+        const record4 = JSON.parse(stored);
+        if (record4.origin === origin && typeof record4.token === "string")
+          existingToken = record4.token;
       }
     } catch {
     }
@@ -39777,9 +39939,9 @@ async function syncApplePurchase(ctx, tx) {
     let signedInToken;
     if (stored) {
       try {
-        const record3 = JSON.parse(stored);
-        if (record3.origin === origin && typeof record3.token === "string")
-          signedInToken = record3.token;
+        const record4 = JSON.parse(stored);
+        if (record4.origin === origin && typeof record4.token === "string")
+          signedInToken = record4.token;
       } catch {
       }
     }
@@ -39822,10 +39984,10 @@ async function revokeApplePurchase(ctx, tx) {
     const origin = billingOrigin(ctx.kit, ctx.getOrigin());
     const stored = await ctx.storage.read();
     if (stored) {
-      const record3 = JSON.parse(stored);
-      if (record3.origin === origin && typeof record3.token === "string") {
+      const record4 = JSON.parse(stored);
+      if (record4.origin === origin && typeof record4.token === "string") {
         if (txId && signedInfo) {
-          await bindApplePurchaseToToken(ctx, origin, record3.token, {
+          await bindApplePurchaseToToken(ctx, origin, record4.token, {
             transactionId: txId,
             originalTransactionId: tx?.originalTransactionId ?? prevTx?.originalTransactionId ?? txId,
             signedTransactionInfo: signedInfo,
@@ -39945,7 +40107,7 @@ async function deactivate(ctx) {
   }
 }
 
-// ../../packages/kit-node/dist/license/checkout.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/checkout.js
 var NEEDS_PHONE_REUSE_MS = 10 * 6e4;
 async function connect(ctx, mode, localeHint) {
   if (ctx.loginOnly && mode !== "restore")
@@ -39960,9 +40122,9 @@ async function connect(ctx, mode, localeHint) {
   try {
     const stored = await ctx.storage.read();
     if (stored) {
-      const record3 = JSON.parse(stored);
-      if (record3.origin === origin && typeof record3.token === "string")
-        existingToken = record3.token;
+      const record4 = JSON.parse(stored);
+      if (record4.origin === origin && typeof record4.token === "string")
+        existingToken = record4.token;
     }
   } catch {
   }
@@ -40027,21 +40189,21 @@ async function orderPro(ctx, localeHint, options) {
     return hit;
   }
   const version3 = ctx.generation;
-  let record3;
+  let record4;
   try {
     const stored = await ctx.storage.read();
     if (stored)
-      record3 = JSON.parse(stored);
+      record4 = JSON.parse(stored);
   } catch {
   }
-  if (record3?.origin === origin && typeof record3.token === "string") {
-    const rights = await entitlement(origin, record3.token).catch(() => null);
+  if (record4?.origin === origin && typeof record4.token === "string") {
+    const rights = await entitlement(origin, record4.token).catch(() => null);
     if (rights?.ok) {
       const ent = await rights.json().catch(() => null);
       if (ent && unlocks(ctx, ent)) {
         applyEntitlement(ctx, ent);
         if (serverSaysPro(ctx, ent) || ctx.pieces.length)
-          await rememberProCheck(ctx, record3.token, serverSaysPro(ctx, ent), ctx.current.account);
+          await rememberProCheck(ctx, record4.token, serverSaysPro(ctx, ent), ctx.current.account);
         schedule(ctx, 6e4);
         return { status: "active", state: ctx.current };
       }
@@ -40097,16 +40259,16 @@ async function orderPro(ctx, localeHint, options) {
     }
     throw new Error(`Invalid ${ctx.kit.config.appName} checkout response.`);
   };
-  const existingCookie = record3?.origin === origin && typeof record3.cookie === "string" ? record3.cookie : void 0;
-  if (record3?.origin === origin && typeof record3.checkoutUrl === "string" && typeof record3.token === "string") {
-    const existing = await requestOrder(record3.checkoutUrl, record3.token, existingCookie, false);
+  const existingCookie = record4?.origin === origin && typeof record4.cookie === "string" ? record4.cookie : void 0;
+  if (record4?.origin === origin && typeof record4.checkoutUrl === "string" && typeof record4.token === "string") {
+    const existing = await requestOrder(record4.checkoutUrl, record4.token, existingCookie, false);
     if (existing) {
       const mismatchedMethod = Boolean(paymentLocale) && (loc === "zh" ? existing.status === "redirect" : existing.status === "qr");
       if (!mismatchedMethod)
         return existing;
     }
   }
-  const existingToken = record3?.origin === origin && typeof record3.token === "string" ? record3.token : void 0;
+  const existingToken = record4?.origin === origin && typeof record4.token === "string" ? record4.token : void 0;
   const waiting = ctx.pendingCheckout;
   if (waiting && waiting.origin === origin && waiting.locale === loc && waiting.forToken === existingToken && Date.now() - (waiting.at ?? 0) < NEEDS_PHONE_REUSE_MS) {
     return { status: "needsPhone" };
@@ -40119,7 +40281,7 @@ async function orderPro(ctx, localeHint, options) {
   return { status: "needsPhone" };
 }
 
-// ../../packages/kit-node/dist/license/feedback.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/feedback.js
 var FeedbackServiceError = class extends Error {
   status;
   constructor(status3, message) {
@@ -40135,9 +40297,9 @@ async function readStoredToken(ctx, origin) {
     const stored = await ctx.storage.read();
     if (!stored)
       return void 0;
-    const record3 = JSON.parse(stored);
-    if (record3.origin === origin && typeof record3.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record3.token)) {
-      return record3.token;
+    const record4 = JSON.parse(stored);
+    if (record4.origin === origin && typeof record4.token === "string" && /^[A-Za-z0-9_-]{43}$/.test(record4.token)) {
+      return record4.token;
     }
   } catch {
   }
@@ -40275,7 +40437,7 @@ async function replyFeedback(ctx, id, input2, hostHint) {
   return normalizeTicket(await parseFeedbackResponse(res, "Unable to send reply."));
 }
 
-// ../../packages/kit-node/dist/license/kit.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/license/kit.js
 function createLicenseKit(config4) {
   const kit = {
     config: { localeHeader: "x-yunfan-locale", pendingTokenHeaders: ["x-yunfan-pending-token"], ...config4 },
@@ -40389,7 +40551,7 @@ function createLicenseKit(config4) {
   };
 }
 
-// ../../packages/kit-node/dist/promo-ask.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/promo-ask.js
 var promoFormOf = (value) => value === "inline" ? "inline" : "popup";
 async function answerPromoAsk(context, ask) {
   try {
@@ -40427,7 +40589,7 @@ async function answerPromoAsk(context, ask) {
   }
 }
 
-// ../../packages/kit-node/dist/account-routes.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/account-routes.js
 var DEFAULT_MAX_BODY = 64 * 1024;
 var FEEDBACK_MAX_BODY = 3 * 1024 * 1024;
 var LOOPBACK_HOST = /^(?:127\.0\.0\.1|localhost|\[::1\])(?::[0-9]+)?$/;
@@ -40440,7 +40602,7 @@ var FEEDBACK_CATEGORIES = /* @__PURE__ */ new Set(["bug", "feature", "billing", 
 var PROMO_EVENTS = /* @__PURE__ */ new Set(["shown", "clicked", "dismissed", "dismissed_app", "opted_out"]);
 var GET_PATHS = /* @__PURE__ */ new Set(["state", "events", "feedback", "feedback-thread"]);
 var POST_PATHS = /* @__PURE__ */ new Set(["checkout", "order-pro", "phone-send", "phone-verify", "signout", "subscription-cancel", "refund-order", "track", "feedback", "feedback-reply", "review-open"]);
-var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-tools", "promo-event", "promo-off"]);
+var PROMO_PATHS = /* @__PURE__ */ new Set(["promo", "promo-tools", "promo-event", "promo-off", "promo-preference"]);
 var Refusal = class extends Error {
   status;
   body;
@@ -40761,6 +40923,14 @@ data: ${JSON.stringify(shown)}
         }, tools ? { tools: true } : { form: body.form, placement: body.placement, seenMs: body.seenMs });
         return tools ? { tools: reply.tools ?? [] } : { item: reply.item, ...reply.retryInMs && { retryInMs: reply.retryInMs } };
       }
+      case "promo-preference": {
+        if (!promo.kit.preference)
+          throw new Refusal(501, "not supported", { error: "not supported" });
+        const v = body.value;
+        if (v !== void 0 && v !== "personal" && v !== "standard" && v !== "off")
+          throw new Refusal(400, "invalid preference", { error: "invalid preference" });
+        return { value: promo.kit.preference(v) };
+      }
       case "promo-event": {
         const id = text2(body.id);
         const event = text2(body.event);
@@ -40875,10 +41045,10 @@ data: ${JSON.stringify(shown)}
   };
 }
 
-// ../../packages/kit-node/dist/stop.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-node/dist/stop.js
 var STOP_FRESH_MS = 3 * 6e4;
 
-// ../../packages/kit-studio/dist/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-studio/dist/index.js
 var hash2 = (x) => (0, import_node_crypto4.createHash)("sha256").update(x instanceof Uint8Array ? x : JSON.stringify(x)).digest("hex");
 var ref = external_exports.string().regex(/^[a-z]+_[0-9a-f]{24}$/);
 var path = external_exports.string().min(1).max(512);
@@ -41310,7 +41480,7 @@ var import_node_path6 = require("node:path");
 // package.json
 var package_default = {
   name: "toolscope",
-  version: "0.1.5",
+  version: "0.1.6",
   private: true,
   type: "module",
   description: "MCP \u5DE5\u5177\u914D\u7F6E\u8BCA\u65AD\uFF1A\u5BF9\u6BD4\u4E0D\u540C\u914D\u7F6E\u4E2D\u7684\u5DE5\u5177\u58F0\u660E\uFF0C\u89E3\u91CA\u53EF\u89C1\u6027\u8BC1\u636E\u4E0E\u7248\u672C\u5DEE\u5F02\u3002\u53EA\u8BFB\u914D\u7F6E\uFF0C\u4E0D\u542F\u52A8\u5916\u90E8\u5DE5\u5177\uFF0C\u672C\u673A\u5904\u7406\u3002",
@@ -41384,10 +41554,10 @@ var import_node_child_process2 = require("node:child_process");
 var import_node_fs16 = require("node:fs");
 var import_node_path18 = require("node:path");
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var import_node_process = __toESM(require("node:process"), 1);
 
-// node_modules/zod/v4/core/util.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/util.js
 var util_exports2 = {};
 __export(util_exports2, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES2,
@@ -42243,7 +42413,7 @@ function constantCatch2(value) {
   return fn;
 }
 
-// node_modules/zod/v4/core/core.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/core.js
 var _a3;
 var _zodDesc2 = { value: void 0, enumerable: false };
 var _E2 = "captureStackTrace" in Error ? Error : null;
@@ -42361,7 +42531,7 @@ function config3(newConfig) {
   return globalConfig2;
 }
 
-// node_modules/zod/v4/core/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/errors.js
 function _getMessage2() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer2, 2));
@@ -42476,7 +42646,7 @@ function formatError2(error63, mapper = (issue3) => issue3.message) {
   return fieldErrors;
 }
 
-// node_modules/zod/v4/core/parse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/parse.js
 function finalizeParams2(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -42628,7 +42798,7 @@ var _safeDecodeAsync2 = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync2(_Err)(schema, value, _ctx);
 };
 
-// node_modules/zod/v4/core/regexes.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/regexes.js
 var cuid4 = /^[cC][0-9a-z]{6,}$/;
 var cuid23 = /^[0-9a-z]+$/;
 var ulid3 = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
@@ -42680,14 +42850,14 @@ function datetime3(args) {
   return new RegExp(`^${dateSource2}T(?:${timeRegex2})$`);
 }
 var anyString2 = /^[\s\S]{0,}$/;
-var integer2 = /^-?\d+$/;
+var integer3 = /^-?\d+$/;
 var number4 = /^-?\d+(?:\.\d+)?$/;
 var boolean4 = /^(?:true|false)$/i;
 var _null4 = /^null$/i;
 var lowercase2 = /^[^A-Z]*$/;
 var uppercase2 = /^[^a-z]*$/;
 
-// node_modules/zod/v4/core/checks.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/checks.js
 var $ZodCheck2 = /* @__PURE__ */ $constructor2("$ZodCheck", (inst, def) => {
   var _a5;
   inst._zod ?? (inst._zod = {});
@@ -43007,7 +43177,7 @@ var $ZodCheckOverwrite2 = /* @__PURE__ */ $constructor2("$ZodCheckOverwrite", (i
   };
 });
 
-// node_modules/zod/v4/core/doc.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/doc.js
 var Doc2 = class {
   constructor(args = [], closed2 = {}) {
     this.content = [];
@@ -43048,14 +43218,14 @@ ${content.join("\n")}
   }
 };
 
-// node_modules/zod/v4/core/versions.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/versions.js
 var version2 = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// node_modules/zod/v4/core/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/schemas.js
 var $ZodType2 = /* @__PURE__ */ $constructor2("$ZodType", (inst, def) => {
   var _a5;
   inst ?? (inst = {});
@@ -44722,7 +44892,7 @@ function handleRefineResult2(result, payload, input2, inst) {
   }
 }
 
-// node_modules/zod/v4/core/memoizer.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/memoizer.js
 var $ZodCyclicError2 = class extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -44996,7 +45166,7 @@ function isBackEdge2(ctx, value) {
   return backEdges !== void 0 && isRef2(value) && backEdges.has(value);
 }
 
-// node_modules/zod/v4/locales/en.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/locales/en.js
 var error62 = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -45121,7 +45291,7 @@ function en_default2() {
   };
 }
 
-// node_modules/zod/v4/core/registries.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/registries.js
 var _a4;
 var $ZodRegistry2 = class {
   constructor() {
@@ -45169,7 +45339,7 @@ function registry2() {
 (_a4 = globalThis).__zod_globalRegistry ?? (_a4.__zod_globalRegistry = registry2());
 var globalRegistry2 = globalThis.__zod_globalRegistry;
 
-// node_modules/zod/v4/core/api.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/api.js
 function snapshotChecks2(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -45696,7 +45866,7 @@ function _check2(fn, params) {
   return ch;
 }
 
-// node_modules/zod/v4/core/to-json-schema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/to-json-schema.js
 function assignProps2(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -46226,7 +46396,7 @@ var createStandardJSONSchemaMethod2 = (schema, io, processors = {}) => (params) 
   return finalize2(ctx, schema);
 };
 
-// node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin2 = (agg, key, value) => {
   if (agg[key] === void 0 || value > agg[key])
     agg[key] = value;
@@ -46727,7 +46897,7 @@ function stringifyKeyNames2(bySchema, json2, visited) {
     return rest;
   rest.type = "string";
   if (!values)
-    rest.pattern = (types.includes("number") ? number4 : integer2).source;
+    rest.pattern = (types.includes("number") ? number4 : integer3).source;
   return rest;
 }
 var pendingRecords2 = /* @__PURE__ */ new WeakMap();
@@ -46738,8 +46908,8 @@ function rewriteKeyNames2(ctx) {
       bySchema.set(entry.schema, entry);
   }
   const rewrites = /* @__PURE__ */ new Map();
-  for (const record3 of pendingRecords2.get(ctx) ?? []) {
-    const seen = ctx.seen.get(record3);
+  for (const record4 of pendingRecords2.get(ctx) ?? []) {
+    const seen = ctx.seen.get(record4);
     const names = (seen?.def ?? seen?.schema)?.propertyNames;
     if (!names || names === true || rewrites.has(names))
       continue;
@@ -46974,7 +47144,7 @@ function toJSONSchema2(input2, params) {
   return finalize2(ctx, input2);
 }
 
-// node_modules/zod/v4/classic/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos2 = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod2(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -47019,7 +47189,7 @@ var ZodRealError2 = /* @__PURE__ */ $constructor2("ZodError", initializer4, void
   Parent: Error
 });
 
-// node_modules/zod/v4/classic/parse.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/classic/parse.js
 var parse5 = /* @__PURE__ */ _parse3(ZodRealError2);
 var parseAsync4 = /* @__PURE__ */ _parseAsync3(ZodRealError2);
 var safeParse4 = /* @__PURE__ */ _safeParse2(ZodRealError2);
@@ -47033,7 +47203,7 @@ var safeDecode3 = /* @__PURE__ */ _safeDecode2(ZodRealError2);
 var safeEncodeAsync3 = /* @__PURE__ */ _safeEncodeAsync2(ZodRealError2);
 var safeDecodeAsync3 = /* @__PURE__ */ _safeDecodeAsync2(ZodRealError2);
 
-// node_modules/zod/v4/classic/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale2() {
   if (!globalConfig2.localeError)
     config3(en_default2());
@@ -47707,7 +47877,7 @@ var ZodRecord2 = /* @__PURE__ */ $constructor2("ZodRecord", (inst, def) => {
   inst.keyType = def.keyType;
   inst.valueType = def.valueType;
 });
-function record2(keyType, valueType, params) {
+function record3(keyType, valueType, params) {
   if (!valueType || !valueType._zod) {
     return new ZodRecord2({
       type: "record",
@@ -47977,7 +48147,7 @@ function preprocess2(fn, schema) {
   });
 }
 
-// node_modules/zod/v4/classic/iso.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/classic/iso.js
 var iso_exports2 = {};
 __export(iso_exports2, {
   ZodISODate: () => ZodISODate2,
@@ -48002,7 +48172,7 @@ function duration4(params) {
   return _isoDuration2(ZodISODuration2, params);
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -48219,7 +48389,7 @@ var ImplementationSchema = BaseMetadataSchema.extend({
 });
 var FormElicitationCapabilitySchema = intersection2(object2({
   applyDefaults: boolean5().optional()
-}), record2(string5(), unknown2()));
+}), record3(string5(), unknown2()));
 var ElicitationCapabilitySchema = preprocess2((value) => {
   if (value && typeof value === "object" && !Array.isArray(value)) {
     if (Object.keys(value).length === 0) {
@@ -48230,7 +48400,7 @@ var ElicitationCapabilitySchema = preprocess2((value) => {
 }, intersection2(object2({
   form: FormElicitationCapabilitySchema.optional(),
   url: AssertObjectSchema.optional()
-}), record2(string5(), unknown2()).optional()));
+}), record3(string5(), unknown2()).optional()));
 var ClientTasksCapabilitySchema = looseObject2({
   /**
    * Present if the client supports listing tasks.
@@ -48283,7 +48453,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the client supports.
    */
-  experimental: record2(string5(), AssertObjectSchema).optional(),
+  experimental: record3(string5(), AssertObjectSchema).optional(),
   /**
    * Present if the client supports sampling from an LLM.
    */
@@ -48318,7 +48488,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Extensions that the client supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record2(string5(), AssertObjectSchema).optional()
+  extensions: record3(string5(), AssertObjectSchema).optional()
 });
 var InitializeRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -48336,7 +48506,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the server supports.
    */
-  experimental: record2(string5(), AssertObjectSchema).optional(),
+  experimental: record3(string5(), AssertObjectSchema).optional(),
   /**
    * Present if the server supports sending log messages to the client.
    */
@@ -48383,7 +48553,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Extensions that the server supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record2(string5(), AssertObjectSchema).optional()
+  extensions: record3(string5(), AssertObjectSchema).optional()
 });
 var InitializeResultSchema = ResultSchema.extend({
   /**
@@ -48521,7 +48691,7 @@ var ResourceContentsSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var TextResourceContentsSchema = ResourceContentsSchema.extend({
   /**
@@ -48715,7 +48885,7 @@ var GetPromptRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
    * Arguments to use for templating the prompt.
    */
-  arguments: record2(string5(), string5()).optional()
+  arguments: record3(string5(), string5()).optional()
 });
 var GetPromptRequestSchema = RequestSchema.extend({
   method: literal2("prompts/get"),
@@ -48735,7 +48905,7 @@ var TextContentSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var ImageContentSchema = object2({
   type: literal2("image"),
@@ -48755,7 +48925,7 @@ var ImageContentSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var AudioContentSchema = object2({
   type: literal2("audio"),
@@ -48775,7 +48945,7 @@ var AudioContentSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var ToolUseContentSchema = object2({
   type: literal2("tool_use"),
@@ -48793,12 +48963,12 @@ var ToolUseContentSchema = object2({
    * Arguments to pass to the tool.
    * Must conform to the tool's inputSchema.
    */
-  input: record2(string5(), unknown2()),
+  input: record3(string5(), unknown2()),
   /**
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var EmbeddedResourceSchema = object2({
   type: literal2("resource"),
@@ -48811,7 +48981,7 @@ var EmbeddedResourceSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var ResourceLinkSchema = ResourceSchema.extend({
   type: literal2("resource_link")
@@ -48901,7 +49071,7 @@ var ToolSchema = object2({
    */
   inputSchema: object2({
     type: literal2("object"),
-    properties: record2(string5(), AssertObjectSchema).optional(),
+    properties: record3(string5(), AssertObjectSchema).optional(),
     required: array2(string5()).optional()
   }).catchall(unknown2()),
   /**
@@ -48911,7 +49081,7 @@ var ToolSchema = object2({
    */
   outputSchema: object2({
     type: literal2("object"),
-    properties: record2(string5(), AssertObjectSchema).optional(),
+    properties: record3(string5(), AssertObjectSchema).optional(),
     required: array2(string5()).optional()
   }).catchall(unknown2()).optional(),
   /**
@@ -48926,7 +49096,7 @@ var ToolSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var ListToolsRequestSchema = PaginatedRequestSchema.extend({
   method: literal2("tools/list")
@@ -48947,7 +49117,7 @@ var CallToolResultSchema = ResultSchema.extend({
    *
    * If the Tool defines an outputSchema, this field MUST be present in the result, and contain a JSON object that matches the schema.
    */
-  structuredContent: record2(string5(), unknown2()).optional(),
+  structuredContent: record3(string5(), unknown2()).optional(),
   /**
    * Whether the tool call ended in an error.
    *
@@ -48975,7 +49145,7 @@ var CallToolRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
   /**
    * Arguments to pass to the tool.
    */
-  arguments: record2(string5(), unknown2()).optional()
+  arguments: record3(string5(), unknown2()).optional()
 });
 var CallToolRequestSchema = RequestSchema.extend({
   method: literal2("tools/call"),
@@ -49077,7 +49247,7 @@ var ToolResultContentSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var SamplingContentSchema = discriminatedUnion2("type", [TextContentSchema, ImageContentSchema, AudioContentSchema]);
 var SamplingMessageContentBlockSchema = discriminatedUnion2("type", [
@@ -49094,7 +49264,7 @@ var SamplingMessageSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
   messages: array2(SamplingMessageSchema),
@@ -49282,7 +49452,7 @@ var ElicitRequestFormParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    */
   requestedSchema: object2({
     type: literal2("object"),
-    properties: record2(string5(), PrimitiveSchemaDefinitionSchema),
+    properties: record3(string5(), PrimitiveSchemaDefinitionSchema),
     required: array2(string5()).optional()
   })
 });
@@ -49334,7 +49504,7 @@ var ElicitResultSchema = ResultSchema.extend({
    * Per MCP spec, content is "typically omitted" for decline/cancel actions.
    * We normalize null to undefined for leniency while maintaining type compatibility.
    */
-  content: preprocess2((val) => val === null ? void 0 : val, record2(string5(), union2([string5(), number5(), boolean5(), array2(string5())])).optional())
+  content: preprocess2((val) => val === null ? void 0 : val, record3(string5(), union2([string5(), number5(), boolean5(), array2(string5())])).optional())
 });
 var ResourceTemplateReferenceSchema = object2({
   type: literal2("ref/resource"),
@@ -49369,7 +49539,7 @@ var CompleteRequestParamsSchema = BaseRequestParamsSchema.extend({
     /**
      * Previously-resolved variables in a URI template or prompt.
      */
-    arguments: record2(string5(), string5()).optional()
+    arguments: record3(string5(), string5()).optional()
   }).optional()
 });
 var CompleteRequestSchema = RequestSchema.extend({
@@ -49417,7 +49587,7 @@ var RootSchema = object2({
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
    */
-  _meta: record2(string5(), unknown2()).optional()
+  _meta: record3(string5(), unknown2()).optional()
 });
 var ListRootsRequestSchema = RequestSchema.extend({
   method: literal2("roots/list"),
@@ -49533,7 +49703,7 @@ var UrlElicitationRequiredError = class extends McpError {
   }
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
   constructor(options) {
@@ -49570,7 +49740,7 @@ function serializeMessage(message) {
   return JSON.stringify(message) + "\n";
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
   constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options) {
     this._stdin = _stdin;
@@ -49637,14 +49807,14 @@ var StdioServerTransport = class {
   }
 };
 
-// ../../packages/kit-hosts/dist/types.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/types.js
 var HOST_IDS = ["cursor", "claude-code", "codex", "chatgpt", "qoder", "antigravity", "workbuddy", "deepseek-harness", "vscode"];
 
-// ../../packages/kit-hosts/dist/hosts/antigravity.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/antigravity.js
 var import_node_fs7 = require("node:fs");
 var import_node_path10 = require("node:path");
 
-// ../../packages/kit-hosts/dist/files.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/files.js
 var import_node_fs4 = require("node:fs");
 var import_node_path7 = require("node:path");
 function copyTree(from, to) {
@@ -49658,11 +49828,11 @@ function replaceFolder(from, to) {
   copyTree(from, to);
 }
 
-// ../../packages/kit-hosts/dist/layout.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/layout.js
 var import_node_fs6 = require("node:fs");
 var import_node_path9 = require("node:path");
 
-// ../../packages/kit-hosts/dist/json.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/json.js
 var import_node_fs5 = require("node:fs");
 var import_node_path8 = require("node:path");
 var import_node_util = require("node:util");
@@ -49750,7 +49920,7 @@ function getPath(data, path2) {
 }
 var sameJson = (a, b) => (0, import_node_util.isDeepStrictEqual)(a, b);
 
-// ../../packages/kit-hosts/dist/layout.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/layout.js
 function listFiles(dir, base2 = dir) {
   return (0, import_node_fs6.readdirSync)(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = (0, import_node_path9.join)(dir, entry.name);
@@ -49821,7 +49991,7 @@ var PackageCheck = class {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/antigravity.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/antigravity.js
 var plugin = {
   kind: "plugin",
   file: "plugin.json",
@@ -49910,7 +50080,7 @@ var antigravity = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/chatgpt.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/chatgpt.js
 var SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 var FORBIDDEN = ["mcp.json", ".mcp.json", "hooks", "bin", ".codex-plugin"];
 var plugin2 = {
@@ -49979,7 +50149,7 @@ var chatgpt = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/claude-code.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/claude-code.js
 var import_node_path11 = require("node:path");
 var plugin3 = {
   kind: "plugin",
@@ -50028,7 +50198,7 @@ var claudeCode = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/codex.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/codex.js
 var import_node_fs8 = require("node:fs");
 var import_node_path12 = require("node:path");
 var marketplace2 = {
@@ -50152,7 +50322,7 @@ var codex = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/cursor.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/cursor.js
 var import_node_fs9 = require("node:fs");
 var import_node_path13 = require("node:path");
 var plugin5 = {
@@ -50214,7 +50384,7 @@ var cursor = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/deepseek-harness.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/deepseek-harness.js
 var import_node_fs10 = require("node:fs");
 var import_node_path14 = require("node:path");
 var packageJson = {
@@ -50330,7 +50500,7 @@ var deepseekHarness = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/qoder.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/qoder.js
 var plugin6 = {
   kind: "plugin",
   file: ".qoder-plugin/plugin.json",
@@ -50356,7 +50526,7 @@ var qoder = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/vscode.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/vscode.js
 var import_node_fs11 = require("node:fs");
 var import_node_path15 = require("node:path");
 var import_node_url = require("node:url");
@@ -50481,7 +50651,7 @@ function editorCli(machine, editor) {
   return [cli];
 }
 
-// ../../packages/kit-hosts/dist/hosts/workbuddy.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/workbuddy.js
 var pageManifest = {
   kind: "manifest",
   file: "manifest.json",
@@ -50522,7 +50692,7 @@ var workbuddy = {
   }
 };
 
-// ../../packages/kit-hosts/dist/hosts/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/hosts/index.js
 var HOSTS = {
   cursor,
   "claude-code": claudeCode,
@@ -50541,11 +50711,11 @@ function getHost(id) {
   return HOSTS[id];
 }
 
-// ../../packages/kit-hosts/dist/install.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/install.js
 var import_node_fs12 = require("node:fs");
 var import_node_os8 = require("node:os");
 
-// ../../packages/kit-hosts/dist/toml.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/toml.js
 var bareKey = /^[A-Za-z0-9_-]+$/;
 var tomlKey = (name) => bareKey.test(name) ? name : JSON.stringify(name);
 var escapeRegExp = (text3) => text3.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -50659,7 +50829,7 @@ ${after}` : `${before}
 `;
 }
 
-// ../../packages/kit-hosts/dist/install.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/packages/kit-hosts/dist/install.js
 function thisMachine() {
   return { home: (0, import_node_os8.homedir)(), platform: process.platform, env: process.env };
 }
@@ -50874,7 +51044,7 @@ function uninstall(options) {
   return steps2;
 }
 
-// node_modules/zod/v3/helpers/util.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/helpers/util.js
 var util;
 (function(util2) {
   util2.assertEqual = (_) => {
@@ -51008,7 +51178,7 @@ var getParsedType3 = (data) => {
   }
 };
 
-// node_modules/zod/v3/ZodError.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/ZodError.js
 var ZodIssueCode2 = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -51137,7 +51307,7 @@ ZodError2.create = (issues) => {
   return error63;
 };
 
-// node_modules/zod/v3/locales/en.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/locales/en.js
 var errorMap = (issue3, _ctx) => {
   let message;
   switch (issue3.code) {
@@ -51240,13 +51410,13 @@ var errorMap = (issue3, _ctx) => {
 };
 var en_default3 = errorMap;
 
-// node_modules/zod/v3/errors.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default3;
 function getErrorMap2() {
   return overrideErrorMap;
 }
 
-// node_modules/zod/v3/helpers/parseUtil.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path: path2, errorMaps, issueData } = params;
   const fullPath = [...path2, ...issueData.path || []];
@@ -51355,14 +51525,14 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// node_modules/zod/v3/helpers/errorUtil.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil2) {
   errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// node_modules/zod/v3/types.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
   constructor(parent, value, path2, key) {
     this._cachedPath = [];
@@ -54769,7 +54939,7 @@ var nullableType = ZodNullable3.create;
 var preprocessType = ZodEffects.createWithPreprocess;
 var pipelineType = ZodPipeline.create;
 
-// node_modules/zod/v4/mini/schemas.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod/v4/mini/schemas.js
 var ZodMiniType = /* @__PURE__ */ $constructor2("ZodMiniType", (inst, def) => {
   if (!inst._zod)
     throw new Error("Uninitialized schema in ZodMiniType.");
@@ -54835,7 +55005,7 @@ function object3(shape, params) {
   return new ZodMiniObject(def);
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -54995,12 +55165,12 @@ function getLiteralValue(schema) {
   return void 0;
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status3) {
   return status3 === "completed" || status3 === "failed" || status3 === "cancelled";
 }
 
-// node_modules/zod-to-json-schema/dist/esm/Options.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/Options.js
 var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
@@ -55034,7 +55204,7 @@ var getDefaultOptions = (options) => typeof options === "string" ? {
   ...options
 };
 
-// node_modules/zod-to-json-schema/dist/esm/Refs.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/Refs.js
 var getRefs = (options) => {
   const _options = getDefaultOptions(options);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
@@ -55055,7 +55225,7 @@ var getRefs = (options) => {
   };
 };
 
-// node_modules/zod-to-json-schema/dist/esm/errorMessages.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/errorMessages.js
 function addErrorMessage(res, key, errorMessage, refs) {
   if (!refs?.errorMessages)
     return;
@@ -55071,7 +55241,7 @@ function setResponseValueAndErrors(res, key, value, errorMessage, refs) {
   addErrorMessage(res, key, errorMessage, refs);
 }
 
-// node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/getRelativePath.js
 var getRelativePath = (pathA, pathB) => {
   let i = 0;
   for (; i < pathA.length && i < pathB.length; i++) {
@@ -55081,7 +55251,7 @@ var getRelativePath = (pathA, pathB) => {
   return [(pathA.length - i).toString(), ...pathB.slice(i)].join("/");
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/any.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/any.js
 function parseAnyDef(refs) {
   if (refs.target !== "openAi") {
     return {};
@@ -55097,7 +55267,7 @@ function parseAnyDef(refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/array.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/array.js
 function parseArrayDef(def, refs) {
   const res = {
     type: "array"
@@ -55121,7 +55291,7 @@ function parseArrayDef(def, refs) {
   return res;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/bigint.js
 function parseBigintDef(def, refs) {
   const res = {
     type: "integer",
@@ -55167,24 +55337,24 @@ function parseBigintDef(def, refs) {
   return res;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/boolean.js
 function parseBooleanDef() {
   return {
     type: "boolean"
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/branded.js
 function parseBrandedDef(_def, refs) {
   return parseDef(_def.type._def, refs);
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/catch.js
 var parseCatchDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/date.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/date.js
 function parseDateDef(def, refs, overrideDateStrategy) {
   const strategy = overrideDateStrategy ?? refs.dateStrategy;
   if (Array.isArray(strategy)) {
@@ -55243,7 +55413,7 @@ var integerDateParser = (def, refs) => {
   return res;
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/default.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/default.js
 function parseDefaultDef(_def, refs) {
   return {
     ...parseDef(_def.innerType._def, refs),
@@ -55251,12 +55421,12 @@ function parseDefaultDef(_def, refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/effects.js
 function parseEffectsDef(_def, refs) {
   return refs.effectStrategy === "input" ? parseDef(_def.schema._def, refs) : parseAnyDef(refs);
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/enum.js
 function parseEnumDef(def) {
   return {
     type: "string",
@@ -55264,7 +55434,7 @@ function parseEnumDef(def) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/intersection.js
 var isJsonSchema7AllOfType = (type) => {
   if ("type" in type && type.type === "string")
     return false;
@@ -55306,7 +55476,7 @@ function parseIntersectionDef(def, refs) {
   } : void 0;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/literal.js
 function parseLiteralDef(def, refs) {
   const parsedType3 = typeof def.value;
   if (parsedType3 !== "bigint" && parsedType3 !== "number" && parsedType3 !== "boolean" && parsedType3 !== "string") {
@@ -55326,7 +55496,7 @@ function parseLiteralDef(def, refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var emojiRegex2 = void 0;
 var zodPatterns = {
   /**
@@ -55651,7 +55821,7 @@ function stringifyRegExpWithFlags(regex, refs) {
   return pattern;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/record.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/record.js
 function parseRecordDef(def, refs) {
   if (refs.target === "openAi") {
     console.warn("Warning: OpenAI may not support records in schemas! Try an array of key-value pairs instead.");
@@ -55703,7 +55873,7 @@ function parseRecordDef(def, refs) {
   return schema;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/map.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/map.js
 function parseMapDef(def, refs) {
   if (refs.mapStrategy === "record") {
     return parseRecordDef(def, refs);
@@ -55728,7 +55898,7 @@ function parseMapDef(def, refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/nativeEnum.js
 function parseNativeEnumDef(def) {
   const object4 = def.values;
   const actualKeys = Object.keys(def.values).filter((key) => {
@@ -55742,7 +55912,7 @@ function parseNativeEnumDef(def) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/never.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/never.js
 function parseNeverDef(refs) {
   return refs.target === "openAi" ? void 0 : {
     not: parseAnyDef({
@@ -55752,7 +55922,7 @@ function parseNeverDef(refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/null.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/null.js
 function parseNullDef(refs) {
   return refs.target === "openApi3" ? {
     enum: ["null"],
@@ -55762,7 +55932,7 @@ function parseNullDef(refs) {
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/union.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/union.js
 var primitiveMappings = {
   ZodString: "string",
   ZodNumber: "number",
@@ -55830,7 +56000,7 @@ var asAnyOf = (def, refs) => {
   return anyOf.length ? { anyOf } : void 0;
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/nullable.js
 function parseNullableDef(def, refs) {
   if (["ZodString", "ZodNumber", "ZodBigInt", "ZodBoolean", "ZodNull"].includes(def.innerType._def.typeName) && (!def.innerType._def.checks || !def.innerType._def.checks.length)) {
     if (refs.target === "openApi3") {
@@ -55862,7 +56032,7 @@ function parseNullableDef(def, refs) {
   return base2 && { anyOf: [base2, { type: "null" }] };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/number.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/number.js
 function parseNumberDef(def, refs) {
   const res = {
     type: "number"
@@ -55911,7 +56081,7 @@ function parseNumberDef(def, refs) {
   return res;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/object.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/object.js
 function parseObjectDef(def, refs) {
   const forceOptionalIntoNullable = refs.target === "openAi";
   const result = {
@@ -55981,7 +56151,7 @@ function safeIsOptional(schema) {
   }
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/optional.js
 var parseOptionalDef = (def, refs) => {
   if (refs.currentPath.toString() === refs.propertyPath?.toString()) {
     return parseDef(def.innerType._def, refs);
@@ -56000,7 +56170,7 @@ var parseOptionalDef = (def, refs) => {
   } : parseAnyDef(refs);
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/pipeline.js
 var parsePipelineDef = (def, refs) => {
   if (refs.pipeStrategy === "input") {
     return parseDef(def.in._def, refs);
@@ -56020,12 +56190,12 @@ var parsePipelineDef = (def, refs) => {
   };
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/promise.js
 function parsePromiseDef(def, refs) {
   return parseDef(def.type._def, refs);
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/set.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/set.js
 function parseSetDef(def, refs) {
   const items = parseDef(def.valueType._def, {
     ...refs,
@@ -56045,7 +56215,7 @@ function parseSetDef(def, refs) {
   return schema;
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
 function parseTupleDef(def, refs) {
   if (def.rest) {
     return {
@@ -56073,24 +56243,24 @@ function parseTupleDef(def, refs) {
   }
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/undefined.js
 function parseUndefinedDef(refs) {
   return {
     not: parseAnyDef(refs)
   };
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/unknown.js
 function parseUnknownDef(refs) {
   return parseAnyDef(refs);
 }
 
-// node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parsers/readonly.js
 var parseReadonlyDef = (def, refs) => {
   return parseDef(def.innerType._def, refs);
 };
 
-// node_modules/zod-to-json-schema/dist/esm/selectParser.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/selectParser.js
 var selectParser = (def, typeName, refs) => {
   switch (typeName) {
     case ZodFirstPartyTypeKind2.ZodString:
@@ -56166,7 +56336,7 @@ var selectParser = (def, typeName, refs) => {
   }
 };
 
-// node_modules/zod-to-json-schema/dist/esm/parseDef.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/parseDef.js
 function parseDef(def, refs, forceResolution = false) {
   const seenItem = refs.seen.get(def);
   if (refs.override) {
@@ -56222,7 +56392,7 @@ var addMeta = (def, refs, jsonSchema) => {
   return jsonSchema;
 };
 
-// node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
 var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
   let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
@@ -56284,7 +56454,7 @@ var zodToJsonSchema = (schema, options) => {
   return combined;
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function mapMiniTarget(t) {
   if (!t)
     return "draft-7";
@@ -56326,7 +56496,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
 var Protocol = class {
   constructor(_options) {
@@ -57303,7 +57473,7 @@ function mergeCapabilities(base2, additional) {
   return result;
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist2(), 1);
 function createDefaultAjvInstance() {
@@ -57371,7 +57541,7 @@ var AjvJsonSchemaValidator = class {
   }
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 var ExperimentalServerTasks = class {
   constructor(_server) {
     this._server = _server;
@@ -57584,7 +57754,7 @@ var ExperimentalServerTasks = class {
   }
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -57619,7 +57789,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
@@ -57990,7 +58160,7 @@ var Server = class extends Protocol {
   }
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
@@ -58004,7 +58174,7 @@ var McpZodTypeKind;
   McpZodTypeKind2["Completable"] = "McpCompletable";
 })(McpZodTypeKind || (McpZodTypeKind = {}));
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/toolNameValidation.js
 var TOOL_NAME_REGEX = /^[A-Za-z0-9._-]{1,128}$/;
 function validateToolName(name) {
   const warnings = [];
@@ -58062,7 +58232,7 @@ function validateAndWarnToolName(name) {
   return result.isValid;
 }
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/mcp-server.js
 var ExperimentalMcpServerTasks = class {
   constructor(_mcpServer) {
     this._mcpServer = _mcpServer;
@@ -58077,7 +58247,7 @@ var ExperimentalMcpServerTasks = class {
   }
 };
 
-// node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
+// ../../../../../../Users/lhy/Workspace/yunfan-reco-1230/products/toolscope/node_modules/@modelcontextprotocol/sdk/dist/esm/server/mcp.js
 function toolInputElementCount(value, max) {
   let count = 0;
   const stack = [value];
