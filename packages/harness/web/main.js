@@ -196,6 +196,7 @@ var GENERATED_PRODUCTS = [
   { id: "batchdoc", name: "BatchDoc", homeDir: ".batchdoc" },
   { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
   { id: "briefcheck", name: "BriefCheck", homeDir: ".briefcheck" },
+  { id: "citefolio", name: "CiteFolio", homeDir: ".citefolio" },
   { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
   { id: "collectcheck", name: "CollectCheck", homeDir: ".collectcheck" },
@@ -233,6 +234,7 @@ var GENERATED_PRODUCTS = [
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
   { id: "playpeek", name: "PlayPeek", homeDir: ".playpeek" },
   { id: "postguard", name: "PostGuard", homeDir: ".postguard" },
+  { id: "promptwake", name: "PromptWake", homeDir: ".promptwake" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
   { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "researchmap", name: "ResearchMap", homeDir: ".researchmap" },
@@ -320,6 +322,91 @@ function hasAccess(state, now = Date.now()) {
 function trialDaysLeft(state, now = Date.now()) {
   const remaining = (state.trialUntil ?? 0) - now;
   return remaining > 0 ? Math.ceil(remaining / DAY_MS) : 0;
+}
+
+// ../../packages/kit-web/dist/menu-visibility.js
+function observePromoView(node, shown3) {
+  if (typeof window.IntersectionObserver !== "function")
+    return () => {
+    };
+  let timer;
+  let port;
+  let since;
+  let done = false;
+  const cancel = () => {
+    clearTimeout(timer);
+    port?.close();
+    port = void 0;
+    since = void 0;
+  };
+  const commit = () => {
+    if (!done && node.isConnected && !document.hidden && !node.closest("[hidden]")) {
+      stop();
+      shown3();
+    }
+  };
+  const check = () => {
+    if (done || !node.isConnected || document.hidden)
+      return cancel();
+    const r = node.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const sample = (visible) => {
+      clearTimeout(timer);
+      port?.close();
+      port = void 0;
+      if (done)
+        return;
+      if (!visible)
+        since = void 0;
+      else
+        since ??= performance.now();
+      if (since !== void 0 && performance.now() - since >= 1e3)
+        commit();
+      else
+        timer = setTimeout(check, visible ? 200 : 400);
+    };
+    const style = window.getComputedStyle(node);
+    if (style.visibility !== "visible" || style.opacity === "0" || !node.contains(document.elementFromPoint(x, y)))
+      return sample(false);
+    if (window.parent === window || typeof MessageChannel !== "function")
+      return sample(true);
+    const channel = new MessageChannel();
+    port = channel.port1;
+    port.onmessage = (e) => {
+      if (port === channel.port1)
+        sample(e.data === true);
+    };
+    window.parent.postMessage({ type: "yunfan:panel-visible", x: x / innerWidth, y: y / innerHeight }, "*", [channel.port2]);
+    timer = setTimeout(() => sample(true), 150);
+  };
+  const observer = new window.IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      cancel();
+      if (!done && entry.isIntersecting && entry.intersectionRatio >= 0.5)
+        check();
+    }
+  }, { threshold: [0, 0.5] });
+  const refresh = () => {
+    cancel();
+    observer.disconnect();
+    if (!done && !document.hidden)
+      observer.observe(node);
+  };
+  const click = (event) => {
+    if (event.isTrusted)
+      commit();
+  };
+  function stop() {
+    done = true;
+    cancel();
+    observer.disconnect();
+    node.removeEventListener("click", click, true);
+    document.removeEventListener("visibilitychange", refresh);
+  }
+  node.addEventListener("click", click, true);
+  document.addEventListener("visibilitychange", refresh);
+  refresh();
+  return stop;
 }
 
 // ../../packages/kit-web/dist/notehandoff.js
@@ -435,7 +522,10 @@ function showPromo(parent, view) {
   root.setAttribute("aria-label", labels.sponsored);
   let gone = false;
   let menuOpen = false;
+  let stopView = () => {
+  };
   const remove = () => {
+    stopView();
     if (gone)
       return;
     gone = true;
@@ -512,7 +602,10 @@ ${item.body}`;
     body.append(el("span", "yf-promo-cta", (item.cta || item.title).replace(/\s*→$/, "") + " \u2192"));
   root.append(go, productIcon(item), body);
   parent.append(root);
-  view.onEvent("shown");
+  if (item.placement === "tools_menu" || window.parent !== window && typeof window.IntersectionObserver === "function" && item.placement !== "paywall")
+    stopView = observePromoView(root, () => view.onEvent("shown"));
+  else
+    view.onEvent("shown");
   return remove;
 }
 function fillToolEntry(card, tool, locale) {
@@ -543,7 +636,9 @@ function watchTools(panel2, host, label2, signal, locale) {
   let section;
   let drawn = "";
   let asked = 0;
+  let views = [];
   const clear = () => {
+    views.splice(0).forEach((stop2) => stop2());
     section?.remove();
     section = void 0;
     drawn = "";
@@ -551,7 +646,7 @@ function watchTools(panel2, host, label2, signal, locale) {
   const load = async () => {
     const turn = ++asked;
     const paid = panel2.dataset.paid === "true";
-    if (section && section.dataset.paid !== String(paid))
+    if (panel2.hidden || section && section.dataset.paid !== String(paid))
       clear();
     if (panel2.hidden || signal?.aborted || catalogOnly && !paid)
       return;
@@ -585,6 +680,8 @@ function watchTools(panel2, host, label2, signal, locale) {
       feedback.before(section);
     else
       panel2.append(section);
+    const displayed = catalog ? [catalog, ...tools] : tools;
+    views = Array.from(section.querySelectorAll("button"), (button, i) => observePromoView(button, () => host.promoEvent(displayed[i].id, "shown", "inline")));
   };
   const observer = new window.MutationObserver(() => void load());
   const stop = () => {
@@ -608,20 +705,35 @@ function mountPaywallCard(host, options) {
     return;
   let drawn = "";
   let shown3;
+  let stopView = () => {
+  };
   let asking = false;
   const load = async () => {
-    if (asking || paywall.hidden || card.hidden)
+    if (paywall.hidden || card.hidden) {
+      stopView();
+      drawn = "";
+      return;
+    }
+    if (asking)
       return;
     asking = true;
     const tools = await host.moreTools().catch(() => void 0);
     asking = false;
-    if (!tools || options.signal?.aborted)
+    if (!tools || options.signal?.aborted || paywall.hidden || card.hidden)
       return;
     shown3 = tools[0];
     card.style.display = shown3 ? "" : "none";
     const next = JSON.stringify(shown3 ?? null);
-    if (!shown3 || next === drawn)
+    if (next === drawn)
       return;
+    stopView();
+    if (!shown3) {
+      drawn = "";
+      delete card.dataset.promo;
+      return;
+    }
+    const id = shown3.id;
+    stopView = observePromoView(card, () => host.promoEvent(id, "shown", "popup"));
     drawn = next;
     fillToolEntry(card, shown3, options.locale);
     card.dataset.promo = shown3.id;
@@ -634,7 +746,10 @@ function mountPaywallCard(host, options) {
   const observer = new window.MutationObserver(() => void load());
   for (const one of [paywall, card])
     observer.observe(one, { attributes: true, attributeFilter: ["hidden"] });
-  options.signal?.addEventListener("abort", () => observer.disconnect(), { once: true });
+  options.signal?.addEventListener("abort", () => {
+    stopView();
+    observer.disconnect();
+  }, { once: true });
   void load();
 }
 function appendCards(section, tools, host, locale, catalog = false) {
@@ -715,9 +830,18 @@ function mountToolsButton(slot, options) {
       if (request.signal.aborted)
         return;
       section.textContent = items.length ? "" : locale === "zh" ? "\u6682\u65E0\u63A8\u8350" : "No recommendations";
+      const report = (id, event) => {
+        void fetch("/api/" + slug + "/tools-menu", {
+          method: "POST",
+          redirect: "error",
+          keepalive: true,
+          headers: { "content-type": "application/json", "x-studio": session },
+          body: JSON.stringify({ locale, id, event })
+        }).catch(() => {
+        });
+      };
       appendTools(section, items, {
-        promoEvent() {
-        },
+        promoEvent: report,
         openExternalUrl(url) {
           if (!isSiteUrl(url))
             return;
@@ -727,6 +851,10 @@ function mountToolsButton(slot, options) {
             window.open(url, "_blank", "noopener,noreferrer");
           close();
         }
+      });
+      section.querySelectorAll("button").forEach((node, index) => {
+        const stop = observePromoView(node, () => report(items[index].id, "shown"));
+        request.signal.addEventListener("abort", stop, { once: true });
       });
     } catch {
       if (!request.signal.aborted)
@@ -2083,7 +2211,9 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     view.inert = false;
     view.removeAttribute("aria-hidden");
   }
+  let formGeneration = 0;
   function dropForm() {
+    formGeneration++;
     delete view.dataset.alive;
     removeForm?.();
     removeForm = void 0;
@@ -2096,9 +2226,9 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
       return;
     }
     cardStep = "loading";
-    const id = session;
+    const id = formGeneration;
     removeForm = mountCardForm(cardForm, url, t("cardPayTitle"), (event) => {
-      if (id !== session)
+      if (id !== formGeneration || cardStep === "paid")
         return;
       if (event.type === "loading") {
         view.dataset.alive = "true";
@@ -2110,14 +2240,17 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
         return;
       }
       if (event.type === "expired") {
+        const expire = parked ? onParkedExpired : void 0;
         const wasParked = parked;
         close();
         if (wasParked)
-          onParkedExpired?.();
+          expire?.();
         else
           startBuy?.();
         return;
       }
+      if (cardStep === "bank" && event.type !== "paid" && event.type !== "bank")
+        return;
       if (event.type === "bank" && parked)
         return;
       if (event.type === "bank") {
@@ -2402,8 +2535,10 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
     }
   });
   cardBtn.addEventListener("click", () => {
-    if (current?.mode === "card")
+    if (current?.mode === "card") {
+      track?.(cardStep === "bank" ? "card_bank_retry" : "card_external_open");
       openCardUrl(cardStep === "bank" ? bankUrl : current.url);
+    }
   });
   switchBtn?.addEventListener("click", async () => {
     if (refreshing || !current)
@@ -2432,8 +2567,10 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
         current = { mode: "card", url: res.url, amountCents: ui.cardAmountCents };
         pressedAt = canEmbedCardForm(res.url) ? Date.now() : 0;
         showCardForm(res.url);
-        if (cardStep === "browser")
+        if (cardStep === "browser") {
+          track?.("card_external_open");
           openCardUrl(res.url);
+        }
         track?.("pay_switch_card");
       } else if (res.status === "needsPhone") {
         close();
@@ -2457,7 +2594,7 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
   return {
     open(slot, button, data) {
       if (parked && data.mode === "card" && current?.mode === "card" && current.url === data.url && view.parentElement === slot) {
-        const silent = !view.dataset.alive;
+        const silent = !view.dataset.alive && cardStep !== "ready";
         unpark();
         onParkedExpired = void 0;
         trigger = button;
@@ -2475,12 +2612,16 @@ function createWechatPay(ui, orderPro, checkLicense, getAccount, onPaid, openCar
       session++;
       trigger = button;
       current = data;
+      if (data.mode === "qr" && ui.cardAmountCents === 0 && ui.hasDomesticWechat?.())
+        payLocale = "zh";
       slot.append(view);
       if (data.mode === "card") {
         pressedAt = canEmbedCardForm(data.url) ? Date.now() : 0;
         showCardForm(data.url);
-        if (cardStep === "browser")
+        if (cardStep === "browser") {
+          track?.("card_external_open");
           openCardUrl(data.url);
+        }
       }
       refreshLanguage();
       scheduleTimers();
@@ -2621,7 +2762,22 @@ async function createPro(host, ui, showToast2, options = {}) {
   const assure = document.createElement("p");
   const moreFeatures = document.createElement("button");
   let applePrice = ui.applePrice?.[locale()] ?? "";
+  const syncPurchase = document.createElement("button");
+  syncPurchase.id = "account-sync-purchase";
+  syncPurchase.type = "button";
+  syncPurchase.className = "account-menu-item";
+  syncPurchase.hidden = true;
+  if (canSignIn && canBuy && !isApple && host.phoneSignIn)
+    signIn.after(syncPurchase);
+  listen(syncPurchase, "click", () => {
+    if (syncPurchase.hidden || busy || signedIn() || phoneSignIn?.isVerifying())
+      return;
+    host.track?.("web_sync_click");
+    void checkout("restore", accountMsg);
+  });
+  cleanups.push(() => syncPurchase.remove());
   const actions = [
+    syncPurchase,
     accountBuy,
     ...accountBindEmail ? [accountBindEmail] : [],
     signIn,
@@ -3009,11 +3165,6 @@ async function createPro(host, ui, showToast2, options = {}) {
   }
   async function orderOrPrepared() {
     await preparing;
-    if (prepared && Date.now() - prepared.at < PREPARED_MS) {
-      void host.orderPro().catch(() => {
-      });
-      return prepared.result;
-    }
     prepared = void 0;
     return host.orderPro();
   }
@@ -3402,6 +3553,8 @@ async function createPro(host, ui, showToast2, options = {}) {
     for (const button of [signIn, upgradeSignIn])
       button.textContent = t(signInKey);
     signIn.hidden = !canSignIn || signedIn();
+    syncPurchase.textContent = t("webPaymentSync");
+    syncPurchase.hidden = signIn.hidden || !syncPurchase.isConnected || state.pro;
     switchAccount.hidden = !canSignIn || !signedIn();
     accountActions.hidden = !canSignIn || !signedIn();
     if (cancelRenewalBtn) {
