@@ -28,7 +28,7 @@ __export(client_exports, {
 module.exports = __toCommonJS(client_exports);
 var import_react2 = require("react");
 
-// ../../packages/kit-web/dist/harness-guide.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-web/dist/harness-guide.js
 function harnessGuideCard(h3, { zh: zh2, title, description, path }) {
   const pick = (text) => zh2() ? text.zh : text.en;
   const icon = ({ size = 22, className } = {}) => h3("svg", {
@@ -52,10 +52,10 @@ function harnessTabAddress(ctx, kind, contentId, fromCard) {
   return fromCard(typeof sessionId === "string" && sessionId ? sessionId : void 0);
 }
 
-// ../../packages/kit-studio/dist/client.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-studio/dist/client.js
 var import_react = require("react");
 
-// ../../packages/kit-studio/dist/shared.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-studio/dist/shared.js
 function routes(slug) {
   const packageName = "dsh-" + slug;
   const kind = "" + slug + "-studio";
@@ -97,7 +97,7 @@ function routes(slug) {
   return { packageName, kind, actionSlot, bodySlot, route, demoAddress, selectedDemo, fileAddress, selectedSession, PANEL_URL };
 }
 
-// ../../packages/kit-web/dist/harness-panel.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-web/dist/harness-panel.js
 function observeHarnessPanel(frameTitle) {
   if (typeof window === "undefined" || typeof window.addEventListener !== "function")
     return () => {
@@ -120,7 +120,7 @@ function observeHarnessPanel(frameTitle) {
   return () => window.removeEventListener("message", reply);
 }
 
-// ../../packages/kit-web/dist/harness-update.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-web/dist/harness-update.js
 var FIRST_CHECK_MS = 6e4;
 var CHECK_EVERY_MS = 6 * 60 * 6e4;
 var BUSY_RETRY_MS = 6e4;
@@ -183,7 +183,7 @@ function claim(packageName, version) {
   }
 }
 
-// ../../packages/kit-web/dist/harness-dock.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-web/dist/harness-dock.js
 var DOCK_ID = "yunfan-harness-dock";
 var DOCK_FOLD_MS = 2e4;
 var HINT_PRIORITY = { welcome: 0, reminder: 1, context: 2 };
@@ -357,7 +357,7 @@ function dockHarnessHint(entry, options = {}) {
   return () => entry.remove();
 }
 
-// ../../packages/kit-studio/dist/client.js
+// ../../../../../../../Workspace/yunfan-reco-1230/packages/kit-studio/dist/client.js
 var inject = ["slots", "sidebarRight", "sidebarRightTabs"];
 function applyClient(ctx, slug, title, topic, packageId, makeGuide) {
   const { actionSlot, bodySlot, demoAddress, fileAddress, kind, packageName: defaultName, PANEL_URL, route, selectedDemo, selectedSession } = routes(slug);
